@@ -16,10 +16,15 @@ const { slug, title, tag, pitch, hero, heroVideo, stack, featured } = Astro.prop
 ---
 
 <a href={`/projects/${slug}`} class="card reveal">
-  {heroVideo ? (
-    <VideoPlayer src={heroVideo} poster={hero} class="card__media" />
-  ) : hero ? (
-    <img src={hero} alt={`Preview of ${title}`} loading="lazy" decoding="async" class="card__media" />
+  {hero ? (
+    <div class="card__media-wrap">
+      <img src={hero} alt={`Preview of ${title}`} loading="lazy" decoding="async" class="card__media" />
+      {heroVideo && (
+        <span class="card__video-badge" aria-label="Includes demo video">▶ Demo video</span>
+      )}
+    </div>
+  ) : heroVideo ? (
+    <VideoPlayer src={heroVideo} class="card__media" />
   ) : (
     <div class="card__media card__media--empty"></div>
   )}
@@ -85,6 +90,27 @@ const { slug, title, tag, pitch, hero, heroVideo, stack, featured } = Astro.prop
     border-bottom: 1px solid var(--border);
     padding: 1.25rem;
     box-sizing: border-box;
+  }
+
+  .card__media-wrap {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card__video-badge {
+    position: absolute;
+    right: 0.85rem;
+    bottom: 0.85rem;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--accent-bright);
+    background: rgba(10, 20, 16, 0.88);
+    border: 1px solid var(--accent-border);
+    border-radius: var(--radius-full);
+    backdrop-filter: blur(8px);
+    pointer-events: none;
   }
 
   .card__media--empty {

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <radialGradient id="glow1" cx="85%" cy="10%" r="65%">
+      <stop offset="0%" stop-color="#73B392" stop-opacity="0.32"/>
+      <stop offset="48%" stop-color="#D4AF37" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0A1410" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="10%" cy="95%" r="60%">
+      <stop offset="0%" stop-color="#2D5F3F" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#0A1410" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#82E3B6"/>
+      <stop offset="100%" stop-color="#D4AF37"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="#0A1410"/>
+  <rect width="1280" height="720" fill="url(#glow1)"/>
+  <rect width="1280" height="720" fill="url(#glow2)"/>
+
+  <!-- Subtle architectural grid frame -->
+  <rect x="48" y="48" width="1184" height="624" rx="20" fill="#101D17" fill-opacity="0.72" stroke="#1F3329" stroke-width="1.5"/>
+
+  <!-- Top bar -->
+  <text x="92" y="108" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#73B392" letter-spacing="2.5">PRODUCT OPS BLUEPRINT  ·  R&amp;D</text>
+  <rect x="1038" y="85" width="152" height="32" rx="16" fill="#152B21" stroke="#3FA876" stroke-opacity="0.45"/>
+  <circle cx="1060" cy="101" r="4.5" fill="#82E3B6"/>
+  <text x="1076" y="106" font-family="JetBrains Mono, monospace" font-size="13" fill="#82E3B6">&lt; 250ms SLA</text>
+
+  <!-- Headline -->
+  <text x="92" y="182" font-family="Fraunces, Georgia, serif" font-size="40" font-weight="500" fill="#F2EFE8" letter-spacing="-1">Autonomous Multi-Channel Feedback Triage</text>
+  <text x="92" y="232" font-family="Fraunces, Georgia, serif" font-size="40" font-weight="500" fill="url(#accentLine)" font-style="italic" letter-spacing="-1">&amp; Deterministic AI Guardrail Engine</text>
+
+  <!-- Pipeline diagram -->
+  <!-- Sources -->
+  <rect x="92" y="294" width="236" height="62" rx="12" fill="#0D1914" stroke="#243B30"/>
+  <text x="116" y="322" font-family="JetBrains Mono, monospace" font-size="12" fill="#73B392">INGESTION · WEBHOOKS</text>
+  <text x="116" y="344" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="500" fill="#F2EFE8">Zendesk · App Store · WhatsApp</text>
+
+  <rect x="92" y="376" width="236" height="62" rx="12" fill="#0D1914" stroke="#243B30"/>
+  <text x="116" y="404" font-family="JetBrains Mono, monospace" font-size="12" fill="#73B392">IDEMPOTENCY</text>
+  <text x="116" y="426" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="500" fill="#F2EFE8">Unified Schema + Dedup Keys</text>
+
+  <!-- Connector left -->
+  <line x1="328" y1="365" x2="404" y2="365" stroke="#3FA876" stroke-width="2" stroke-dasharray="5 5"/>
+  <circle cx="404" cy="365" r="5" fill="#82E3B6"/>
+
+  <!-- Guardrail Engine center -->
+  <rect x="412" y="294" width="320" height="144" rx="16" fill="#13251D" stroke="#3FA876" stroke-width="1.5"/>
+  <text x="440" y="330" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#82E3B6" letter-spacing="1.5">AI GUARDRAIL ENGINE</text>
+  <text x="440" y="362" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="600" fill="#F2EFE8">Confidence Scoring (0.00–1.00)</text>
+  <text x="440" y="390" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#B5C0B5">Explainable lexical signal extraction</text>
+  <text x="440" y="414" font-family="JetBrains Mono, monospace" font-size="12" fill="#D4AF37">n8n Backend + React Ops Control Board</text>
+
+  <!-- Connectors right -->
+  <line x1="732" y1="324" x2="812" y2="324" stroke="#82E3B6" stroke-width="2"/>
+  <line x1="732" y1="366" x2="812" y2="366" stroke="#D4AF37" stroke-width="2"/>
+  <line x1="732" y1="408" x2="812" y2="408" stroke="#6B7566" stroke-width="2"/>
+
+  <!-- Routing tiers -->
+  <rect x="818" y="294" width="370" height="48" rx="10" fill="#162D22" stroke="#82E3B6" stroke-opacity="0.6"/>
+  <text x="838" y="316" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#82E3B6">P0 &amp; SCORE ≥ 0.80  →  AUTO-ESCALATE</text>
+  <text x="838" y="334" font-family="Inter, system-ui, sans-serif" font-size="12.5" fill="#D8E2DC">Linear ENG-XXXX + State Lock + Priority Ack</text>
+
+  <rect x="818" y="352" width="370" height="48" rx="10" fill="#231E12" stroke="#D4AF37" stroke-opacity="0.55"/>
+  <text x="838" y="374" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#D4AF37">SCORE &lt; 0.60  →  HUMAN-IN-THE-LOOP</text>
+  <text x="838" y="392" font-family="Inter, system-ui, sans-serif" font-size="12.5" fill="#E3DAC2">Review Queue + Macro + Golden Dataset Eval</text>
+
+  <rect x="818" y="410" width="370" height="44" rx="10" fill="#121A16" stroke="#2C3B33"/>
+  <text x="838" y="437" font-family="JetBrains Mono, monospace" font-size="12" fill="#8E9B93">P3 NOISE / MARKETING  →  SILENT AUTO-ARCHIVE</text>
+
+  <!-- Bottom KPI strip -->
+  <line x1="92" y1="518" x2="1188" y2="518" stroke="#1F3329" stroke-width="1"/>
+  <text x="92" y="566" font-family="Fraunces, Georgia, serif" font-size="34" font-weight="500" fill="#82E3B6">&lt; 250ms</text>
+  <text x="92" y="594" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#9AA89F">Benchmarked ingestion to Linear</text>
+
+  <text x="452" y="566" font-family="Fraunces, Georgia, serif" font-size="34" font-weight="500" fill="#82E3B6">~80%</text>
+  <text x="452" y="594" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#9AA89F">Routine &amp; P3 triage design (80/20)</text>
+
+  <text x="818" y="566" font-family="Fraunces, Georgia, serif" font-size="34" font-weight="500" fill="#D4AF37">Closed-Loop</text>
+  <text x="818" y="594" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#9AA89F">Golden Dataset continuous evals</text>
+</svg>

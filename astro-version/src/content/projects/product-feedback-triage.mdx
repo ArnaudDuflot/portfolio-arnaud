@@ -1,0 +1,52 @@
+---
+title: "Autonomous Multi-Channel Product Feedback Triage & AI Guardrail Engine"
+tag: "PRODUCT OPS BLUEPRINT · R&D"
+pitch: "Sub-250ms real-time ingestion, deterministic confidence routing, and Human-in-the-Loop evals across Zendesk, App Store, and WhatsApp."
+context: "After manually and semi-automatically managing 3,200+ multi-channel support cases at HelloBible, I designed this next-generation reference architecture as part of my personal Product Ops toolkit. High-growth product teams routinely suffer from two failure modes: hours of latency before P0 payment/crash bugs reach engineering, and naive LLM auto-routing hallucinations."
+result: "Built and benchmarked a working end-to-end prototype (n8n + React Ops Control Board) achieving sub-250ms P0 detection-to-Linear routing, deterministic confidence guardrails (< 0.60 Human-in-the-Loop isolation), idempotent state locks, and a closed-loop Golden Dataset workflow."
+hero: "/demos/product-feedback-triage-poster.svg"
+heroVideo: "/demos/product-feedback-triage.mp4"
+stack: ["n8n", "Webhooks & REST APIs", "LLM Guardrails", "Linear", "React", "Golden Dataset"]
+metrics:
+  - label: "P0 Routing Latency"
+    value: "< 250ms"
+    sublabel: "Benchmarked ingestion to Linear ENG-XXXX"
+  - label: "Triage Design (80/20)"
+    value: "~80%"
+    sublabel: "Routine classification & P3 noise absorbed"
+  - label: "Human-in-the-Loop"
+    value: "~15–20%"
+    sublabel: "Ambiguous edge cases (Score < 0.60)"
+publishedAt: 2026-11-30
+featured: false
+order: 2
+---
+
+## 1. The Operational Problem (Context)
+
+High-growth product teams drown in fragmented user feedback scattered across support tickets (Zendesk), public reviews (App Store), and direct messaging (WhatsApp). Manual triage creates two critical failure modes:
+
+- **Latency on P0 Revenue/Crash Bugs:** Critical payment failures wait hours in a general queue before reaching engineering.
+- **Automation Hallucinations:** Naive LLM auto-routing creates duplicate Linear issues, misclassifies ambiguous edge cases, or sends tone-deaf automated replies to frustrated users.
+
+---
+
+## 2. System Architecture & Engineering Decisions
+
+I architected an end-to-end event-driven triage pipeline (n8n backend + React Ops Control Board) designed around reliability, deterministic guardrails, and sub-250ms execution:
+
+- **Idempotent Multi-Channel Ingestion:** Normalizes incoming webhook payloads from Zendesk, App Store, and WhatsApp into a unified schema with deduplication keys to prevent double-ticket creation.
+- **Confidence-Threshold Routing (Deterministic Guardrails):**
+  - **High-Confidence Criticals (P0 & Score ≥ 0.80):** Bypass human queues entirely—automatically creates an engineering issue in Linear (`ENG-XXXX`), locks the UI escalation state to prevent duplicate triggers, and dispatches a priority acknowledgment to the user.
+  - **Ambiguous Edge Cases (Score < 0.60):** Halts automated escalation and isolates the item in a Human-in-the-Loop review queue, eliminating false positives.
+  - **Noise & Marketing (P3):** Auto-archived silently with zero user-facing pollution.
+- **Explainable Signal Extraction:** Surfaces exact lexical triggers extracted directly from the user's verbatim alongside the confidence score (`0.00–1.00`) so Ops teams can audit why a decision was made in seconds.
+- **Closed-Loop Golden Dataset (Continuous Evals):** Every human resolution (*Qualify & Reply*) triggers the appropriate Zendesk macro for the customer while logging the verified `(verbatim, label)` pair into a Golden Dataset to benchmark prompt updates and prevent model regression.
+
+---
+
+## 3. Strategic & Operational Impact
+
+- **Sub-250ms P0 Routing Latency:** Benchmarked end-to-end webhook ingestion to automated Linear issue creation (`ENG-XXXX`) with zero human queue delay.
+- **Deterministic Guardrails (80/20 Triage Design):** Designed to absorb ~80% of routine classification and P3 noise autonomously while isolating ambiguous edge cases (`< 0.60` confidence) for human audit.
+- **Audit-Ready AI Governance:** Replaces black-box LLM guesswork with explicit confidence thresholds, idempotent escalation locks, and a self-improving Golden Dataset evaluation loop.

@@ -6,14 +6,24 @@ import Footer from '../../components/Footer.astro';
 import VideoPlayer from '../../components/VideoPlayer.astro';
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects');
-  return projects.map((project) => ({
-    params: { slug: project.slug },
-    props: { project },
-  }));
+  const projects = (await getCollection('projects')).sort(
+    (a, b) => a.data.order - b.data.order
+  );
+  return projects.map((project, index) => {
+    const prev = index > 0 ? projects[index - 1] : null;
+    const next = index < projects.length - 1 ? projects[index + 1] : null;
+    return {
+      params: { slug: project.slug },
+      props: {
+        project,
+        prevProject: prev ? { slug: prev.slug, title: prev.data.title } : null,
+        nextProject: next ? { slug: next.slug, title: next.data.title } : null,
+      },
+    };
+  });
 }
 
-const { project } = Astro.props;
+const { project, prevProject, nextProject } = Astro.props;
 const { Content } = await project.render();
 const data = project.data;
 ---
@@ -57,8 +67,17 @@ const data = project.data;
 
       <!-- Hero media -->
       {data.heroVideo ? (
-        <div class="project__hero reveal">
-          <VideoPlayer src={data.heroVideo} poster={data.hero} />
+        <div class="project__hero project__hero--video reveal">
+          <video
+            class="project__video"
+            src={data.heroVideo}
+            poster={data.hero}
+            controls
+            playsinline
+            preload="metadata"
+          >
+            Your browser does not support HTML5 video playback.
+          </video>
         </div>
       ) : data.hero ? (
         <div class="project__hero reveal">
@@ -89,6 +108,28 @@ const data = project.data;
         <Content />
       </div>
 
+      <!-- Previous / Next navigation -->
+      {(prevProject || nextProject) && (
+        <nav class="project__pager reveal" aria-label="Adjacent case studies">
+          {prevProject ? (
+            <a href={`/projects/${prevProject.slug}`} class="project__pager-link project__pager-link--prev">
+              <span class="project__pager-label">← Previous case study</span>
+              <span class="project__pager-title">{prevProject.title}</span>
+            </a>
+          ) : (
+            <div aria-hidden="true"></div>
+          )}
+          {nextProject ? (
+            <a href={`/projects/${nextProject.slug}`} class="project__pager-link project__pager-link--next">
+              <span class="project__pager-label">Next case study →</span>
+              <span class="project__pager-title">{nextProject.title}</span>
+            </a>
+          ) : (
+            <div aria-hidden="true"></div>
+          )}
+        </nav>
+      )}
+
       <!-- Contact / CTA -->
       <div class="project__contact reveal">
         <h3 class="project__contact-title">Want to talk about something like this?</h3>
@@ -99,7 +140,7 @@ const data = project.data;
           <button class="btn btn--primary" id="copyEmailBtnProject" type="button" aria-label="Copy email">
             duflot.arnaud@gmail.com
           </button>
-          <a href="https://www.linkedin.com/in/arnaud-duflot-383192119/" class="btn btn--ghost" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="https://www.linkedin.com/in/arnaudduflot" class="btn btn--ghost" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
           <a href="/assets/cv-arnaud-duflot.pdf" class="btn btn--ghost" download>Download CV</a>
         </div>
         <div class="project__contact-toast" id="copyToastProject" role="status" aria-live="polite">Email copied to clipboard</div>
@@ -177,8 +218,53 @@ const data = project.data;
     transition: color 0.2s var(--ease-out);
   }
 
+  .project__pager {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 4rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .project__pager-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1.25rem 1.4rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    transition: border-color 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+  }
+
+  .project__pager-link--next {
+    text-align: right;
+  }
+
+  .project__pager-link:hover {
+    border-color: var(--accent-border);
+    transform: translateY(-2px);
+  }
+
+  .project__pager-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .project__pager-title {
+    font-family: var(--font-serif);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--text);
+  }
+
   .project__contact {
-    margin-top: 5rem;
+    margin-top: 3rem;
     padding: 3rem 2.5rem;
     background: var(--surface);
     border: 1px solid var(--border);
@@ -221,6 +307,12 @@ const data = project.data;
   }
 
   @media (max-width: 767px) {
+    .project__pager {
+      grid-template-columns: 1fr;
+    }
+    .project__pager-link--next {
+      text-align: left;
+    }
     .project__contact {
       padding: 2rem 1.5rem;
     }
@@ -301,6 +393,19 @@ const data = project.data;
     display: block;
     object-fit: cover;
     object-position: top center;
+  }
+
+  .project__hero--video {
+    aspect-ratio: 16 / 9;
+    background: var(--bg-deep);
+  }
+
+  .project__hero--video .project__video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    background: var(--bg-deep);
   }
 
   .project__metrics {
@@ -419,6 +524,14 @@ const data = project.data;
     margin-bottom: 0.5rem;
     list-style: disc;
     color: var(--text-muted);
+  }
+
+  .project__content :global(li > ul) {
+    margin: 0.6rem 0 0.75rem 1.25rem;
+  }
+
+  .project__content :global(li > ul > li) {
+    list-style: circle;
   }
 
   .project__content :global(blockquote) {
