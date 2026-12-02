@@ -64,6 +64,7 @@ const ogImage = new URL(image, Astro.site).toString();
 
   <ViewTransitions />
   <slot name="head" />
+  <!-- Cloudflare Web Analytics --><script is:inline type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "986fb2f9e0cf4d1f98026507d618cf26"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
