@@ -1,5 +1,5 @@
 (function () {
-  var emailAddress = 'duflot.arnaud@gmail.com';
+  var emailAddress = 'duflot.arnaud@proton.me';
 
   function showCopied(toast) {
     toast.classList.add('visible');

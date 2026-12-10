@@ -201,7 +201,7 @@
   });
 
   /* ─── Copy email to clipboard ─── */
-  var emailAddress = "duflot.arnaud@gmail.com";
+  var emailAddress = "duflot.arnaud@proton.me";
 
   function setupCopyButton(btnId, toastId) {
     var btn = document.getElementById(btnId);
