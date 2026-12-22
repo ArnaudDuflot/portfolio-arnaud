@@ -7,7 +7,7 @@ export async function GET({ site }) {
   const urls = [
     { loc: `${baseUrl}/`, changefreq: 'monthly', priority: '1.0' },
     ...projects.map((p) => ({
-      loc: `${baseUrl}/projects/${p.slug}/`,
+      loc: `${baseUrl}/projects/${p.slug}`,
       changefreq: 'monthly',
       priority: '0.8',
     })),

@@ -11,7 +11,6 @@ const isHome = pathname === '/';
 
     <nav class="nav__links" aria-label="Main navigation">
       <a href={isHome ? '#work' : '/#work'}>Work</a>
-      <a href={isHome ? '#approach' : '/#approach'}>Approach</a>
       <a href={isHome ? '#about' : '/#about'}>About</a>
       <a href={isHome ? '#contact' : '/#contact'}>Contact</a>
     </nav>
@@ -27,10 +26,10 @@ const isHome = pathname === '/';
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(10, 20, 16, 0.7);
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    border-bottom: 1px solid rgba(31, 42, 36, 0.5);
+    background: var(--nav-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
   }
 
   .nav__inner {
@@ -55,13 +54,12 @@ const isHome = pathname === '/';
 
   .nav__dot {
     display: inline-block;
-    width: 7px;
-    height: 7px;
-    background: var(--accent-bright);
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
     border-radius: 50%;
     margin-left: 4px;
     vertical-align: middle;
-    box-shadow: 0 0 8px rgba(130, 227, 182, 0.6);
     transition: transform 0.2s var(--ease-spring);
   }
 

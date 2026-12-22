@@ -1,83 +1,83 @@
----
-const year = new Date().getFullYear();
----
-
 <footer class="footer">
   <div class="container footer__inner">
     <div class="footer__brand">
       <span class="footer__name">Arnaud Duflot<span class="footer__dot"></span></span>
-      <p class="footer__tagline">Product Manager · Product Ops · Paris</p>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <span class="footer__role">AI Product Builder &amp; Product Ops · Paris</span>
     </div>
-    <div class="footer__meta">
-      <p>&copy; {year} - Built with Astro, in Paris.</p>
-    </div>
+    <nav class="footer__links" aria-label="Footer links">
+      <a href="mailto:duflot.arnaud@proton.me">duflot.arnaud@proton.me</a>
+      <a href="https://www.linkedin.com/in/arnaudduflot/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <a href="/assets/cv-arnaud-duflot.pdf" download>CV (PDF)</a>
+    </nav>
   </div>
 </footer>
 
 <style>
   .footer {
     border-top: 1px solid var(--border);
-    padding: 4rem 0 3rem;
-    margin-top: 6rem;
+    padding: 2rem 0;
+    margin-top: 3.5rem;
     background: var(--bg-deep);
     position: relative;
     z-index: 1;
   }
 
   .footer__inner {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .footer__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
   }
 
   .footer__name {
     font-family: var(--font-serif);
-    font-size: 1.25rem;
+    font-size: 1.1rem;
     font-weight: 500;
     color: var(--text);
   }
 
   .footer__dot {
     display: inline-block;
-    width: 6px;
-    height: 6px;
-    background: var(--accent-bright);
+    width: 5px;
+    height: 5px;
+    background: var(--accent);
     border-radius: 50%;
     margin-left: 3px;
     vertical-align: middle;
   }
 
-  .footer__tagline {
-    color: var(--text-faint);
-    font-size: 0.875rem;
-    margin-top: 0.5rem;
+  .footer__sep {
+    color: var(--border-strong);
   }
 
-  .footer__meta {
-    text-align: right;
+  .footer__role {
     color: var(--text-faint);
     font-size: 0.875rem;
   }
 
-  .footer__signature {
-    font-style: italic;
-    margin-top: 0.75rem;
-    max-width: 320px;
-    margin-left: auto;
-    line-height: 1.5;
-    color: var(--text-faint);
+  .footer__links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    font-size: 0.875rem;
+    color: var(--text-muted);
   }
 
-  @media (max-width: 767px) {
-    .footer__inner {
-      grid-template-columns: 1fr;
-      gap: 2rem;
-    }
-    .footer__meta {
-      text-align: left;
-    }
-    .footer__signature {
-      margin-left: 0;
-    }
+  .footer__links a {
+    transition: color 0.2s var(--ease-out);
+  }
+
+  .footer__links a:hover {
+    color: var(--accent-bright);
   }
 </style>

@@ -10,15 +10,20 @@ interface Props {
   heroVideo?: string;
   stack: string[];
   featured?: boolean;
+  lead?: boolean;
+  keyMetric?: {
+    label: string;
+    value: string;
+  };
 }
 
-const { slug, title, tag, pitch, hero, heroVideo, stack, featured } = Astro.props;
+const { slug, title, tag, pitch, hero, heroVideo, stack, featured, lead, keyMetric } = Astro.props;
 ---
 
-<a href={`/projects/${slug}`} class="card reveal">
+<a href={`/projects/${slug}`} class:list={['card', 'reveal', { 'card--lead': lead }]}>
   {hero ? (
     <div class="card__media-wrap">
-      <img src={hero} alt={`Preview of ${title}`} loading="lazy" decoding="async" class="card__media" />
+      <img src={hero} alt={`Preview of ${title}`} loading={lead ? 'eager' : 'lazy'} decoding="async" class="card__media" />
       {heroVideo && (
         <span class="card__video-badge" aria-label="Includes demo video">▶ Demo video</span>
       )}
@@ -36,11 +41,19 @@ const { slug, title, tag, pitch, hero, heroVideo, stack, featured } = Astro.prop
     </div>
     <h3 class="card__title">{title}</h3>
     <p class="card__pitch">{pitch}</p>
+
+    {keyMetric && (
+      <div class="card__metric">
+        <span class="card__metric-value">{keyMetric.value}</span>
+        <span class="card__metric-label">{keyMetric.label}</span>
+      </div>
+    )}
+
     <div class="card__stack">
       {stack.slice(0, 4).map((tech) => <span class="pill">{tech}</span>)}
     </div>
     <span class="card__arrow" aria-hidden="true">
-      Read case study →
+      Read case study <span class="card__arrow-icon">→</span>
     </span>
   </div>
 </a>
@@ -53,28 +66,41 @@ const { slug, title, tag, pitch, hero, heroVideo, stack, featured } = Astro.prop
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     overflow: hidden;
-    transition: all 0.4s var(--ease-out);
+    transition: transform 0.22s var(--ease-out), border-color 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
     position: relative;
   }
 
-  .card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at top right, rgba(130, 227, 182, 0.08), transparent 50%);
-    opacity: 0;
-    transition: opacity 0.4s var(--ease-out);
-    pointer-events: none;
-  }
-
   .card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-2px);
     border-color: var(--accent-border);
-    box-shadow: var(--shadow-md), var(--shadow-glow);
+    box-shadow: var(--shadow-md);
   }
 
-  .card:hover::before {
-    opacity: 1;
+  .card--lead {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: stretch;
+  }
+
+  .card--lead .card__media-wrap {
+    height: 100%;
+  }
+
+  .card--lead .card__media {
+    height: 100%;
+    aspect-ratio: auto;
+    border-bottom: none;
+    border-right: 1px solid var(--border);
+  }
+
+  .card--lead .card__body {
+    padding: 2.25rem;
+    justify-content: center;
+  }
+
+  .card--lead .card__title {
+    font-size: clamp(1.65rem, 2.5vw, 2.1rem);
   }
 
   .card__media:global(.video-player) {
@@ -88,13 +114,14 @@ const { slug, title, tag, pitch, hero, heroVideo, stack, featured } = Astro.prop
     object-position: center;
     background: var(--bg-deep);
     border-bottom: 1px solid var(--border);
-    padding: 1.25rem;
+    padding: 1rem;
     box-sizing: border-box;
   }
 
   .card__media-wrap {
     position: relative;
     overflow: hidden;
+    background: var(--bg-deep);
   }
 
   .card__video-badge {
@@ -105,20 +132,19 @@ const { slug, title, tag, pitch, hero, heroVideo, stack, featured } = Astro.prop
     font-size: 0.6875rem;
     font-weight: 600;
     letter-spacing: 0.04em;
-    color: var(--accent-bright);
-    background: rgba(10, 20, 16, 0.88);
-    border: 1px solid var(--accent-border);
+    color: var(--btn-primary-text);
+    background: var(--accent-bright);
+    border: 1px solid var(--accent-deep);
     border-radius: var(--radius-full);
-    backdrop-filter: blur(8px);
     pointer-events: none;
   }
 
   .card__media--empty {
-    background: linear-gradient(135deg, var(--surface) 0%, var(--bg-deep) 100%);
+    background: var(--bg-deep);
   }
 
   .card__body {
-    padding: 1.75rem;
+    padding: 1.65rem;
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
@@ -133,14 +159,16 @@ const { slug, title, tag, pitch, hero, heroVideo, stack, featured } = Astro.prop
   }
 
   .card__tag {
+    font-family: var(--font-mono);
     font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
+    font-weight: 500;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--accent-muted);
   }
 
   .card__featured {
+    font-family: var(--font-mono);
     font-size: 0.625rem;
     font-weight: 600;
     letter-spacing: 0.06em;
@@ -153,46 +181,96 @@ const { slug, title, tag, pitch, hero, heroVideo, stack, featured } = Astro.prop
 
   .card__title {
     font-family: var(--font-serif);
-    font-size: 1.5rem;
+    font-size: 1.45rem;
     font-weight: 500;
     line-height: 1.2;
     color: var(--text);
     letter-spacing: -0.02em;
+    text-wrap: balance;
   }
 
   .card__pitch {
     color: var(--text-muted);
     font-size: 0.9375rem;
     line-height: 1.6;
-    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card__metric {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .card__metric-value {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--accent-bright);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card__metric-label {
+    font-size: 0.8125rem;
+    color: var(--text-faint);
   }
 
   .card__stack {
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
-    margin-top: 0.5rem;
+    margin-top: 0.25rem;
   }
 
   .pill {
     padding: 0.25rem 0.65rem;
+    font-family: var(--font-mono);
     font-size: 0.6875rem;
     font-weight: 500;
     color: var(--text-muted);
-    background: rgba(242, 239, 232, 0.04);
+    background: var(--pill-bg);
     border: 1px solid var(--border);
     border-radius: var(--radius-full);
   }
 
   .card__arrow {
-    margin-top: 0.75rem;
+    margin-top: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
     color: var(--accent-bright);
     font-size: 0.875rem;
     font-weight: 500;
-    transition: gap 0.2s var(--ease-out);
   }
 
-  .card:hover .card__arrow {
-    letter-spacing: 0.02em;
+  .card__arrow-icon {
+    display: inline-block;
+    transition: transform 0.2s var(--ease-out);
+  }
+
+  .card:hover .card__arrow-icon {
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 900px) {
+    .card--lead {
+      grid-template-columns: 1fr;
+    }
+
+    .card--lead .card__media {
+      aspect-ratio: 16 / 10;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card--lead .card__body {
+      padding: 1.65rem;
+    }
   }
 </style>

@@ -6,7 +6,6 @@ const prefix = isHome ? '' : '/';
 
 <nav class="mobile-nav" aria-label="Section navigation">
   <a href={`${prefix}#work`} class="mobile-nav__link">Work</a>
-  <a href={`${prefix}#approach`} class="mobile-nav__link">Approach</a>
   <a href={`${prefix}#about`} class="mobile-nav__link">About</a>
   <a href={`${prefix}#contact`} class="mobile-nav__link">Contact</a>
 </nav>
@@ -26,13 +25,13 @@ const prefix = isHome ? '' : '/';
       z-index: 60;
       justify-content: space-around;
       align-items: center;
-      height: 56px;
+      height: calc(56px + env(safe-area-inset-bottom, 0));
       padding: 0 0.5rem;
       padding-bottom: env(safe-area-inset-bottom, 0);
-      background: rgba(10, 20, 16, 0.92);
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      border-top: 1px solid rgba(31, 42, 36, 0.6);
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
     }
 
     .mobile-nav__link {
@@ -65,7 +64,6 @@ const prefix = isHome ? '' : '/';
       height: 2px;
       background: var(--accent-bright);
       border-radius: 2px;
-      box-shadow: 0 0 8px rgba(130, 227, 182, 0.5);
     }
   }
 </style>

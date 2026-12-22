@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+  <defs>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#246342"/>
+    </marker>
+    <marker id="arrowBrass" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9A7228"/>
+    </marker>
+  </defs>
+
+  <!-- Warm Oat Milk paper canvas -->
+  <rect width="1280" height="800" fill="#EFE8DA"/>
+
+  <!-- Top bar: subtle workflow label + minimal legend -->
+  <text x="56" y="96" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="500" fill="#4F5E54" letter-spacing="1.4">WORKFLOW 1 · DAILY SOURCING (18 NODES)</text>
+
+  <circle cx="848" cy="91" r="5" fill="#246342"/>
+  <text x="862" y="96" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" fill="#3A4B41">Code (deterministic)</text>
+
+  <circle cx="1064" cy="91" r="5" fill="#8C641C"/>
+  <text x="1078" y="96" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" fill="#7B5616">LLM (probabilistic)</text>
+
+  <!-- ==================== 4-BLOCK DETERMINISTIC SANDWICH ==================== -->
+
+  <!-- Block 01: Memory & Search -->
+  <rect x="56" y="144" width="265" height="352" rx="16" fill="#F7F3EA" stroke="#CFC4B0" stroke-width="1.5"/>
+  <text x="84" y="190" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="600" fill="#246342" letter-spacing="1">01 · CODE</text>
+  <text x="84" y="244" font-family="Inter, system-ui, sans-serif" font-size="27" font-weight="600" fill="#173222" letter-spacing="-0.5">Memory &amp;</text>
+  <text x="84" y="278" font-family="Inter, system-ui, sans-serif" font-size="27" font-weight="600" fill="#173222" letter-spacing="-0.5">Search</text>
+  <text x="84" y="346" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#3F5046">Sheet + Gmail dedup</text>
+  <text x="84" y="382" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#3F5046">10 Tavily queries</text>
+  <text x="84" y="418" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#3F5046">14 ATS job boards</text>
+
+  <!-- Arrow 01 -> 02 -->
+  <line x1="321" y1="320" x2="351" y2="320" stroke="#246342" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+  <!-- Block 02: Pre-filter & Live ATS -->
+  <rect x="357" y="144" width="265" height="352" rx="16" fill="#F7F3EA" stroke="#246342" stroke-width="1.5"/>
+  <text x="385" y="190" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="600" fill="#246342" letter-spacing="1">02 · CODE</text>
+  <text x="385" y="244" font-family="Inter, system-ui, sans-serif" font-size="27" font-weight="600" fill="#173222" letter-spacing="-0.5">Pre-filter &amp;</text>
+  <text x="385" y="278" font-family="Inter, system-ui, sans-serif" font-size="27" font-weight="600" fill="#173222" letter-spacing="-0.5">Live ATS</text>
+  <text x="385" y="346" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15.5" font-weight="600" fill="#1B4D32">195 -&gt; 104 (-47%)</text>
+  <text x="385" y="382" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#3F5046">0 LLM tokens spent</text>
+  <text x="385" y="418" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#3F5046">Live API + form fields</text>
+
+  <!-- Arrow 02 -> 03 -->
+  <line x1="622" y1="320" x2="652" y2="320" stroke="#9A7228" stroke-width="2" marker-end="url(#arrowBrass)"/>
+
+  <!-- Block 03: Score & Draft (LLM isolated) -->
+  <rect x="658" y="144" width="265" height="352" rx="16" fill="#FAF2DF" stroke="#9A7228" stroke-width="2"/>
+  <text x="686" y="190" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="600" fill="#7B5616" letter-spacing="1">03 · LLM</text>
+  <text x="686" y="244" font-family="Inter, system-ui, sans-serif" font-size="27" font-weight="600" fill="#2B2118" letter-spacing="-0.5">Score &amp;</text>
+  <text x="686" y="278" font-family="Inter, system-ui, sans-serif" font-size="27" font-weight="600" fill="#2B2118" letter-spacing="-0.5">Draft</text>
+  <text x="686" y="346" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#52422E">Gemini Flash-Lite</text>
+  <text x="686" y="382" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#52422E">Offline raw text only</text>
+  <text x="686" y="418" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#52422E">Quotes + ATS answers</text>
+
+  <!-- Arrow 03 -> 04 -->
+  <line x1="923" y1="320" x2="953" y2="320" stroke="#246342" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+  <!-- Block 04: Gatekeeper & Output -->
+  <rect x="959" y="144" width="265" height="352" rx="16" fill="#E8EFE9" stroke="#1B4D32" stroke-width="2"/>
+  <text x="987" y="190" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="600" fill="#1B4D32" letter-spacing="1">04 · CODE</text>
+  <text x="987" y="244" font-family="Inter, system-ui, sans-serif" font-size="27" font-weight="600" fill="#173222" letter-spacing="-0.5">Gatekeeper</text>
+  <text x="987" y="278" font-family="Inter, system-ui, sans-serif" font-size="27" font-weight="600" fill="#173222" letter-spacing="-0.5">&amp; Output</text>
+  <text x="987" y="346" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#2A4434">Exact quote check</text>
+  <text x="987" y="382" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#2A4434">&lt;=3 yrs · UK/W2 block</text>
+  <text x="987" y="418" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#2A4434">Proton email + Sheet</text>
+
+  <!-- ==================== WORKFLOW 2 STRIP ==================== -->
+  <rect x="56" y="556" width="1168" height="168" rx="16" fill="#F7F3EA" stroke="#D6CBB7" stroke-width="1.5"/>
+  <text x="84" y="598" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="500" fill="#4F5E54" letter-spacing="1.4">WORKFLOW 2 · GMAIL SYNC (15 NODES · 3x/DAY)</text>
+
+  <!-- Mini step 1 -->
+  <rect x="84" y="622" width="232" height="72" rx="10" fill="#EFE8DA" stroke="#CFC4B0" stroke-width="1.25"/>
+  <text x="200" y="654" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600" fill="#173222">Recruiter replies</text>
+  <text x="200" y="677" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" fill="#46554B">Last 14 days (Gmail)</text>
+
+  <line x1="316" y1="658" x2="348" y2="658" stroke="#9A7228" stroke-width="1.75" marker-end="url(#arrowBrass)"/>
+
+  <!-- Mini step 2 (LLM) -->
+  <rect x="354" y="622" width="218" height="72" rx="10" fill="#FAF2DF" stroke="#9A7228" stroke-width="1.5"/>
+  <text x="463" y="654" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600" fill="#2B2118">LLM classify</text>
+  <text x="463" y="677" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" fill="#7B5616">Status + exact quote</text>
+
+  <line x1="572" y1="658" x2="604" y2="658" stroke="#246342" stroke-width="1.75" marker-end="url(#arrowGreen)"/>
+
+  <!-- Mini step 3 (JS Guard) -->
+  <rect x="610" y="622" width="292" height="72" rx="10" fill="#E8EFE9" stroke="#246342" stroke-width="1.5"/>
+  <text x="756" y="654" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600" fill="#173222">JS Gatekeeper</text>
+  <text x="756" y="677" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" fill="#1B4D32">Score &gt;=85% + exact match</text>
+
+  <line x1="902" y1="658" x2="934" y2="658" stroke="#246342" stroke-width="1.75" marker-end="url(#arrowGreen)"/>
+
+  <!-- Mini step 4 (Output) -->
+  <rect x="940" y="622" width="256" height="72" rx="10" fill="#EFE8DA" stroke="#CFC4B0" stroke-width="1.25"/>
+  <text x="1068" y="654" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600" fill="#173222">Sheet update</text>
+  <text x="1068" y="677" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" fill="#46554B">0 false positives (dryRun)</text>
+</svg>

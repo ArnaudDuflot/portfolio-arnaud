@@ -1,14 +1,15 @@
 ---
-title: "Validating Weekly Releases Across HelloBible's 20+ Services"
-tag: "RELEASE OPS"
-pitch: "HelloBible's home screen alone gives access to 20+ services - independent user paths with their own logic and edge cases - shipped by an offshore dev team on a weekly release cadence. Throughout 2025 I handled release validation across all services: I wrote the specs, tested every release, and drove the release validation process before each production deployment. The system that made that possible: AI-assisted specs to reduce clarification back-and-forth with offshore devs, a structured Google Sheet test plan covering every service, and three explicit test layers (staging, release candidate, production)."
-context: "HelloBible is a complex app with 20+ services accessible from the home screen alone. The dev team was offshore, around 5 devs. Releases shipped on a weekly cadence. A regression in one service could silently break another."
-result: "Weekly releases shipped through this system throughout 2025. AI-assisted ticket writing reduced clarification back-and-forth with the offshore team. The Google Sheet test plan structured the cross-service testing routine before every release. Three test layers gave the team a clear escalation path proportional to release risk."
+title: "Owning Product Quality & QA Across ~75 HelloBible Releases"
+tag: "PRODUCT QUALITY · RELEASE OPS"
+pitch: "I owned the pre-launch QA gate across ~75 weekly releases and 20+ independent app services at HelloBible. Built a three-part system: AI-standardized dev specs, a 30-path cross-service test matrix, and risk-tiered validation that caught regressions without slowing engineers."
+context: "HelloBible's home screen exposes 20+ independent services shipped on a weekly cadence. A regression in one feature could silently break another, and vague tickets cost days of back-and-forth with an offshore engineering team."
+result: "Roughly 75 weekly releases validated between February 2025 and July 2026. Standardized English specs cut clarification loops with developers, the Google Sheet test matrix caught regressions before production, and three risk-based QA layers kept release velocity proportional to change risk."
+hero: "/assets/release-validation-architecture.svg"
 stack: ["Monday", "Google Sheets", "ChatGPT/Claude", "TestFlight", "Android testing"]
 metrics:
-  - label: "Release cadence"
-    value: "Weekly"
-    sublabel: "Throughout 2025"
+  - label: "Releases validated"
+    value: "~75"
+    sublabel: "Feb 2025 to Jul 2026 (~1/week)"
   - label: "Services in scope"
     value: "20+"
     sublabel: "User paths from home screen"
@@ -19,7 +20,7 @@ publishedAt: 2026-05-15
 order: 6
 ---
 
-Throughout 2025, I handled release validation across HelloBible's services. I wrote the specs, tested every release across 20+ services, and drove the release validation process before each production deployment. The work itself isn't a build. It's a function. This case study focuses on the release validation system I built to support weekly releases across multiple services.
+Over 18 months at HelloBible (February 2025 to July 2026), I owned product quality and pre-release QA across roughly 75 weekly releases and 20+ app services. Before the founder gave final sign-off to publish, I wrote standardized specs, inspected every build end-to-end on iOS and Android to catch regressions early, and matched testing depth to release risk.
 
 ---
 

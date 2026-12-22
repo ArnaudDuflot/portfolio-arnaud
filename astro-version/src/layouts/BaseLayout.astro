@@ -11,7 +11,7 @@ interface Props {
 
 const {
   title,
-  description = "Product Manager & Product Ops (AI, Data & Automation). Ex-Right Hand to Founder at HelloBible (15k → 280k downloads today). I spot product & operational friction and ship the systems that remove it.",
+  description = "AI Product Builder & Product Operations. Ex-Right Hand to Founder at HelloBible (15k to 280k downloads). Turning product discovery, QA, and operational bottlenecks into shipped internal systems.",
   image = "/assets/og-image.png"
 } = Astro.props;
 
@@ -37,7 +37,7 @@ const ogImage = new URL(image, Astro.site).toString();
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogImage} />
-  <meta name="theme-color" content="#0A1410" />
+  <meta name="theme-color" content="#EFE8DA" />
   <link rel="canonical" href={canonical} />
 
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
@@ -68,25 +68,6 @@ const ogImage = new URL(image, Astro.site).toString();
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
-  <div class="atmosphere" aria-hidden="true"></div>
-  <canvas id="forest-canvas" aria-hidden="true"></canvas>
-  <canvas id="webgl-canvas" aria-hidden="true"></canvas>
-
-  <!-- Filaments SVG - visible on all pages -->
-  <svg class="filaments-global" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-    <path class="fg f1" d="M-40,300 Q200,150 500,250 T900,200 T1300,120 T1500,60"/>
-    <path class="fg f2" d="M-40,500 Q250,380 520,440 T880,320 T1200,370 T1500,280"/>
-    <path class="fg f3" d="M700,950 Q680,700 760,480 T820,200 T860,-20"/>
-    <path class="fg f4" d="M200,950 Q240,720 190,530 T310,290 T360,40"/>
-    <path class="fg f5" d="M1100,950 Q1080,700 1160,500 T1200,220 T1220,-20"/>
-    <circle class="fn" cx="500" cy="250" r="2.5"/>
-    <circle class="fn" cx="520" cy="440" r="2"/>
-    <circle class="fn" cx="760" cy="480" r="2.5"/>
-    <circle class="fn" cx="240" cy="530" r="2"/>
-    <circle class="fn" cx="820" cy="200" r="3"/>
-    <circle class="fn" cx="1160" cy="500" r="2"/>
-    <circle class="fn" cx="900" cy="200" r="2"/>
-  </svg>
 
   <slot name="nav">
     <slot name="default-nav" />
@@ -103,10 +84,5 @@ const ogImage = new URL(image, Astro.site).toString();
   <script is:inline src="/scripts/copy-email.js"></script>
   <script is:inline src="/scripts/video-player.js"></script>
   <script is:inline src="/scripts/mobile-nav.js"></script>
-
-  <script is:inline src="/scripts/forest-tier.js"></script>
-  <script is:inline src="/scripts/forest-canvas.js"></script>
-  <script is:inline src="/scripts/forest-webgl.js"></script>
-  <script is:inline src="/scripts/forest-filaments.js"></script>
 </body>
 </html>
