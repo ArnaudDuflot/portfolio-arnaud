@@ -4,20 +4,20 @@
    ============================================ */
 
 :root {
-  /* Core paper palette (Oat Milk) */
-  --bg: #EFE8DA;
-  --bg-deep: #E3D9C6;
-  --surface: #F7F3EA;
-  --surface-elevated: #FCF9F3;
-  --border: #D6CBB7;
-  --border-strong: #BDB099;
-  --nav-bg: rgba(239, 232, 218, 0.9);
-  --pill-bg: rgba(23, 50, 34, 0.05);
+  /* Core paper palette (Warm Oat Paper - calibrated for neutral D65 screens) */
+  --bg: #EAE1CF;
+  --bg-deep: #DFD4BF;
+  --surface: #F3ECE0;
+  --surface-elevated: #F8F3E9;
+  --border: #CFC2AA;
+  --border-strong: #B6A78C;
+  --nav-bg: rgba(234, 225, 207, 0.9);
+  --pill-bg: rgba(23, 50, 34, 0.055);
 
-  /* Ink / Text (Deep Forest Ink - WCAG AA+ on Oat Milk) */
+  /* Ink / Text (Deep Forest Ink - WCAG AA+ on Warm Oat Paper) */
   --text: #173222;
-  --text-muted: #3A4B41;
-  --text-faint: #4F5E54;
+  --text-muted: #37483E;
+  --text-faint: #48574E;
 
   /* Accent - Deep Forest Ink */
   --accent-bright: #1B4D32;
@@ -209,13 +209,13 @@ main {
 }
 
 .btn--ghost {
-  background: var(--surface);
+  background: transparent;
   color: var(--text);
   border-color: var(--border-strong);
 }
 
 .btn--ghost:hover {
-  background: var(--surface-elevated);
+  background: rgba(23, 50, 34, 0.05);
   border-color: var(--accent-border);
   transform: translateY(-1px);
 }
