@@ -543,6 +543,62 @@ const ogImage = data.hero && !data.hero.endsWith('.svg') ? data.hero : '/assets/
     color: var(--text-faint);
   }
 
+  /* Simple vertical timeline block */
+  .project__content :global(.timeline) {
+    max-width: 680px;
+    margin: 1.5rem 0 2rem;
+    padding: 1.35rem 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .project__content :global(.timeline__item) {
+    position: relative;
+    padding-left: 1.35rem;
+    border-left: 2px solid var(--accent-border);
+  }
+
+  .project__content :global(.timeline__item::before) {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 0.35rem;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .project__content :global(.timeline__item--highlight) {
+    border-left-color: var(--accent);
+  }
+
+  .project__content :global(.timeline__item--highlight::before) {
+    background: var(--accent-bright);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .project__content :global(.timeline__time) {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent-bright);
+    letter-spacing: 0.03em;
+    margin-bottom: 0.2rem;
+  }
+
+  .project__content :global(.timeline__text) {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--text-muted);
+  }
+
   /* Pager */
   .project__pager {
     display: grid;

@@ -3,20 +3,21 @@ title: "Job Sourcing Harness: Deterministic Guardrails Around an LLM"
 tag: "AI WORKFLOWS · ACTIVE PILOT"
 pitch: "Two self-hosted n8n workflows that replace a fragile daily prompt with structured memory, live ATS reads, deterministic JavaScript checks, and Gmail-to-Sheets status sync."
 context: "Running a daily AI prompt for job search meant repeating the same exclusion rules every morning. Dead links, false-remote posts, and experience caps buried in job descriptions still slipped through."
-result: "Two self-hosted n8n workflows (18 and 15 nodes) running live on my own job search. JavaScript code enforces deduplication, eligibility rules, and verbatim quote checks before and after a lightweight Gemini model scores roles and drafts ATS form answers."
+result: "Two self-hosted n8n workflows (18 and 15 nodes) running live on my own job search. First verified Day+1 result: HR interview invite received in under 15 hours for BeReal's AI Product Builder role, a posting naive company-level blocking would have dropped. Cumulative metrics will be updated at Day+14."
 hero: "/assets/job-harness-architecture.svg"
 images:
+  - "/assets/job-harness-interview-proof.png"
   - "/assets/job-harness-proton-digest.png"
   - "/assets/job-harness-n8n-sourcing.png"
   - "/assets/job-harness-n8n-sync.png"
 stack: ["n8n", "JavaScript", "ATS APIs", "Gemini 3.5 Flash-Lite", "Tavily API", "Gmail + Sheets"]
 metrics:
+  - label: "Day+1 verified result"
+    value: "< 15h"
+    sublabel: "Detection to 1st HR interview invite (BeReal)"
   - label: "Noise cut pre-LLM"
     value: "47%"
     sublabel: "91 / 195 results dropped in JS, 0 tokens"
-  - label: "Monthly run cost"
-    value: "~€9/mo"
-    sublabel: "Self-hosted n8n · Tavily free · Gemini credits"
   - label: "Time saved (est.)"
     value: "~45 min/day"
     sublabel: "Search, link checks, ATS form answers & sync"
@@ -67,10 +68,36 @@ Both workflows run locally on self-hosted n8n and share one Google Sheet as the 
 
 ---
 
-## Day-1 pilot run (Dec 21, 2026)
+## First verified results (Day+1, Dec 21 to 22, 2026)
+
+<div class="timeline">
+  <div class="timeline__item">
+    <span class="timeline__time">Mon Dec 21 · ~22:16</span>
+    <p class="timeline__text"><strong>First full run surfaces BeReal ("AI Product Builder", 95/100, #1 priority).</strong> BeReal was already in my tracking Sheet ("AI Product Builder &amp; Chief of Staff", sent Dec 4). Granular deduplication by URL, ATS ID, and role title kept and flagged it as a distinct opening instead of blocking the entire company.</p>
+  </div>
+  <div class="timeline__item">
+    <span class="timeline__time">Mon Dec 21 · ~22:48</span>
+    <p class="timeline__text"><strong>Final live deployment</strong> of both workflows (Sourcing v2.2 with fetch cap raised from 60 to 110, plus Sync Gmail).</p>
+  </div>
+  <div class="timeline__item timeline__item--highlight">
+    <span class="timeline__time">Tue Dec 22 · 12:59 (&lt; 15 hours after detection)</span>
+    <p class="timeline__text"><strong>First HR interview invite received</strong> for that exact BeReal role (interview slot confirmed for December 29).</p>
+  </div>
+</div>
+
+<figure>
+  <img class="img-warm" src="/assets/job-harness-interview-proof.png" alt="Anonymized BeReal HR interview invitation email received December 22 at 12:59 for the AI Product Builder role, with the Ashby booking link redacted" />
+  <figcaption>Anonymized HR interview invite received Dec 22 at 12:59, under 15 hours after detection (Ashby booking URL redacted; click image to zoom).</figcaption>
+</figure>
+
+### Immediate effect of raising the fetch cap (same evening)
+
+Raising `maxCandidatesToFetch` from 60 to 110 in v2.2 immediately surfaced **5 additional qualified roles** that same evening: **Yousign** (`90/100`, `<= 1 yr` experience), **Growetalents** (`85/100`), **Skello** (`85/100`, flagged distinct from Chief of Staff), **Sigma Nova** (`85/100`), and **Musixmatch** (`75/100`).
+
+### Initial pilot funnel &amp; guardrails
 
 ```
-Sourcing funnel (first pilot run, 60-posting fetch cap; later raised to 110)
+Sourcing funnel (first pilot run, 60-posting fetch cap; raised to 110 in v2.2)
 195 raw results (10 queries, 14 domains)
  -> 104 after JS pre-filter & dedup (91 dropped, 0 LLM tokens)
  ->  60 live postings fetched
@@ -81,6 +108,7 @@ Sourcing funnel (first pilot run, 60-posting fetch cap; later raised to 110)
 
 - **Copy audit on generated drafts:** 0 em-dashes, 0 jargon alerts, 0 tone alerts.
 - **Gmail sync (`dryRun`):** 137 Sheet rows read, 9 emails scanned, 7 analyzed, 3 genuine rejections detected (all already marked `Refusé`), **0 false positives**.
+- **Sample note:** 1st interview booked at Day+1. Cumulative metrics (false-positive rate, applications sent, replies, and interviews) will be updated at Day+14.
 
 ---
 
@@ -121,6 +149,6 @@ Sourcing funnel (first pilot run, 60-posting fetch cap; later raised to 110)
 
 ## Current limits and next steps
 
-- **Local execution (`n8n start` on macOS).** Scheduled runs wait if the laptop is asleep. Planned migration to a small always-on server with an alerting Error Workflow.
+- **Local execution (`n8n start` on macOS).** Moving this to a small always-on server with an alerting Error Workflow is straightforward, but I intentionally keep it local for zero hosting cost and zero maintenance. Clicking to trigger the workflow manually when I start my daily search is simpler than maintaining another server.
 - **Free Proton inbox visibility.** Replies arriving exclusively on free Proton (no API) stay outside Gmail sync and are updated manually.
-- **Next iteration and Day+14 readout.** Planned direct polling of public Ashby and Greenhouse APIs for a target startup list, followed by a Day+14 update measuring real false-positive rate, applications sent, recruiter replies, and interviews (none are claimed yet).
+- **Next iteration and Day+14 readout.** Planned direct polling of public Ashby and Greenhouse boards for a curated watchlist of target startups (without waiting on web search indexing), followed by a Day+14 update reporting cumulative false-positive rate, applications sent, replies, and interviews beyond this Day+1 milestone.
