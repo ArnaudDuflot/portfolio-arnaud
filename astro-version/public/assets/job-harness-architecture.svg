@@ -39,7 +39,7 @@
   <text x="385" y="190" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="600" fill="#246342" letter-spacing="1">02 · CODE</text>
   <text x="385" y="244" font-family="Inter, system-ui, sans-serif" font-size="27" font-weight="600" fill="#173222" letter-spacing="-0.5">Pre-filter &amp;</text>
   <text x="385" y="278" font-family="Inter, system-ui, sans-serif" font-size="27" font-weight="600" fill="#173222" letter-spacing="-0.5">Live ATS</text>
-  <text x="385" y="346" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15.5" font-weight="600" fill="#1B4D32">195 -&gt; 104 (-47%)</text>
+  <text x="385" y="346" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15.5" font-weight="600" fill="#1B4D32">195 -&gt; 102 (-48%)</text>
   <text x="385" y="382" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#3F5046">0 LLM tokens spent</text>
   <text x="385" y="418" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#3F5046">Live API + form fields</text>
 
@@ -51,7 +51,7 @@
   <text x="686" y="190" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="600" fill="#7B5616" letter-spacing="1">03 · LLM</text>
   <text x="686" y="244" font-family="Inter, system-ui, sans-serif" font-size="27" font-weight="600" fill="#2B2118" letter-spacing="-0.5">Score &amp;</text>
   <text x="686" y="278" font-family="Inter, system-ui, sans-serif" font-size="27" font-weight="600" fill="#2B2118" letter-spacing="-0.5">Draft</text>
-  <text x="686" y="346" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#52422E">Gemini Flash-Lite</text>
+  <text x="686" y="346" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#52422E">Gemini 3.6 Flash</text>
   <text x="686" y="382" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#52422E">Offline raw text only</text>
   <text x="686" y="418" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#52422E">Quotes + ATS answers</text>
 
