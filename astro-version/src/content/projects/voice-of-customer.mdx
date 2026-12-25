@@ -3,7 +3,7 @@ title: "I Built HelloBible's Voice of Customer Pipeline for ~$2 a Month."
 tag: "USER INSIGHT SYSTEM"
 pitch: "4 scattered feedback channels (Zendesk, WhatsApp, Play Store, App Store) - 2,020 customer verbatims classified across 27 business-specific themes - for ~$2 in API calls. Built with Python and Claude Haiku. Runs monthly from a single command, with checkpoints so an interruption doesn't cost a re-run."
 context: "Customer feedback at HelloBible was scattered across four channels with no consolidation, no taxonomy, no shared language for the team to talk about users. Decisions on bugs, features, and churn risk were getting made on vibes. I built the pipeline that fixes it."
-result: "2,020 verbatims classified for 2026. One CSV for the team to explore, one Markdown synthesis for the CEO. ~$2 in API costs. Pipeline runs monthly from a single Python command, resumable, with checkpoints every 100 records."
+result: "2,020 verbatims classified for 2026. One CSV for the team to explore, one Markdown synthesis for the CEO. ~$2 in API costs. Built to run monthly from a single Python command during my tenure at HelloBible, resumable with checkpoints every 100 records."
 hero: "/assets/voc-api-cost.jpg"
 stack: ["Python", "Anthropic SDK", "Claude Haiku 4.5", "Zendesk API", "JSONL", "CSV", "Markdown"]
 metrics:
@@ -22,7 +22,7 @@ order: 4
 
 HelloBible had no reliable way to compare recurring bugs, feature requests, and churn-risk signals across channels. Which bugs are recurring? What do users actually want next? Who's threatening to churn? Nobody could tell you without spending half a day in raw text - so people stopped checking.
 
-The pipeline centralises and classifies feedback from the 4 channels monthly. 2,020 verbatims classified across 27 business-specific themes, for ~$2 in API costs. I deliver one monthly CSV and one CEO readout, both fed by what users actually say rather than what's top-of-mind in the last meeting.
+The pipeline centralised and classified feedback from the 4 channels monthly. 2,020 verbatims classified across 27 business-specific themes, for ~$2 in API costs. I delivered one monthly CSV and one CEO readout, both fed by what users actually said rather than what was top-of-mind in the last meeting.
 
 ---
 
@@ -137,14 +137,14 @@ The bugs worth telling about - not the typos, the ones that taught me something:
 
 ---
 
-## What this changes operationally
+## What this changed operationally
 
-Before the pipeline, deciding what to build next at HelloBible relied on individual memory and whatever feedback was freshest. Now the team has the data to answer three concrete questions every month:
+Before the pipeline, deciding what to build next at HelloBible relied on individual memory and whatever feedback was freshest. With the pipeline in place, the team had the data to answer three concrete questions every month:
 
-- **What's bothering users right now?** (filter the CSV by `sentiment: negative` and recurring themes)
-- **What do users actually want next?** (filter by `signal: feature_request` and roll up by theme)
-- **Who's about to leave?** (filter by `signal: churn_risk` and surface in support)
+- **What was bothering users?** (filter the CSV by `sentiment: negative` and recurring themes)
+- **What did users actually want next?** (filter by `signal: feature_request` and roll up by theme)
+- **Who was threatening to churn?** (filter by `signal: churn_risk` and surface in support)
 
-The exec gets a 1-page Markdown synthesis. The product team gets the full CSV to dig into. Same data, two artifacts, ~$2 a month to keep both fresh.
+The exec received a 1-page Markdown synthesis. The product team received the full CSV to dig into. Same data, two artifacts, ~$2 a month to keep both fresh.
 
-The taxonomy standardised how recurring issues and requests are categorized internally. The pipeline refreshes it every month from a single Python command.
+The taxonomy standardised how recurring issues and requests were categorized internally. During my time at HelloBible, the pipeline refreshed it monthly from a single Python command.
