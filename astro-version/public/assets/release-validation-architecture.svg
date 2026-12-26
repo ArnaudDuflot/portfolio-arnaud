@@ -7,16 +7,16 @@
 
   <rect width="1280" height="800" fill="#EFE8DA"/>
 
-  <text x="56" y="96" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="500" fill="#4F5E54" letter-spacing="1.4">PRODUCT QUALITY · ~75 RELEASES ACROSS 20+ SERVICES</text>
+  <text x="56" y="96" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="500" fill="#46554B" letter-spacing="1.4">PRODUCT QUALITY · ~75 RELEASES ACROSS 20+ SERVICES</text>
 
   <!-- 3 big columns -->
   <rect x="56" y="152" width="360" height="380" rx="16" fill="#F7F3EA" stroke="#CFC4B0" stroke-width="1.5"/>
   <text x="88" y="200" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="600" fill="#246342">01 · SPECS</text>
   <text x="88" y="256" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="600" fill="#173222" letter-spacing="-0.5">AI-Standardized</text>
   <text x="88" y="292" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="600" fill="#173222" letter-spacing="-0.5">Dev Tickets</text>
-  <text x="88" y="364" font-family="Inter, system-ui, sans-serif" font-size="16.5" fill="#3F5046">Dictated key facts -&gt; uniform</text>
-  <text x="88" y="394" font-family="Inter, system-ui, sans-serif" font-size="16.5" fill="#3F5046">English specs in Monday.</text>
-  <text x="88" y="454" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" fill="#4F5E54">Context · JTBD · Devices · Version</text>
+  <text x="88" y="364" font-family="Inter, system-ui, sans-serif" font-size="16.5" fill="#37483E">Voice notes turned into uniform</text>
+  <text x="88" y="394" font-family="Inter, system-ui, sans-serif" font-size="16.5" fill="#37483E">English specs in Monday.</text>
+  <text x="88" y="454" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" fill="#46554B">Context · Goal · Devices · Version</text>
 
   <line x1="416" y1="342" x2="452" y2="342" stroke="#246342" stroke-width="2" marker-end="url(#arrowGreen)"/>
 
@@ -24,9 +24,9 @@
   <text x="492" y="200" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="600" fill="#246342">02 · COVERAGE</text>
   <text x="492" y="256" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="600" fill="#173222" letter-spacing="-0.5">Cross-Service</text>
   <text x="492" y="292" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="600" fill="#173222" letter-spacing="-0.5">Test Matrix</text>
-  <text x="492" y="364" font-family="Inter, system-ui, sans-serif" font-size="16.5" fill="#3F5046">~30 critical paths mapped</text>
-  <text x="492" y="394" font-family="Inter, system-ui, sans-serif" font-size="16.5" fill="#3F5046">across 20+ home-screen services.</text>
-  <text x="492" y="454" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" fill="#1B4D32">Google Sheet · $0 tool overhead</text>
+  <text x="492" y="364" font-family="Inter, system-ui, sans-serif" font-size="16.5" fill="#37483E">~30 critical paths mapped</text>
+  <text x="492" y="394" font-family="Inter, system-ui, sans-serif" font-size="16.5" fill="#37483E">across 20+ home-screen services.</text>
+  <text x="492" y="454" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" fill="#1B4D32">Google Sheet · $0 extra QA tooling</text>
 
   <line x1="820" y1="342" x2="856" y2="342" stroke="#246342" stroke-width="2" marker-end="url(#arrowGreen)"/>
 
@@ -44,5 +44,5 @@
   <!-- Bottom bar -->
   <rect x="56" y="588" width="1168" height="116" rx="16" fill="#F7F3EA" stroke="#D6CBB7" stroke-width="1.5"/>
   <text x="92" y="638" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="600" fill="#246342">OPERATIONAL PRINCIPLE</text>
-  <text x="92" y="674" font-family="Inter, system-ui, sans-serif" font-size="18" fill="#173222">Proportional QA effort: small patches skip full regression; major releases run the 20-service matrix.</text>
+  <text x="92" y="674" font-family="Inter, system-ui, sans-serif" font-size="18" fill="#173222">Proportional QA effort: small patches skip full regression; major releases run the full 30-path matrix.</text>
 </svg>

@@ -8,9 +8,119 @@ import ProjectCard from '../components/ProjectCard.astro';
 const allProjects = await getCollection('projects');
 const projects = allProjects
   .sort((a, b) => a.data.order - b.data.order);
+
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://arnaudduflot.com';
+const latestDate = new Date(
+  Math.max(...projects.map((p) => p.data.publishedAt.getTime()))
+).toISOString().split('T')[0];
+
+const homeTitle = 'Arnaud Duflot · AI Product Builder, Product Ops & Founding PM';
+const homeDescription =
+  'AI Product Builder & Product Ops (HelloBible 0-to-1 PMF: 10K+ DAU). Shipping n8n, Python & AI internal systems. Full-time (Paris/remote) or EU/US contractor.';
+
+const homeJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      url: `${siteUrl}/`,
+      name: homeTitle,
+      description: homeDescription,
+      inLanguage: 'en',
+      publisher: { '@id': `${siteUrl}/#person` },
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${siteUrl}/#profilepage`,
+      url: `${siteUrl}/`,
+      name: homeTitle,
+      isPartOf: { '@id': `${siteUrl}/#website` },
+      mainEntity: { '@id': `${siteUrl}/#person` },
+      about: { '@id': `${siteUrl}/#person` },
+      dateModified: latestDate,
+      inLanguage: 'en',
+    },
+    {
+      '@type': 'Person',
+      '@id': `${siteUrl}/#person`,
+      name: 'Arnaud Duflot',
+      url: `${siteUrl}/`,
+      image: `${siteUrl}/assets/photo.jpg`,
+      email: 'mailto:duflot.arnaud@proton.me',
+      jobTitle: 'AI Product Builder, Product Operations & Founding PM',
+      description:
+        "AI Product Builder and Product Operations specialist. Core team member (5-person team) during HelloBible's 0-to-1 Product-Market Fit phase (<2K to 10K+ DAU, 50K MAU). Available for full-time roles (Paris or remote) and international contractor engagements for EU and US startups and scale-ups.",
+      sameAs: ['https://www.linkedin.com/in/arnaudduflot/'],
+      knowsLanguage: ['en', 'fr'],
+      knowsAbout: [
+        'AI Product Building',
+        'Product Operations',
+        'Founding Product Management',
+        'Workflow Automation',
+        'n8n',
+        'LLM Guardrails',
+        'Voice of Customer Pipelines',
+        'Release QA & Product Quality',
+        'Support Operations',
+        'Zendesk API',
+        'RevenueCat',
+        'Node.js',
+        'Python',
+        'Next.js',
+        'TypeScript',
+        'Anthropic Claude API',
+        'Google Gemini API',
+      ],
+      homeLocation: {
+        '@type': 'Place',
+        name: 'Paris, France',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Paris',
+          addressCountry: 'FR',
+        },
+      },
+      workLocation: [
+        { '@type': 'Place', name: 'Paris, France' },
+        { '@type': 'Place', name: 'Remote (EU and US)' },
+      ],
+      makesOffer: {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'AI Product Building, Product Operations & Founding PM (Full-Time or International Contractor)',
+          serviceType: [
+            'AI Product Builder',
+            'Product Operations',
+            'Founding Product Manager',
+            'International Contractor',
+          ],
+          areaServed: [
+            { '@type': 'AdministrativeArea', name: 'European Union' },
+            { '@type': 'Country', name: 'United States' },
+            { '@type': 'Country', name: 'France' },
+          ],
+        },
+      },
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${siteUrl}/#case-studies`,
+      name: 'Shipped Product Operations & AI Systems Case Studies',
+      numberOfItems: projects.length,
+      itemListElement: projects.map((p, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: p.data.title,
+        url: `${siteUrl}/projects/${p.slug}/`,
+      })),
+    },
+  ],
+};
 ---
 
-<BaseLayout title="Arnaud Duflot · AI Product Builder & Product Operations">
+<BaseLayout title={homeTitle} description={homeDescription} jsonLd={homeJsonLd}>
   <Nav slot="nav" />
 
   <!-- Hero -->
@@ -28,7 +138,7 @@ const projects = allProjects
       </div>
       <p class="hero__status">
         <span class="hero__status-dot"></span>
-        <span>Open to AI Product Builder, Product Manager &amp; Product Ops roles · Paris or remote</span>
+        <span>Open to AI Product Builder, Founding PM &amp; Product Ops · Full-time (Paris/remote) or EU/US contractor</span>
       </p>
     </div>
   </section>
@@ -85,7 +195,7 @@ const projects = allProjects
         <h2 class="section-title">Open to your next Product &amp; Ops hire.</h2>
       </div>
       <p class="contact__lede reveal">
-        Early-stage startups, scale-ups structuring their product ops, or AI teams inside larger companies. Paris-based, remote-friendly.
+        Early-stage startups, scale-ups structuring product ops, or AI teams inside larger companies. Paris-based, open to full-time roles (Paris or remote) and international contractor engagements across the EU and US.
       </p>
       <div class="contact__links reveal">
         <button class="btn btn--primary" id="copyEmailBtn" type="button" aria-label="Copy email">

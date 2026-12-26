@@ -1,7 +1,9 @@
 ---
-title: "Job Sourcing Harness: Deterministic Guardrails Around an LLM"
+title: "Job Sourcing Harness: Daily Search, Code Checks, and Reply Sync"
+seoTitle: "n8n Job Sourcing Harness & Gmail Sync · Arnaud Duflot"
+seoDescription: "Two self-hosted n8n workflows with JS filters, live ATS fetches, Gemini evals, and Gmail-to-Sheets sync. Early Day+2 result: 2 interviews from first 5 apps."
 tag: "AI WORKFLOWS · ACTIVE PILOT"
-pitch: "Two self-hosted n8n workflows that replace a fragile daily prompt with structured memory, live ATS reads, deterministic JavaScript checks, and Gmail-to-Sheets status sync."
+pitch: "Two self-hosted n8n workflows that replace a fragile daily prompt with full tracker memory, live job board reads, plain code filters, and Gmail-to-Sheets status sync."
 context: "Running a daily AI prompt for job search meant repeating the same exclusion rules every morning. Dead links, false-remote posts, and experience caps buried in job descriptions still slipped through."
 result: "Two self-hosted n8n workflows (18 and 15 nodes) running live on my own job search. Early Day+2 verified outcome: 2 interview invites out of the first 5 applications submitted through the harness (BeReal in under 15 hours, plus Musixmatch). Cumulative metrics will be updated at Day+14."
 hero: "/assets/job-harness-architecture.svg"
@@ -26,141 +28,59 @@ featured: false
 order: 2
 ---
 
-## Why a prompt was not enough
-
-A language model browsing on its own works from partial search snippets, drops negative rules over long contexts (4+ year minimums, staffing agencies, US-only W2 restrictions, already-contacted roles), and can fabricate quotes or misread requirements.
-
-The fix was architectural, not a longer prompt: split probabilistic work (reading raw text, scoring fit, drafting short form answers) from pass/fail rules enforced in code (deduplication, verbatim quote checks, eligibility filters, and copy rules).
-
----
-
 ## How the two workflows run
 
-Both workflows run locally on self-hosted n8n and share one Google Sheet as the source of truth.
+A language model browsing on its own works from partial search snippets, drops negative rules over long contexts, and can fabricate quotes. Instead of writing a longer prompt, I split the job across two self-hosted n8n workflows sharing one Google Sheet of 140 tracked applications.
 
-### 1. Daily Sourcing (18 nodes, 09:00 CET, max 20 roles/day)
-
-1. **Structured memory before search.** Reads 100% of the tracking Sheet (140 rows) and recent Gmail confirmations to build a deterministic deduplication index before querying any job board. A distinct role at a previously contacted company stays allowed and gets flagged.
-2. **Pre-filter and live ATS reads.** Ten targeted Tavily queries scan 14 ATS and startup portals across Paris/France, Remote EU, and Remote US. A JavaScript barrier drops duplicates, aggregators, generic careers pages, and out-of-scope titles before calling any LLM. Surviving links are fetched live through public ATS APIs (including real Greenhouse application questions and Ashby compensation bands) or direct HTML.
-3. **Offline LLM scoring and drafting.** `gemini-3.6-flash` (`thinking_level=minimal`, web search disabled) receives only the raw posting text and my CV. It scores fit, pulls exact quotes for experience and location rules, and drafts concise answers to ATS form questions.
-4. **JavaScript Gatekeeper and audit delivery.** Hard rules verify that every extracted quote appears word-for-word in the raw text, enforce experience and geo/visa constraints, strip em-dashes, and flag buzzwords. Surviving roles land in a daily Proton HTML audit email (Top 3 priorities, verbatim evidence, drafted answers, and full rejection funnel, with zero filler if nothing passes) and append to Google Sheets under `"À trier"`.
+1. **Morning sourcing.** Every morning at 09:00 CET, the first workflow loads all 140 Sheet rows and recent Gmail confirmations into memory, scans 14 hiring domains across Paris, Remote EU, and Remote US, and drops duplicates, agencies, and out-of-scope titles in plain code before the AI runs. Surviving links are fetched live along with their real application questions. The AI only scores fit, pulls verbatim quotes for experience and location rules, and drafts short form answers. A final code pass checks every quote word-for-word against the live posting and enforces eligibility and writing rules. Matches land in a daily Proton audit email and append to the Sheet.
+2. **Reply sync.** Three times a day, the second workflow reads recent recruiter replies in Gmail (ignoring automated receipts), updates active applications only when confidence is high and backed by an exact quote from the email, and leaves closed rows untouched.
 
 <figure>
   <img class="img-warm" src="/assets/job-harness-proton-digest.png" alt="Proton HTML audit email listing 10 Tavily queries across 14 domains and the Top 3 priority matches with scores and drafted pitches" loading="lazy" decoding="async" />
   <figcaption>Daily Proton HTML audit email: source breakdown across 10 queries and 14 domains, followed by the Top 3 matches and drafted answers (click image to zoom).</figcaption>
 </figure>
 
-<figure>
-  <img src="/assets/job-harness-n8n-sourcing.png" alt="n8n canvas of Workflow 1 (Sourcing) showing all 18 nodes from schedule trigger through memory index, Tavily search, live ATS fetch, Gemini eval, JS Gatekeeper, and Proton/Sheet outputs" loading="lazy" decoding="async" />
-  <figcaption>Workflow 1 ("Sourcing", 18 nodes) in n8n (click image to zoom).</figcaption>
-</figure>
+---
 
-### 2. Gmail Status Sync (15 nodes, 08:30 / 12:30 / 18:30 CET)
+## Product choices that matter
 
-- Scans recruiter replies from the past 14 days on Gmail, skipping automated receipts and the harness's own `[Sourcing]` digests.
-- Only touches rows in `"Applied"` or `"En process"` status, leaving terminal and pre-triage rows read-only.
-- Requires at least 85% confidence and an exact substring match in the email body before updating the Sheet, guarded by a `dryRun` toggle.
-
-<figure>
-  <img src="/assets/job-harness-n8n-sync.png" alt="n8n canvas of Workflow 2 (Sync Gmail) showing all 15 nodes from schedule trigger through Sheet read, Gmail recruiter reply scan, Gemini classification, JS Gatekeeper, dryRun guard, and Sheet status update" loading="lazy" decoding="async" />
-  <figcaption>Workflow 2 ("Sync Gmail", 15 nodes) in n8n, with explicit dryRun guard before Sheet writes (click image to zoom).</figcaption>
-</figure>
+- **Deduplicate by role, not by company.** BeReal was already in my Sheet from a prior application on Dec 4. Matching by URL, posting ID, and title kept a new opening visible and flagged it instead of blocking the whole company.
+- **Cut noise before spending AI tokens.** Dropping 93 of 195 raw results in plain code (Dec 22) kept running costs near zero: Tavily runs on its free tier, and light Gemini calls fit inside Google AI Pro developer credits (~9 EUR per month).
+- **Verify every AI claim against live text.** Instead of trusting summaries, the model has to return exact quotes that code verifies word-for-word against the fetched page.
+- **Zero filler on quiet days.** On Dec 24, after catching 13 experience caps and 16 false-remote or visa blocks, zero roles cleared and the digest stayed empty instead of padding a top three.
 
 ---
 
-## First verified results (Day+1 to Day+2, Dec 21 to 24, 2026)
+## Early proof and where it stands
 
-<div class="timeline">
-  <div class="timeline__item">
-    <span class="timeline__time">Mon Dec 21 · ~22:16</span>
-    <p class="timeline__text"><strong>First full run surfaces BeReal ("AI Product Builder", 95/100, #1 priority).</strong> BeReal was already in my tracking Sheet (prior application on Dec 4). Granular deduplication by URL, ATS ID, and role title kept and flagged it as a distinct opening instead of blocking the entire company.</p>
-  </div>
-  <div class="timeline__item">
-    <span class="timeline__time">Mon Dec 21 · ~22:48</span>
-    <p class="timeline__text"><strong>Final live deployment</strong> of both workflows (Sourcing v2.2 with fetch cap raised from 60 to 110, plus Sync Gmail), surfacing 4 additional roles submitted on Dec 22.</p>
-  </div>
-  <div class="timeline__item timeline__item--highlight">
-    <span class="timeline__time">Tue Dec 22 · 12:59 (&lt; 15 hours after detection)</span>
-    <p class="timeline__text"><strong>1st HR interview invite received</strong> for that exact BeReal role (slot booked for Dec 29, status moved to "En process").</p>
-  </div>
-  <div class="timeline__item timeline__item--highlight">
-    <span class="timeline__time">Day+2</span>
-    <p class="timeline__text"><strong>2nd interview invite received</strong> for <strong>Musixmatch</strong> ("PM Royalties AI-first", scored 75/100 in the Dec 22 batch).</p>
-  </div>
-</div>
+From the first batch of 5 applications submitted through the harness, **2 turned into interviews**: BeReal (scored 95/100 on Dec 21, HR invite in under 15 hours on Dec 22) and Musixmatch (scored 75/100, Day+2 invite), alongside 2 rejections and 1 awaiting reply.
 
 <figure>
   <img class="img-warm" src="/assets/job-harness-interview-proof.png" alt="Anonymized BeReal HR interview invitation email received December 22 at 12:59 for the AI Product Builder role, with the Ashby booking link redacted" loading="lazy" decoding="async" />
   <figcaption>Anonymized HR interview invite received Dec 22 at 12:59, under 15 hours after detection (Ashby booking URL redacted; click image to zoom).</figcaption>
 </figure>
 
-- **Initial batch readout (5 applications submitted):** **2 interview invites** (BeReal and Musixmatch), 2 rejections, 1 awaiting reply.
-- **Tracker snapshot (Dec 22):** **140 tracked applications** in Google Sheets (all read into memory before each sourcing run).
-- **Sample note:** Early Day+2 sample (2 interviews out of 5 applications). Cumulative conversion metrics will be updated at Day+14.
-
----
-
-## What observability measured (Dec 22 to 24, 2026)
-
-```
-Sourcing funnel (v2.2 run, Dec 22, 110-posting fetch cap)
-195 raw results (10 Tavily queries, 14 domains)
- -> 102 after JS pre-filter & dedup (93 dropped, 0 LLM tokens)
- -> 102 opened live (cap raised from 60 to 110)
- ->  77 full texts read live (25 dead or JS-blocked pages)
- ->   3 roles cleared (0 em-dashes corrected, 0 jargon alerts, 0 tone alerts)
-```
-
-- **Dead or unreadable pages (`25/102`), broken down by source:** Greenhouse 404 (`8`), Ashby closed (`5`), Workable JS (`5`), Lever 404 (`3`), Notion JS (`2`), Recruitee 404 (`1`), Direct JS (`1`).
-- **Model & reliability iteration (Dec 24):** On `gemini-3.5-flash-lite` (Dec 22), 27% to 34% of live-read postings failed on Google HTTP 503 spikes (`26/77` then `19/70` errors). Switching to `gemini-3.6-flash` (`thinking_level=minimal`, `batchSize=8`, `15 min` timeout, up from `batchSize=1` hitting a `5m00s` timeout and `batchSize=4` with `400ms` pause) produced **0/64 API errors** on the Dec 24 run, catching 13 `> 3 yrs` thresholds and 16 false-remote or visa walls (0 roles kept on Dec 24, zero filler; reliability to be confirmed across multiple runs).
-- **Gmail sync (`dryRun`):** 137 Sheet rows read on initial test, 9 emails scanned, 7 analyzed, 3 genuine rejections detected (all already marked `Refusé`), **0 false positives**.
-
-### Improvement loop (documented false positives)
-
-- **Growetalents (anonymous iGaming agency, `"Our client is..."`).** Added deterministic `RECRUITMENT_AGENCY_RE` and `EXCLUDED_SECTOR_RE` regexes inside the JS Gatekeeper with a regression test so it stays blocked even if the LLM returns `false`.
-- **Deepomatic 1 (WTTJ).** Surfaced a fuzzy title deduplication edge case: the `"deepomatic-1"` URL slug and `" - Deepomatic - CDI à Paris"` suffix dropped token overlap below `70%`. Logged for normalization in v3.
+I intentionally run n8n locally on macOS for zero hosting cost and zero server maintenance (one click when I start my daily search), and replies arriving only on free Proton stay manual. Next upgrades wait for the Day+14 cumulative readout.
 
 ---
 
 <details>
 <summary><strong>The technical architecture</strong></summary>
 
-### Sources and live ATS endpoints
+- **Sources & live ATS fetch:** 10 Tavily queries scan 14 domains (Ashby, Greenhouse US/EU, Lever US/EU, Workable, Teamtailor, Recruitee, Flatchr, Taleez, WTTJ, Station F, YC Work at a Startup, Notion, Tally, Typeform). Direct APIs fetch Greenhouse (`?questions=true`), Ashby (`includeCompensation=true`), and Lever JSON; remaining boards use cleaned HTML fetch.
+- **Code barriers & tracker integrity:** Dedup keys canonical URL, ATS ID, and normalized `(company, title)` across 140 Sheet rows + Gmail confirmations. Barrier 1 drops aggregators, generic careers pages, blocklists, and out-of-scope titles (Senior/Lead/Head/Staff/Principal, interns, pure SWE/data). Barrier 2 verifies verbatim `years_quote`/`location_quote`, enforces `years_required <= 3` + 4+ yr regex, UK-only/US-W2 blocks, `RECRUITMENT_AGENCY_RE`/`EXCLUDED_SECTOR_RE` (regression-tested after Growetalents), em-dashes, and apostrophes. Leads append as `"À trier"` (KPI row uses `=SUM(B4:E4)`).
+- **Gmail sync:** Scans 14 days (skipping receipts and `[Sourcing]` digests), only mutates `"Applied"`/`"En process"`, requires `>= 85%` confidence + verbatim quote, guarded by a `dryRun` toggle (initial test: 137 rows, 9 scanned, 7 analyzed, 3 `Refusé` already marked, 0 false positives).
+- **Reliability & build fixes:** Dec 22 run (cap raised 60 -> 110): 195 -> 102 pre-filtered -> 77 live reads (25 dead/JS-blocked: Greenhouse 8, Ashby 5, Workable 5, Lever 3, Notion 2, Recruitee 1, Direct 1) -> 3 kept. Replaced `gemini-3.5-flash-lite` (27% to 34% HTTP 503s: `26/77`, `19/70`) with offline `gemini-3.6-flash` (`thinking_level=minimal`, `batchSize=8`, `15 min` timeout, up from `batchSize=1`/`5m00s` and `batchSize=4`/`400ms`), hitting `0/64` errors on Dec 24. Fixed Gemini Search Grounding 503/120s timeouts, AI Studio HTTP 402 (wallet top-up), Tavily `ERR_INVALID_CHAR` trailing newline, and an over-broad "Artefact" filter (`analytics`/`context`/`data engineer`).
+- **Ops, cost & v3 roadmap:** Runs locally (`n8n start`, 0 EUR hosting; Tavily ~300/1,000 free monthly credits; Gemini on ~9 EUR/$10 AI Pro credits). v3 adds a rejected-URL cache + weekly recall audit, WTTJ slug/suffix normalization (`"deepomatic-1"` overlap `< 70%`), and direct VC portfolio ATS polling (Ashby, Greenhouse, Lever).
 
-- **14 targeted domains:** Ashby, Greenhouse (US and EU), Lever (US and EU), Workable, Teamtailor, Recruitee, Flatchr, Taleez, Welcome to the Jungle, Station F, YC Work at a Startup, Notion, Tally, and Typeform.
-- **Direct APIs:** Greenhouse public board API with `?questions=true` (fetches real application form questions), Ashby public API with `includeCompensation=true`, and Lever JSON postings endpoint. Direct HTML fetch with text cleanup for the remaining boards.
+<figure>
+  <img src="/assets/job-harness-n8n-sourcing.png" alt="n8n canvas of Workflow 1 (Sourcing) showing all 18 nodes from schedule trigger through memory index, Tavily search, live ATS fetch, Gemini eval, JS Gatekeeper, and Proton/Sheet outputs" loading="lazy" decoding="async" />
+  <figcaption>Workflow 1 ("Sourcing", 18 nodes) in n8n (click image to zoom).</figcaption>
+</figure>
 
-### Deterministic JavaScript rules
-
-- **Deduplication keys:** canonical URL, ATS posting ID, and normalized `(company, title)` pair built from all 140 Sheet rows plus recent Gmail confirmations.
-- **Pre-filter exclusions (Barrier 1):** aggregators, generic careers pages, blocklisted firms, and out-of-scope titles (Senior, Lead, Head, Staff, Principal, Intern, Apprenticeship, and pure software or data engineering roles).
-- **Gatekeeper checks (Barrier 2):** verbatim substring check on `years_quote` and `location_quote` against raw posting text, hard check (`years_required <= 3`) paired with an independent regex catching 4+ year thresholds, post-Brexit UK-only and US-only W2 blocks, em-dash removal, and copy/tone flags.
-- **Tracker integrity:** new leads append with status `"À trier"`. Row 4 KPI counters use `=SUM(B4:E4)` so unsorted leads never inflate submitted application counts.
-
-### Gmail sync state machine and cost model
-
-- **Allowed source states:** `"Applied"` and `"En process"` only. Rows in `"Refusé"`, `"Abandonné"`, or `"À trier"` are never modified.
-- **Transition guard:** requires confidence `>= 85%` plus a verbatim quote verified in the recruiter email body.
-- **Cost breakdown:** Tavily search runs at 0 EUR (~300 of 1,000 free monthly credits, no credit card). Lightweight Gemini calls are covered by Google AI Pro monthly developer credits (~9 EUR / $10 per month).
+<figure>
+  <img src="/assets/job-harness-n8n-sync.png" alt="n8n canvas of Workflow 2 (Sync Gmail) showing all 15 nodes from schedule trigger through Sheet read, Gmail recruiter reply scan, Gemini classification, JS Gatekeeper, test-mode guard, and Sheet status update" loading="lazy" decoding="async" />
+  <figcaption>Workflow 2 ("Sync Gmail", 15 nodes) in n8n, with test-mode guard before Sheet writes (click image to zoom).</figcaption>
+</figure>
 
 </details>
-
----
-
-## What broke during the build
-
-- **HTTP 402 on Google AI Studio.** Google AI Pro monthly credits did not activate until the prepaid wallet held a positive balance. Topping up the wallet resolved it.
-- **HTTP 503 errors and 120s timeouts on Gemini Search Grounding (preview).** Even at `thinking_level="low"`, combined search and reasoning stayed unstable. Moving discovery to Tavily (1 to 2s per query) and keeping Gemini offline fixed it.
-- **`ERR_INVALID_CHAR` on the Tavily API key.** An invisible trailing newline from copy-paste broke HTTP headers.
-- **Overly broad filter on "Artefact".** An early rule blocked the whole company instead of filtering technical tracks (`analytics`, `context`, `data engineer`). Narrowed to title-level filtering.
-- **Missing apostrophes in drafted answers.** The model mirrored apostrophes I had dropped in my own system prompt. Fixed the prompt and added automated verification in the Gatekeeper.
-
----
-
-## Current limits and planned v3 roadmap
-
-- **Local execution (`n8n start` on macOS).** Moving this to a small always-on server with an alerting Error Workflow is straightforward, but I intentionally keep it local for zero hosting cost and zero maintenance. Clicking to trigger the workflow manually when I start my daily search is simpler than maintaining another server.
-- **Free Proton inbox visibility.** Replies arriving exclusively on free Proton (no API) stay outside Gmail sync and are updated manually.
-- **Rejected-URL cache and weekly recall audit (v3).** Persist a cache of rejected URLs to avoid re-fetching the same out-of-scope postings still sitting in the 30-day search index, paired with a weekly spot-audit of rejected roles to measure recall.
-- **WTTJ normalization (v3).** Strip WTTJ URL slugs and city/contract suffixes before computing fuzzy deduplication overlap.
-- **Direct VC portfolio ATS polling (v3).** Add a complementary feed polling public Ashby, Greenhouse, and Lever APIs directly across a curated list of VC portfolio startups (0 404 pages, 0 search credits, same-day detection on publication), followed by a Day+14 cumulative readout.

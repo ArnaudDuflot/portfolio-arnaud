@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#EFE8DA"/>
-  <rect x="40" y="40" width="1120" height="550" rx="18" fill="#F7F3EA" stroke="#D6CBB7" stroke-width="1.5"/>
+  <rect width="1200" height="630" fill="#EAE1CF"/>
+  <rect x="40" y="40" width="1120" height="550" rx="18" fill="#F3ECE0" stroke="#CFC2AA" stroke-width="1.5"/>
 
   <text x="88" y="128" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="500" fill="#246342" letter-spacing="2.2">AI PRODUCT BUILDER · PRODUCT OPERATIONS</text>
 
-  <text x="88" y="232" font-family="Fraunces, Georgia, serif" font-size="68" font-weight="500" fill="#173222" letter-spacing="-2">Arnaud Duflot</text>
+  <text x="88" y="232" font-family="Georgia, serif" font-size="68" font-weight="500" fill="#173222" letter-spacing="-2">Arnaud Duflot</text>
   <circle cx="516" cy="222" r="7" fill="#246342"/>
 
-  <text x="88" y="344" font-family="Fraunces, Georgia, serif" font-size="44" font-weight="500" fill="#173222" letter-spacing="-1.2">I take <tspan font-style="italic" fill="#246342">50-minute manual processes</tspan></text>
-  <text x="88" y="402" font-family="Fraunces, Georgia, serif" font-size="44" font-weight="500" fill="#173222" letter-spacing="-1.2">and turn them into one-command pipelines.</text>
+  <text x="88" y="344" font-family="Georgia, serif" font-size="44" font-weight="500" fill="#173222" letter-spacing="-1.2">I take <tspan font-style="italic" fill="#246342">50-minute manual processes</tspan></text>
+  <text x="88" y="402" font-family="Georgia, serif" font-size="44" font-weight="500" fill="#173222" letter-spacing="-1.2">and turn them into one-command pipelines.</text>
 
-  <line x1="88" y1="478" x2="1112" y2="478" stroke="#D6CBB7" stroke-width="1.25"/>
-  <text x="88" y="528" font-family="Inter, system-ui, sans-serif" font-size="18" fill="#3F5046">Core team at HelloBible (0-to-1 PMF · &lt;2K to 10K+ DAU, 50K MAU)</text>
-  <text x="1112" y="528" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" fill="#4F5E54">portfolio-arnaud.pages.dev</text>
+  <line x1="88" y1="478" x2="1112" y2="478" stroke="#CFC2AA" stroke-width="1.25"/>
+  <text x="88" y="528" font-family="Inter, system-ui, sans-serif" font-size="18" fill="#37483E">Core team at HelloBible (0-to-1 PMF · &lt;2K to 10K+ DAU, 50K MAU)</text>
+  <text x="1112" y="528" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="500" fill="#48574E">arnaudduflot.com</text>
 </svg>

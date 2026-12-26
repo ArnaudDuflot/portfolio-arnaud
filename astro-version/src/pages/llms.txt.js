@@ -1,0 +1,43 @@
+import { getCollection } from 'astro:content';
+
+export async function GET({ site }) {
+  const projects = (await getCollection('projects')).sort(
+    (a, b) => a.data.order - b.data.order
+  );
+  const baseUrl = site?.toString().replace(/\/$/, '') || 'https://arnaudduflot.com';
+
+  const caseStudyLines = projects
+    .map(
+      (p) =>
+        `- [${p.data.title}](${baseUrl}/projects/${p.slug}/): [${p.data.tag}] ${p.data.pitch} Result: ${p.data.result}`
+    )
+    .join('\n');
+
+  const text = `# Arnaud Duflot
+
+> AI Product Builder, Product Operations specialist, and Founding PM based in Paris, France. Core team member (5-person team) during HelloBible's 0-to-1 Product-Market Fit phase (<2K to 10K+ DAU, 50K MAU). Turns user discovery, QA, and operational bottlenecks into shipped internal systems. Available for full-time roles (Paris or remote) and international contractor engagements for EU and US startups and scale-ups.
+
+Base URL: ${baseUrl}/
+
+## Quick Profile
+- Role focus: AI Product Builder, Product Operations, Founding Product Manager
+- Availability: Full-time (Paris or remote) and International Contractor (EU and US)
+- Location & Timezone: Paris, France (CET/CEST, daily overlap with US East Coast)
+- Languages: English (working language), French (native)
+- Core Stack: n8n, Node.js, Python, JavaScript/TypeScript, Next.js, React, MongoDB, Anthropic Claude API, Google Gemini API, DeepL API, Zendesk API, RevenueCat, Linear, Google Sheets
+- Email: duflot.arnaud@proton.me
+- LinkedIn: https://www.linkedin.com/in/arnaudduflot/
+- CV (PDF): ${baseUrl}/assets/cv-arnaud-duflot.pdf
+
+## Case Studies
+${caseStudyLines}
+
+## Machine-Readable Resources
+- [Full Portfolio & Case Studies (Markdown)](${baseUrl}/llms-full.txt): Complete single-file Markdown export of Arnaud Duflot's profile and all ${projects.length} case studies with verified metrics and technical architecture details.
+- [XML Sitemap](${baseUrl}/sitemap.xml): Canonical URL index with last-modified dates.
+`;
+
+  return new Response(text, {
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+  });
+}

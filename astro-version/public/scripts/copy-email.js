@@ -1,18 +1,35 @@
 (function () {
   var emailAddress = 'duflot.arnaud@proton.me';
   var toastTimers = {};
+  var btnTimers = {};
 
-  function showCopied(toast) {
-    if (!toast) return;
-    var id = toast.id || 'default';
-    toast.classList.add('visible');
-    if (toastTimers[id]) clearTimeout(toastTimers[id]);
-    toastTimers[id] = setTimeout(function () {
-      toast.classList.remove('visible');
-    }, 2000);
+  function showCopied(toast, btn) {
+    if (toast) {
+      var id = toast.id || 'default';
+      toast.classList.add('visible');
+      if (toastTimers[id]) clearTimeout(toastTimers[id]);
+      toastTimers[id] = setTimeout(function () {
+        toast.classList.remove('visible');
+      }, 2000);
+    }
+
+    if (btn && btn.hasAttribute('data-copy-email')) {
+      var label = btn.querySelector('.nav__email-label') || btn;
+      var bid = btn.id || 'nav';
+      if (!btn.dataset.origLabel) {
+        btn.dataset.origLabel = label.textContent || 'Copy email';
+      }
+      label.textContent = '✓ Copied';
+      btn.classList.add('is-copied');
+      if (btnTimers[bid]) clearTimeout(btnTimers[bid]);
+      btnTimers[bid] = setTimeout(function () {
+        label.textContent = btn.dataset.origLabel || 'Copy email';
+        btn.classList.remove('is-copied');
+      }, 2000);
+    }
   }
 
-  function fallbackCopy(text, toast) {
+  function fallbackCopy(text, toast, btn) {
     var input = document.createElement('input');
     input.value = text;
     input.style.position = 'fixed';
@@ -21,22 +38,22 @@
     input.select();
     try {
       document.execCommand('copy');
-      showCopied(toast);
+      showCopied(toast, btn);
     } catch (e) {
       console.error('Copy failed', e);
     }
     document.body.removeChild(input);
   }
 
-  function copyEmail(toast) {
+  function copyEmail(toast, btn) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(emailAddress).then(function () {
-        showCopied(toast);
+        showCopied(toast, btn);
       }).catch(function () {
-        fallbackCopy(emailAddress, toast);
+        fallbackCopy(emailAddress, toast, btn);
       });
     } else {
-      fallbackCopy(emailAddress, toast);
+      fallbackCopy(emailAddress, toast, btn);
     }
   }
 
@@ -44,10 +61,15 @@
   if (!window.__copyEmailDelegated) {
     window.__copyEmailDelegated = true;
     document.addEventListener('click', function (e) {
-      var btn = e.target && e.target.closest ? e.target.closest('#copyEmailBtn, #copyEmailBtnProject') : null;
+      var btn =
+        e.target && e.target.closest
+          ? e.target.closest('#copyEmailBtn, #copyEmailBtnProject, [data-copy-email]')
+          : null;
       if (!btn) return;
-      var toastId = btn.id === 'copyEmailBtnProject' ? 'copyToastProject' : 'copyToast';
-      copyEmail(document.getElementById(toastId));
+      var toast = null;
+      if (btn.id === 'copyEmailBtn') toast = document.getElementById('copyToast');
+      else if (btn.id === 'copyEmailBtnProject') toast = document.getElementById('copyToastProject');
+      copyEmail(toast, btn);
     });
   }
 })();

@@ -4,6 +4,8 @@ const projects = defineCollection({
   type: 'content',
   schema: z.object({
     title: z.string(),
+    seoTitle: z.string().optional(),
+    seoDescription: z.string().optional(),
     tag: z.string(),
     pitch: z.string(),
     context: z.string(),

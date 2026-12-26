@@ -1,88 +1,58 @@
 ---
-title: "Owning Product Quality & QA Across ~75 HelloBible Releases"
+title: "Pre-Release QA Across ~75 Weekly HelloBible Releases"
+seoTitle: "Release QA & Product Quality (~75 Releases) · Arnaud Duflot"
+seoDescription: "Owned pre-release QA across ~75 weekly HelloBible releases and 20+ app services using AI-standardized dev specs, a 30-path test matrix, and 3 risk tiers."
 tag: "PRODUCT QUALITY · RELEASE OPS"
-pitch: "I owned the pre-launch QA gate across ~75 weekly releases and 20+ independent app services at HelloBible. Built a three-part system: AI-standardized dev specs, a 30-path cross-service test matrix, and risk-tiered validation that caught regressions without slowing engineers."
-context: "HelloBible's home screen exposes 20+ independent services shipped on a weekly cadence. A regression in one feature could silently break another, and vague tickets cost days of back-and-forth with an offshore engineering team."
-result: "Roughly 75 weekly releases validated between February 2025 and July 2026. Standardized English specs cut clarification loops with developers, the Google Sheet test matrix caught regressions before production, and three risk-based QA layers kept release velocity proportional to change risk."
+pitch: "I ran the pre-launch QA gate across ~75 weekly releases and 20+ independent app services at HelloBible, combining AI-standardized English tickets, a 30-path test sheet, and risk-tiered validation."
+context: "HelloBible's home screen connected 20+ independent services shipped on a weekly cadence by an offshore team of ~5 developers. A change in one feature could silently break another, and vague tickets cost days of back-and-forth."
+result: "Roughly 75 weekly releases validated between February 2025 and July 2026 before founder publish sign-off. Uniform English specs cut clarification loops, the shared Google Sheet matrix caught regressions before production, and three risk tiers kept QA proportional to change size."
 hero: "/assets/release-validation-architecture.svg"
 stack: ["Monday", "Google Sheets", "ChatGPT/Claude", "TestFlight", "Android testing"]
 metrics:
   - label: "Releases validated"
     value: "~75"
     sublabel: "Feb 2025 to Jul 2026 (~1/week)"
-  - label: "Services in scope"
-    value: "20+"
-    sublabel: "User paths from home screen"
-  - label: "Test layers"
-    value: "3"
-    sublabel: "Staging, RC, production"
+  - label: "App surface covered"
+    value: "20+ services"
+    sublabel: "~30 critical paths in test matrix"
+  - label: "Extra QA tooling"
+    value: "$0"
+    sublabel: "Built inside Monday + Google Sheets"
 publishedAt: 2026-05-15
 order: 6
 ---
 
-Over 18 months at HelloBible (February 2025 to July 2026), I owned product quality and pre-release QA across roughly 75 weekly releases and 20+ app services. Before the founder gave final sign-off to publish, I wrote standardized specs, inspected every build end-to-end on iOS and Android to catch regressions early, and matched testing depth to release risk.
+## The problem
+
+HelloBible's home screen exposed 20+ independent services shipped weekly by an offshore engineering team of roughly 5 developers. Three failure modes stacked up: a fix in one service could silently break another; loosely written tickets came back three days later with questions or the wrong build; and running a full manual regression on every tiny patch would have stalled releases.
+
+Before the founder gave final sign-off to publish, I owned the pre-release quality check on iOS and Android.
 
 ---
 
-## The friction I found
+## Four choices that worked
 
-HelloBible is a complex app. From the home screen alone, users can tap into 20+ services - each one an independent user path with its own logic, screens, and edge cases. The dev team was offshore, around 5 devs. Releases shipped on a weekly cadence.
-
-Three risks stacked on top of each other:
-
-1. A regression in one service could silently break another. Without a written test plan, you forget a service and ship a bug.
-2. A vague ticket could ship the wrong feature. The offshore team builds what's written, not what you meant.
-3. Cumulative review time. Test everything for every release and you bottleneck the dev cycle. Test too little and you ship regressions.
+- **Write uniform English tickets from voice notes.** Dictating key facts into a prompted chat produced the same ticket structure every time before posting to Monday, cutting multi-day clarification loops with offshore developers.
+- **Map every critical path in one plain spreadsheet.** I tracked roughly 30 user paths across the 20+ home-screen services in a shared Google Sheet. One concrete catch: the *"Read the full chapter"* button on Verse of the Day broke after a release and was caught before production only because that path sat on the checklist.
+- **Match testing depth to release risk.** Small patches did not trigger a full 20+ service pass; major feature releases did.
+- **Skip dedicated QA SaaS.** Building directly inside Monday and Google Sheets kept extra QA tool spend at $0 and avoided adding another platform to maintain.
 
 ---
 
-## The three systems I built
+## Where this stands
 
-### 1. AI-assisted ticket writing
-
-I built a chat specifically prompted to write tickets when I dictated the key facts of a problem. The flow:
-
-1. I dictate the bug or feature request in a few keywords
-2. The chat generates the ticket structure: context, jobs to be done, affected devices, affected versions
-3. I fill in the specifics
-4. The output is standardized English documentation ready for the offshore team
-
-The output structure stayed consistent enough to reduce repeated clarification with the offshore team. No more "wait, what device version did you say?" coming back from the devs three days later.
-
-### 2. The Google Sheet test plan
-
-20+ services means 20+ test areas before every release. Without a written plan, you forget one and ship a regression.
-
-I built the test plan as a Google Sheet listing what had to be checked before each release: service, critical user path, expected behavior, and known edge cases. About 30 paths across the 20+ services. Before every release, I work through the sheet systematically. The sheet evolved over the year as we added services and found edge cases.
-
-One example of what it caught: on the Verse of the Day service, the "Read the full chapter" button stopped working after a release. The sheet caught it before production because that path was in the systematic checklist - the kind of regression that slips through smoke tests when nobody happens to click that exact button.
-
-### 3. Three test layers
-
-Not every release gets the full test plan. I stratified the testing into three layers:
-
-- **Staging** (dev environment): smoke tests after the dev hands off
-- **Release candidate** (pre-production build): targeted regression on the changed services
-- **Production** (after ship): monitoring + spot checks on the live app
-
-This stratification kept the time investment proportional to the risk. A bug fix in one service doesn't trigger the full 20-service test plan. A major feature does.
+This weekly release gate ran throughout 2025 while working with the offshore team. In 2026, HelloBible transitioned from 5 offshore developers to 2 senior in-house engineers. Cleaner initial builds lowered day-to-day QA overhead, while the test sheet and risk tiers stayed available whenever a major release needed full regression coverage.
 
 ---
 
-## Why these three, not a SaaS tool
+<details>
+<summary><strong>The technical architecture</strong></summary>
 
-Monday was already the team's ticket tracking system when I arrived. Rather than replace it with a dedicated QA platform (TestRail, Xray, etc.), I built the test validation system around it - keeping tool overhead at zero. The additions were the Google Sheet test plan and the AI-assisted spec system for offshore dev clarity.
+- **Ticket spec workflow:** Dictate raw bug or feature facts -> prompted ChatGPT/Claude template outputs four fixed sections (`Context`, `Goal`, `Affected devices`, `Affected versions`) -> fill exact reproduction notes -> publish in Monday. Zero API plumbing or sync scripts to maintain.
+- **Cross-service test matrix:** Single shared Google Sheet structured by `service`, `critical user path`, `expected behavior`, and `known edge cases`, covering ~30 paths across 20+ home-screen services. Updated iteratively as new features and regressions appeared, with zero seat or permission friction compared to TestRail or Xray.
+- **Three-tier validation gate:**
+  1. **Staging (dev handoff):** fast smoke checks on TestFlight and Android test builds.
+  2. **Release candidate (pre-production):** targeted regression on modified services, expanding to the full 30-path matrix for major releases.
+  3. **Production (post-ship):** live monitoring and spot checks immediately after founder publish approval.
 
-- **Monday** for ticket tracking: already used by the team, no new tool to maintain
-- **Google Sheet** for the test plan: everyone can edit, no permission setup, easy to evolve
-- **A prompted chat** for ticket writing: no integration, no API, immediate value
-
-The Google Sheet still works at 20+ services.
-
----
-
-## Where this lives now
-
-Weekly releases in 2025 used this system as the validation frame.
-
-In 2026, HelloBible moved from a 5-dev offshore team to a smaller in-house team of 2 senior devs. With more experienced developers on board, what ships works better and faster from the start - which lowers the validation overhead. Parts of the system, especially the test plan and validation structure, are still used when releases require broader regression coverage.
+</details>

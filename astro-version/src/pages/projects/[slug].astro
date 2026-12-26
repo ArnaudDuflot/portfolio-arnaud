@@ -25,10 +25,87 @@ export async function getStaticPaths() {
 const { project, prevProject, nextProject } = Astro.props;
 const { Content } = await project.render();
 const data = project.data;
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://arnaudduflot.com';
+const pageUrl = `${siteUrl}/projects/${project.slug}/`;
 const ogImage = data.hero && !data.hero.endsWith('.svg') ? data.hero : '/assets/og-image.png';
+const ogImageAbs = new URL(ogImage, siteUrl).toString();
+const seoTitle = data.seoTitle || `${data.title} · Arnaud Duflot`;
+const seoDescription =
+  data.seoDescription ||
+  (data.pitch.length > 158 ? `${data.pitch.slice(0, 155).trim()}...` : data.pitch);
+const publishedIso = data.publishedAt.toISOString();
+const publishedLabel = data.publishedAt.toLocaleDateString('en-US', {
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'TechArticle',
+      '@id': `${pageUrl}#article`,
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': pageUrl,
+      },
+      headline: data.title,
+      description: seoDescription,
+      image: [ogImageAbs],
+      datePublished: publishedIso,
+      dateModified: publishedIso,
+      inLanguage: 'en',
+      about: data.tag,
+      keywords: data.stack.join(', '),
+      dependencies: data.stack.join(', '),
+      isPartOf: { '@id': `${siteUrl}/#website` },
+      author: {
+        '@type': 'Person',
+        '@id': `${siteUrl}/#person`,
+        name: 'Arnaud Duflot',
+        url: `${siteUrl}/`,
+        sameAs: ['https://www.linkedin.com/in/arnaudduflot/'],
+      },
+      publisher: {
+        '@type': 'Person',
+        '@id': `${siteUrl}/#person`,
+        name: 'Arnaud Duflot',
+        url: `${siteUrl}/`,
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: `${siteUrl}/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: data.title,
+          item: pageUrl,
+        },
+      ],
+    },
+  ],
+};
 ---
 
-<BaseLayout title={`${data.title} · Arnaud Duflot`} description={data.pitch} image={ogImage}>
+<BaseLayout
+  title={seoTitle}
+  description={seoDescription}
+  image={ogImage}
+  imageAlt={data.title}
+  ogType="article"
+  publishedTime={publishedIso}
+  modifiedTime={publishedIso}
+  tags={data.stack}
+  jsonLd={articleJsonLd}
+>
   {data.heroVideo && data.hero && (
     <link slot="head" rel="preload" as="image" href={data.hero} fetchpriority="high" />
   )}
@@ -46,6 +123,7 @@ const ogImage = data.hero && !data.hero.endsWith('.svg') ? data.hero : '/assets/
         </a>
         <div class="project__meta">
           <span class="tag">{data.tag}</span>
+          <time class="project__date" datetime={publishedIso}>{publishedLabel}</time>
         </div>
         <h1 class="project__title">{data.title}</h1>
         <p class="project__pitch">{data.pitch}</p>
@@ -102,7 +180,7 @@ const ogImage = data.hero && !data.hero.endsWith('.svg') ? data.hero : '/assets/
       {(prevProject || nextProject) && (
         <nav class="project__pager" aria-label="Adjacent case studies">
           {prevProject ? (
-            <a href={`/projects/${prevProject.slug}`} class="project__pager-link project__pager-link--prev" data-nav-dir="back">
+            <a href={`/projects/${prevProject.slug}/`} class="project__pager-link project__pager-link--prev" data-nav-dir="back">
               <span class="project__pager-label">← Previous case study</span>
               <span class="project__pager-title">{prevProject.title}</span>
             </a>
@@ -110,7 +188,7 @@ const ogImage = data.hero && !data.hero.endsWith('.svg') ? data.hero : '/assets/
             <div aria-hidden="true"></div>
           )}
           {nextProject ? (
-            <a href={`/projects/${nextProject.slug}`} class="project__pager-link project__pager-link--next" data-nav-dir="forward">
+            <a href={`/projects/${nextProject.slug}/`} class="project__pager-link project__pager-link--next" data-nav-dir="forward">
               <span class="project__pager-label">Next case study →</span>
               <span class="project__pager-title">{nextProject.title}</span>
             </a>
@@ -257,7 +335,18 @@ const ogImage = data.hero && !data.hero.endsWith('.svg') ? data.hero : '/assets/
   }
 
   .project__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
     margin-bottom: 1.25rem;
+  }
+
+  .project__date {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-faint);
+    letter-spacing: 0.04em;
   }
 
   .project__title {

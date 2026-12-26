@@ -6,6 +6,9 @@
     <marker id="arrowBrass" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#9A7228"/>
     </marker>
+    <marker id="arrowMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#68776D"/>
+    </marker>
   </defs>
 
   <rect width="1280" height="720" fill="#EFE8DA"/>
@@ -13,13 +16,13 @@
 
   <!-- Top bar -->
   <text x="88" y="102" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="600" fill="#246342" letter-spacing="2">PRODUCT OPS BLUEPRINT · R&amp;D</text>
-  <rect x="1032" y="79" width="160" height="32" rx="16" fill="#E8EFE9" stroke="#246342" stroke-opacity="0.4"/>
-  <circle cx="1054" cy="95" r="4.5" fill="#246342"/>
-  <text x="1070" y="100" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="600" fill="#1B4D32">&lt; 250ms SLA</text>
+  <rect x="976" y="79" width="216" height="32" rx="16" fill="#E8EFE9" stroke="#246342" stroke-opacity="0.4"/>
+  <circle cx="998" cy="95" r="4.5" fill="#246342"/>
+  <text x="1014" y="100" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="600" fill="#1B4D32">&lt; 250ms BENCHMARK</text>
 
   <!-- Headline -->
-  <text x="88" y="176" font-family="Fraunces, Georgia, serif" font-size="38" font-weight="500" fill="#173222" letter-spacing="-0.8">Multi-Channel Feedback Triage</text>
-  <text x="88" y="222" font-family="Fraunces, Georgia, serif" font-size="38" font-weight="500" fill="#246342" font-style="italic" letter-spacing="-0.8">&amp; Deterministic AI Guardrail Engine</text>
+  <text x="88" y="176" font-family="Georgia, serif" font-size="38" font-weight="500" fill="#173222" letter-spacing="-0.8">Multi-Channel Feedback Triage</text>
+  <text x="88" y="222" font-family="Georgia, serif" font-size="38" font-weight="500" fill="#246342" font-style="italic" letter-spacing="-0.8">with Confidence Gates &amp; Human Review</text>
 
   <!-- Left: Ingestion -->
   <rect x="88" y="280" width="250" height="64" rx="12" fill="#EFE8DA" stroke="#CFC4B0" stroke-width="1.25"/>
@@ -33,17 +36,17 @@
   <!-- Connector left -->
   <line x1="338" y1="353" x2="404" y2="353" stroke="#246342" stroke-width="2" marker-end="url(#arrowForest)"/>
 
-  <!-- Center: Guardrail Engine -->
+  <!-- Center: Confidence Router -->
   <rect x="412" y="280" width="318" height="146" rx="16" fill="#E8EFE9" stroke="#1B4D32" stroke-width="1.75"/>
-  <text x="438" y="316" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#1B4D32" letter-spacing="1.4">AI GUARDRAIL ENGINE</text>
+  <text x="438" y="316" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#1B4D32" letter-spacing="1.4">CONFIDENCE ROUTER</text>
   <text x="438" y="348" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="600" fill="#173222">Confidence Scoring (0.00 to 1.00)</text>
-  <text x="438" y="376" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#3F5046">Explainable lexical signal extraction</text>
-  <text x="438" y="402" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="500" fill="#7B5616">n8n Backend + React Ops Board</text>
+  <text x="438" y="376" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#37483E">Highlights exact trigger phrases</text>
+  <text x="438" y="402" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="500" fill="#735012">n8n Backend + React Ops Board</text>
 
   <!-- Connectors right -->
   <line x1="730" y1="306" x2="808" y2="306" stroke="#246342" stroke-width="2" marker-end="url(#arrowForest)"/>
   <line x1="730" y1="353" x2="808" y2="353" stroke="#9A7228" stroke-width="2" marker-end="url(#arrowBrass)"/>
-  <line x1="730" y1="400" x2="808" y2="400" stroke="#68776D" stroke-width="1.75"/>
+  <line x1="730" y1="400" x2="808" y2="400" stroke="#68776D" stroke-width="1.75" marker-end="url(#arrowMuted)"/>
 
   <!-- Routing tiers -->
   <rect x="816" y="280" width="376" height="48" rx="10" fill="#E8EFE9" stroke="#246342" stroke-width="1.25"/>
@@ -51,20 +54,20 @@
   <text x="836" y="319" font-family="Inter, system-ui, sans-serif" font-size="12.5" fill="#2A4434">Linear ENG-XXXX + State Lock + Priority Ack</text>
 
   <rect x="816" y="338" width="376" height="48" rx="10" fill="#FAF2DF" stroke="#9A7228" stroke-width="1.25"/>
-  <text x="836" y="359" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#7B5616">SCORE &lt; 0.60 -&gt; HUMAN-IN-THE-LOOP</text>
-  <text x="836" y="377" font-family="Inter, system-ui, sans-serif" font-size="12.5" fill="#52422E">Review Queue + Macro + Golden Dataset Eval</text>
+  <text x="836" y="359" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="600" fill="#735012">SCORE &lt; 0.60 -&gt; HUMAN REVIEW</text>
+  <text x="836" y="377" font-family="Inter, system-ui, sans-serif" font-size="12.5" fill="#4E3E2B">Review Queue + Macro + Golden Dataset Log</text>
 
   <rect x="816" y="396" width="376" height="44" rx="10" fill="#EFE8DA" stroke="#CFC4B0" stroke-width="1.25"/>
   <text x="836" y="423" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" fill="#46554B">P3 NOISE / MARKETING -&gt; SILENT ARCHIVE</text>
 
   <!-- Bottom KPI strip -->
   <line x1="88" y1="506" x2="1192" y2="506" stroke="#D6CBB7" stroke-width="1.25"/>
-  <text x="88" y="558" font-family="Fraunces, Georgia, serif" font-size="34" font-weight="500" fill="#1B4D32">&lt; 250ms</text>
-  <text x="88" y="586" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#3F5046">Benchmarked ingestion to Linear</text>
+  <text x="88" y="558" font-family="Georgia, serif" font-size="34" font-weight="500" fill="#1B4D32">&lt; 250ms</text>
+  <text x="88" y="586" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#37483E">Benchmarked ingestion to Linear</text>
 
-  <text x="452" y="558" font-family="Fraunces, Georgia, serif" font-size="34" font-weight="500" fill="#1B4D32">~80%</text>
-  <text x="452" y="586" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#3F5046">Routine &amp; P3 triage design (80/20)</text>
+  <text x="452" y="558" font-family="Georgia, serif" font-size="34" font-weight="500" fill="#1B4D32">~80%</text>
+  <text x="452" y="586" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#37483E">Target auto-triage split (80/20)</text>
 
-  <text x="816" y="558" font-family="Fraunces, Georgia, serif" font-size="34" font-weight="500" fill="#7B5616">Closed-Loop</text>
-  <text x="816" y="586" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#3F5046">Golden Dataset continuous evals</text>
+  <text x="816" y="558" font-family="Georgia, serif" font-size="34" font-weight="500" fill="#735012">Golden Dataset</text>
+  <text x="816" y="586" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#37483E">Human fixes logged as eval cases</text>
 </svg>

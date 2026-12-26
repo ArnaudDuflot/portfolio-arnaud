@@ -1,189 +1,72 @@
 ---
-title: "I Built HelloBible's Premium Triage Queue for $0"
+title: "HelloBible Premium Triage Queue: Auto-Tagging Paid Support for $0"
+seoTitle: "Zendesk + RevenueCat Premium Triage in n8n · Arnaud Duflot"
+seoDescription: "Self-hosted n8n workflow scanning 2,687 Zendesk tickets against RevenueCat to auto-tag 383 paying users (~14%) in a dedicated Premium Clients queue for $0."
 tag: "SUPPORT OPS"
-pitch: "HelloBible was migrating support from a tired Gmail inbox to a properly configured Zendesk. Zendesk's native RevenueCat integration showed who paid, but didn't let us prioritise their tickets in the queue. I built an n8n workflow that scans every ticket, cross-references an exported RevenueCat sheet, and auto-tags premium ones. Result: a dedicated 'Premium Clients' Zendesk view, 323 paying customers triagable at a glance, $0 in API/SaaS costs."
-context: "For years HelloBible's support ran on Gmail. As we scaled past 100k downloads, we migrated to Zendesk to centralise and professionalise. The migration revealed a gap: paying subscribers were invisible in the new queue. I was solo support at the time, and I needed every premium ticket flagged before I opened it."
-result: "Shipped in production during my tenure at HelloBible. 2,687 tickets scanned in the initial run, 383 premium identified (~14%). 323 visible at the time of snapshot in a dedicated 'Premium Clients' Zendesk view, refreshed every 12 hours by a delta workflow. Self-hosted on my Mac, $0 in API/SaaS costs. The view became part of the support team's daily triage."
+pitch: "When HelloBible moved support from Gmail to Zendesk, paying subscribers were invisible in the queue until you opened each ticket. I built a self-hosted n8n workflow that cross-referenced a RevenueCat export and auto-tagged paying users into a dedicated Premium Clients view for $0."
+context: "For years HelloBible's support ran on Gmail. As the app grew past 100k downloads, we migrated to Zendesk to centralize and professionalize support. The migration exposed a gap: paying subscribers blended into the general queue while I was running solo support."
+result: "Shipped in production during my tenure at HelloBible. 2,687 tickets scanned in the initial run, 383 paying customers identified (~14%), and 323 active tickets surfaced in a dedicated Premium Clients Zendesk view refreshed every 12 hours, all at $0 in API or SaaS costs."
 hero: "/assets/zendesk-2.jpg"
-stack: ["n8n", "Zendesk API", "RevenueCat API", "Google Sheets", "JavaScript"]
+stack: ["n8n", "Zendesk API", "RevenueCat", "Google Sheets", "JavaScript"]
 metrics:
   - label: "Tickets scanned"
     value: "2,687"
     sublabel: "Full backlog, initial run"
   - label: "Premium identified"
     value: "383 (~14%)"
-    sublabel: "Auto-tagged priorite_payant"
-  - label: "Cost"
-    value: "$0/mo"
-    sublabel: "API/SaaS costs, self-hosted"
-publishedAt: 2026-04-29
+    sublabel: "323 active in Zendesk view"
+  - label: "Running cost"
+    value: "$0 / mo"
+    sublabel: "Self-hosted n8n, zero SaaS add-on"
+publishedAt: 2026-05-15
 order: 5
 ---
 
 import VideoPlayer from '../../components/VideoPlayer.astro';
 
-A small system, one outcome: turn HelloBible's paying subscribers into a visible cohort inside Zendesk. Before the workflow, premium tickets were diluted in a queue of 1.3K. After it, they sat in a dedicated view (323 tickets at snapshot), one click away in the sidebar.
+## The queue blind spot
 
-The workflow made premium tickets visible directly in the Zendesk queue instead of only inside the user profile.
+At the time of the migration, HelloBible had roughly **18,000 free users**, **1,860 active subscribers**, and **2,687 historical tickets** (75% email, 25% in-app and web), with **1.3K open tickets** sitting in the general Zendesk queue.
 
-Two underlying skills made the workflow possible: pragmatic pivot when an API doesn't do what you expected (RevenueCat API v2 can't filter by email), and scope discipline (manual sheet refresh once a month, not a complex auto-sync pipeline).
-
----
-
-## The friction I found
-
-Two layers of friction stacked on top of each other.
-
-**Layer 1 - the migration.** For years HelloBible's support ran on Gmail. Tickets, replies, attachments, all in a personal inbox. As we scaled past 100k downloads it stopped working. We migrated to Zendesk to centralise the team, get proper macros, build a queue we could actually triage. I led that migration on the ops side.
-
-**Layer 2 - the gap inside Zendesk.** Once migrated, I was running support solo. 100% of tickets crossed my desk. The numbers:
-
-- ~18,000 free users on the app
-- 1,860 active RevenueCat subscribers
-- 2,687 tickets in the cumulative backlog
-- 75% via email, 25% via in-app widget or web form
-
-Zendesk's native RevenueCat integration exists. It shows `total_spent` on the user profile, after I've clicked into the ticket. There's no native way to filter the queue by "paid users first" or to spot a premium ticket in the list before opening it. A premium subscriber whose audio playback breaks waits the same amount of time as a free user asking how to unsubscribe.
-
-I needed every premium ticket flagged with a visible marker, in the queue, automatically.
+Zendesk's native RevenueCat panel only showed whether a user paid *after* opening the ticket. There was no way to sort or filter the inbox by paying customers, so a subscriber with broken audio waited behind free inquiries.
 
 ---
 
-## Why the RevenueCat API approach failed
+## Product choices that matter
 
-First instinct: call the RevenueCat API per ticket with the requester's email, get subscription status back, tag accordingly.
+- **A monthly customer export beat a dead-end API.** Direct per-ticket lookups failed immediately because RevenueCat could not filter subscribers by email (a live test against a real $29 paying customer came back unmatched, and full scans would have paginated ~18,000 records per ticket). Loading a monthly RevenueCat export into memory once per run solved the lookup cleanly for $0.
+- **Accept small delays instead of building a fragile live sync.** Refreshing the export monthly and scanning new tickets twice a day (max 12-hour lag) meant a brand-new subscriber might wait half a day for a tag, which was far simpler than maintaining a real-time sync pipeline.
+- **Tag paying users only, and never remove the tag.** Free accounts needed no marker, and a subscriber who opened a ticket stayed prioritized even if they canceled afterward.
+- **Keep the view useful for product, not just support.** The dedicated "Clients Premium" sidebar queue (323 active tickets at snapshot) let support answer paying customers first and gave product a direct feed of friction reported by people who had actually paid.
 
-The blocker: RevenueCat API v2 doesn't filter customers by email. To check whether a single email is premium, I'd have to paginate ~18,000 customer records. Per ticket. Not viable.
-
-I tested the direct API path, proved it would not work per ticket (the HTTP Request returned 20 random customers with no email filter, and one ticket from a real $29 paying customer came back unmatched), and switched to a sheet-backed lookup loaded once per run.
-
-The Google Sheet approach:
-
-1. Export the full customer list manually from RevenueCat once a month (with `total_spent` per email)
-2. n8n downloads the CSV on the first ticket of each run, builds an in-memory map of email to total_spent, caches it for 24 hours via `getWorkflowStaticData`
-3. Every subsequent lookup hits the in-memory map, not RevenueCat
-
-Manual refresh ~once a month is the trade-off I made consciously. If someone subscribes today and writes in tomorrow, they might not be tagged on the spot. The cost of missing one ticket is much smaller than the cost of building an auto-refresh pipeline that becomes another thing to monitor.
+<figure>
+  <img src="/assets/zendesk-1.jpg" alt="Redacted Zendesk ticket showing the priorite_payant tag and an automated internal note displaying total customer spend" loading="lazy" decoding="async" />
+  <figcaption>Tagged Zendesk ticket with the automatic internal spend note (names redacted; click image to zoom).</figcaption>
+</figure>
 
 ---
 
-## What this changes operationally
+## Verification and limits
 
-The workflow runs in the background. What changes is the support team's daily workflow.
-
-**Before:** I open Zendesk. I see 1.3K tickets. I scan them top-to-bottom. I might miss a paying customer's urgent ticket because nothing tells me they pay until I open it.
-
-**After:** I open Zendesk. The left sidebar has a dedicated view called "🌟 Clients Premium" with 323 tickets. Premium tickets move into the first queue I check instead of being mixed into the general backlog.
-
-The downstream effects:
-
-- **Premium tickets get served first as a structural rule.** Paying customers get faster responses than non-paying ones. It's now enforced by the queue itself rather than by my memory.
-- **Expected retention benefit.** When a premium subscriber writes in and their complaint gets resolved fast, that should reduce the "I cancelled because nobody responded" class of churn. Effect to be measured over time.
-- **A focused listening channel for product.** Premium tickets become a high-signal cohort to listen to: these are the people who put money down. The dedicated view doubles as a focused input source for the product team.
-
-The workflow turned paying users from hidden profile data into a queue I could act on before opening any ticket.
-
----
-
-## The scope choices
-
-Scope choices I made and defended:
-
-- Manual sheet refresh, not auto-sync (less fragile, lower maintenance overhead)
-- Tag premium only, not free users (I don't need to know who's free, I need to know who pays)
-- Acceptable delay of 12h on new premium tickets (workflow runs twice daily, no webhook needed)
-- Tag never gets removed even if a user cancels (a paying customer with an open ticket stays priority)
-
-<img src="/assets/zendesk-1.jpg" alt="Zendesk ticket with priorite_payant tag and the auto internal note showing client total spent" loading="lazy" decoding="async" />
+- **Spot-check accuracy:** Manually audited 15 tagged accounts (0 false positives) and spot-checked known subscribers for missed tags (none found).
+- **Why 383 tagged vs. 323 visible (~84%):** Zendesk drops closed tickets from standard views after roughly 28 days, alongside a small set of archived tickets that cannot be modified.
+- **Known trade-off:** Running n8n locally on a Mac kept recurring costs at $0, at the expense of machine dependency (moving to a hosted instance was the clear next step as ticket volume grew).
 
 ---
 
 <details>
 <summary><strong>The technical architecture</strong></summary>
 
-### Stack
-
-- **n8n v2.17.7** self-hosted on my Mac at `~/Documents/Dev/n8n-local/n8n_data`
-- **Zendesk API** with cursor-based pagination
-- **Google Sheets** as the intermediate lookup layer (manual CSV export from RevenueCat)
-- **RevenueCat** (project_id `proj01861a64`) used for the export, not the runtime lookup
-- **JavaScript** in n8n Code nodes via `this.helpers.httpRequest` for authenticated calls
-
-### Two workflows
-
-**Workflow 1 - Full backlog scan (manual trigger)**
-
-```
-Manual Trigger
-  → Get seed ticket (limit=1, to extract subdomain)
-  → Fetch All Tickets (HTTP Request, cursor pagination)
-  → Split Out on "tickets"
-  → Loop Over Items
-       → Get user (resolve requester email)
-       → Code: lookup against in-memory email map
-       → If matched && total_spent > 0:
-            → Edit Fields → Update ticket (add tag + internal note)
-       → Loop back
-```
-
-**Workflow 2 - Delta scan (cron, 2x daily at 08:00 and 20:00)**
-
-Same structure, but the initial fetch uses `/api/v2/search.json?query=type:ticket+created>{date-24h}` with Split Out on `results`. Max delay before a new premium ticket gets tagged: 12 hours.
-
-### The applied state per ticket
-
-- Tag: `priorite_payant`
-- Internal note: `✅ Client détecté : {total_spent}$ dépensés.`
-- A Zendesk view filtered by this tag gives me the triage queue I needed.
-
-### Why a Google Sheet, not RevenueCat direct
-
-RevenueCat API v2 doesn't filter customers by email. The list endpoint paginates ~18,000 records with no email filter parameter. Per-ticket lookups would mean paginating 18k records per ticket. The intermediate sheet solves this by being a static snapshot n8n loads once per run, in memory.
-
-### Caching
-
-The CSV gets downloaded once on the first ticket of each run, stored via `$getWorkflowStaticData('global')` with a 24h TTL. Every subsequent ticket in the same run hits the in-memory map. Zero re-downloads.
-
-### Safety and idempotence
-
-- `continueOnFail: true` on Update ticket (closed/archived tickets don't break the run)
-- `retryOnFail: true, waitBetweenTries: 5000` on Update ticket
-- `maxRequests: 50` on the HTTP Request pagination
-- 24h cache on the CSV minimises Google Sheets calls
-- Tag is never removed (a paying customer with an open ticket stays priority even if they cancel)
-
-### The workflow running
+- **Stack & two workflows:** Self-hosted `n8n v2.17.7` (local macOS), Zendesk REST API, RevenueCat customer export in Google Sheets, and JavaScript Code nodes.
+  - *Full backlog scan (manual):* seed ticket (`limit=1`) to resolve subdomain -> cursor-paginated HTTP Request (`maxRequests: 50`) -> requester email lookup against in-memory map -> apply `priorite_payant` tag + internal note with `total_spent`.
+  - *Delta scan (cron, 08:00 & 20:00):* `/api/v2/search.json?query=type:ticket+created>{date-24h}` followed by `Split Out` on `results`.
+- **Caching & fault tolerance:** Export CSV is fetched once per run and cached 24h in `$getWorkflowStaticData('global')`. Ticket update nodes set `continueOnFail: true` and `retryOnFail: true` (`waitBetweenTries: 5000`) so archived or closed tickets never halt a batch.
+- **Production bugs fixed during build:**
+  - n8n Code sandbox blocked `fetch`, `$http`, `https`, and `$helpers` -> switched to `this.helpers.httpRequest()`.
+  - Native Zendesk node `returnAll=true` failed immediately (`"Your request is invalid"`) -> replaced with cursor-paginated HTTP Request.
+  - Export contained 60 to 70k total users (not just payers), so `matched: !!match` over-tagged free accounts -> tightened to `matched: !!(match && match.total_spent > 0)`.
+  - macOS restart reverted to default `~/.n8n` -> pinned `N8N_USER_FOLDER` and `N8N_SECURE_COOKIE=false` at launch.
 
 <VideoPlayer src="/assets/n8n-premium-automation.mp4" />
 
 </details>
-
----
-
-## What broke
-
-The bugs worth telling about, the ones that shaped the architecture:
-
-- **n8n Code node sandbox restrictions.** Four consecutive errors before finding the right HTTP method: `fetch is not defined`, `$http is not defined`, `Module 'https' is disallowed`, `$helpers is not defined`. Solution: `this.helpers.httpRequest()`, not in the docs as the recommended method. The sandbox is more restricted than what most n8n tutorials show.
-
-- **Zendesk node `returnAll=true` broken.** The native n8n Zendesk node failed systematically with "Your request is invalid" when asked for the full ticket list. Worked around it: seed ticket to extract the subdomain, then HTTP Request with manual cursor pagination.
-
-- **The `matched: !!match` bug.** First version flagged any email present in the sheet as premium. The sheet contained all users (60-70k rows), not just paying ones. Fix: check `total_spent > 0` explicitly. `matched: !!(match && match.total_spent > 0)`. Caught it by reasoning about what's actually in the sheet, not by testing.
-
-- **Premature `Update ticket` failures on closed/archived tickets.** Run failed silently. Added `continueOnFail: true` and `retryOnFail` to make it resumable end-to-end.
-
-- **Initial run with `returnAll=true` crashed immediately.** This is what forced the seed-ticket + HTTP Request architecture in the first place.
-
-- **n8n folder confusion after a Mac restart.** n8n launched on `~/.n8n` instead of `~/Documents/Dev/n8n-local/n8n_data`, showing an empty account. Fix: explicit env vars at launch, `N8N_USER_FOLDER=... N8N_SECURE_COOKIE=false n8n`.
-
----
-
-## Where this landed
-
-Shipped to production during my tenure at HelloBible: full backlog tagged, delta workflow running every 12 hours.
-
-Quality check: I manually verified 15 tagged accounts (all 15 had actually spent money - zero false positives) and spot-checked known paying users in the queue for missed tags - none found in that spot-check.
-
-The discrepancy I observed: 383 tickets tagged by the workflow, 323 visible in the Zendesk view at snapshot (~84%). Cause: Zendesk drops closed tickets from standard views after ~28 days, plus a small number of silent `Update` failures absorbed by `continueOnFail`. The trade-off was acceptable given the support volume and queue usage.
-
-Maintenance: refresh the Google Sheet from RevenueCat about once a month. n8n had to stay running on my Mac, which was the architecture's main weakness. Moving to a VPS or n8n.cloud removes that dependency as support volume grows. For a $0/month setup at that volume, the trade-off worked during my tenure: ran without attention and put paying subscribers first in the queue.

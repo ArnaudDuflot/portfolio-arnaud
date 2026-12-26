@@ -20,7 +20,7 @@ interface Props {
 const { slug, title, tag, pitch, hero, heroVideo, stack, featured, lead, keyMetric } = Astro.props;
 ---
 
-<a href={`/projects/${slug}`} class:list={['card', 'reveal', { 'card--lead': lead }]} data-nav-dir="forward">
+<a href={`/projects/${slug}/`} class:list={['card', 'reveal', { 'card--lead': lead }]} data-nav-dir="forward">
   {hero ? (
     <div class="card__media-wrap">
       <img

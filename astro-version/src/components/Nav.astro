@@ -15,9 +15,21 @@ const isHome = pathname === '/';
       <a href={isHome ? '#contact' : '/#contact'}>Contact</a>
     </nav>
 
-    <a href="/assets/cv-arnaud-duflot.pdf" class="btn btn--ghost nav__cta" download>
-      CV
-    </a>
+    <div class="nav__actions">
+      <a href="/assets/cv-arnaud-duflot.pdf" class="btn btn--ghost nav__cta" download>
+        CV
+      </a>
+      <button
+        type="button"
+        class="btn btn--primary nav__cta nav__email"
+        id="copyEmailBtnNav"
+        data-copy-email
+        title="Copy duflot.arnaud@proton.me"
+        aria-label="Copy email address duflot.arnaud@proton.me"
+      >
+        <span class="nav__email-label">Copy email</span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -103,15 +115,39 @@ const isHome = pathname === '/';
     transform-origin: left;
   }
 
+  .nav__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
   .nav__cta {
     font-size: 0.8125rem;
-    padding: 0.55rem 1.1rem;
+    padding: 0.55rem 0.95rem;
+    min-height: 36px;
+  }
+
+  .nav__email {
+    min-width: 102px;
+    justify-content: center;
+  }
+
+  .nav__email.is-copied {
+    background: var(--accent-deep);
   }
 
   /* Mobile: section links live in MobileNav (fixed bottom bar, no burger overlay) */
   @media (max-width: 767px) {
     .nav__links {
       display: none;
+    }
+    .nav__cta {
+      padding: 0.55rem 0.8rem;
+      min-height: 40px;
+    }
+    .nav__email {
+      min-width: 96px;
     }
   }
 </style>

@@ -1,13 +1,26 @@
 import { getCollection } from 'astro:content';
 
 export async function GET({ site }) {
-  const projects = await getCollection('projects');
-  const baseUrl = site?.toString().replace(/\/$/, '') || 'https://portfolio-arnaud.pages.dev';
+  const projects = (await getCollection('projects')).sort(
+    (a, b) => a.data.order - b.data.order
+  );
+  const baseUrl = site?.toString().replace(/\/$/, '') || 'https://arnaudduflot.com';
+
+  const latestTimestamp = Math.max(
+    ...projects.map((p) => p.data.publishedAt.getTime())
+  );
+  const latestDate = new Date(latestTimestamp).toISOString().split('T')[0];
 
   const urls = [
-    { loc: `${baseUrl}/`, changefreq: 'monthly', priority: '1.0' },
+    {
+      loc: `${baseUrl}/`,
+      lastmod: latestDate,
+      changefreq: 'monthly',
+      priority: '1.0',
+    },
     ...projects.map((p) => ({
-      loc: `${baseUrl}/projects/${p.slug}`,
+      loc: `${baseUrl}/projects/${p.slug}/`,
+      lastmod: p.data.publishedAt.toISOString().split('T')[0],
       changefreq: 'monthly',
       priority: '0.8',
     })),
@@ -19,6 +32,7 @@ ${urls
   .map(
     (u) => `  <url>
     <loc>${u.loc}</loc>
+    <lastmod>${u.lastmod}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
     <priority>${u.priority}</priority>
   </url>`

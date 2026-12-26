@@ -1,150 +1,58 @@
 ---
-title: "I Built HelloBible's Voice of Customer Pipeline for ~$2 a Month."
+title: "HelloBible Voice of Customer: 4 Channels, 27 Themes, ~$2 in API Costs"
+seoTitle: "Voice of Customer Pipeline ($2/mo, Claude) · Arnaud Duflot"
+seoDescription: "Python and Claude Haiku pipeline classifying 2,020 customer verbatims from Zendesk, WhatsApp, Play Store, and App Store across 27 themes for ~$2."
 tag: "USER INSIGHT SYSTEM"
-pitch: "4 scattered feedback channels (Zendesk, WhatsApp, Play Store, App Store) - 2,020 customer verbatims classified across 27 business-specific themes - for ~$2 in API calls. Built with Python and Claude Haiku. Runs monthly from a single command, with checkpoints so an interruption doesn't cost a re-run."
-context: "Customer feedback at HelloBible was scattered across four channels with no consolidation, no taxonomy, no shared language for the team to talk about users. Decisions on bugs, features, and churn risk were getting made on vibes. I built the pipeline that fixes it."
-result: "2,020 verbatims classified for 2026. One CSV for the team to explore, one Markdown synthesis for the CEO. ~$2 in API costs. Built to run monthly from a single Python command during my tenure at HelloBible, resumable with checkpoints every 100 records."
+pitch: "Four scattered feedback channels (Zendesk, WhatsApp, Play Store, App Store), 2,020 customer verbatims classified across 27 business-specific themes for ~$2 in API calls. Built with Python and Claude Haiku to run monthly from one command with resumable checkpoints."
+context: "Customer feedback at HelloBible lived across four disconnected channels with no shared taxonomy or single view. Product decisions on bugs, features, and churn risk were being made from memory and the loudest recent ticket. I built the pipeline that fixed it."
+result: "2,020 verbatims classified for 2026 across 27 themes, producing one filterable CSV for the team and one Markdown readout for the CEO for ~$2 in API costs. Built to run monthly from a single Python command during my tenure at HelloBible, resumable with checkpoints every 100 records."
 hero: "/assets/voc-api-cost.jpg"
 stack: ["Python", "Anthropic SDK", "Claude Haiku 4.5", "Zendesk API", "JSONL", "CSV", "Markdown"]
 metrics:
   - label: "Verbatims classified"
     value: "2,020"
     sublabel: "From 4 sources, unified"
-  - label: "API cost"
+  - label: "Anthropic API cost"
     value: "~$2"
-    sublabel: "For 1,703 LLM classifications"
+    sublabel: "1,703 LLM calls (Claude Haiku 4.5)"
   - label: "Custom taxonomy"
     value: "27 themes"
     sublabel: "4 sentiments + 7 signals"
-publishedAt: 2026-04-01
+publishedAt: 2026-05-15
 order: 4
 ---
 
-HelloBible had no reliable way to compare recurring bugs, feature requests, and churn-risk signals across channels. Which bugs are recurring? What do users actually want next? Who's threatening to churn? Nobody could tell you without spending half a day in raw text - so people stopped checking.
+## The fragmentation problem
 
-The pipeline centralised and classified feedback from the 4 channels monthly. 2,020 verbatims classified across 27 business-specific themes, for ~$2 in API costs. I delivered one monthly CSV and one CEO readout, both fed by what users actually said rather than what was top-of-mind in the last meeting.
+During my tenure at HelloBible, user feedback arrived in four separate places: **1,145 Zendesk support tickets**, **516 messages from an 8-month WhatsApp beta group**, **326 Google Play reviews**, and **33 App Store reviews** from 2026 (out of 118 pasted manually because Apple offers no public reviews API).
 
----
-
-## The friction I found
-
-HelloBible had feedback flowing in from 4 places, none of which talked to each other:
-
-- **Zendesk** support tickets (1,145 in 2026)
-- **WhatsApp** beta group (516 messages, 8 months of scrolling history)
-- **Google Play Store** reviews (326)
-- **App Store iOS** reviews (33 from 2026 out of 118 pasted manually)
-
-Tickets got read one by one. Store reviews were checked in each app's interface. The WhatsApp group was scrolled manually when someone remembered to. No taxonomy, no priority signals, no shared way for the team to talk about users.
-
-The decisions that depended on this data were getting made on intuition. Which bugs are recurring? What features do users actually want? Who's threatening to churn? Nobody could tell you without spending half a day in raw text.
+Reading channels one by one made patterns invisible. No one could quickly check which bugs kept recurring, what features users requested most, or which paying users were threatening to cancel.
 
 ---
 
-## What I actually built
+## Product choices that matter
 
-A 6-step Python pipeline that runs monthly:
-
-1. **Export** Zendesk via the Incremental API (full tickets + every comment in every conversation)
-2. **Parse** the WhatsApp `_chat.txt` export (with a robust regex that handles names containing colons - my first version broke on something like "~ Jean 3:16")
-3. **Integrate** monthly Google Play Store CSVs (with UTF-16 BOM handling because of course they ship it that way)
-4. **Append** App Store iOS reviews (manually copy-pasted, because there's no public reviews API for iOS)
-5. **Classify** every verbatim via Claude Haiku 4.5 against a 27-theme taxonomy I designed and iterated
-6. **Output** two artifacts: a CSV for the team to explore and filter, a Markdown executive synthesis for the CEO
-
-The whole thing runs from a single command. State is checkpointed every 100 records, so a failed run resumes from where it stopped instead of forcing a full reclassification.
+- **A business taxonomy, not generic AI labels.** Rather than letting a model invent vague tags on the fly, I built a 27-theme taxonomy (paired with 4 sentiments and 7 product signals) grounded in HelloBible's real edge cases: African local mobile payments (Wave and Orange Money), factual AI errors separated from doctrinal disagreements, explicit cancellation threats, and theological caution (users worrying about an app replacing direct reading).
+- **One monthly dataset, two team outputs.** Running one command produced a clean spreadsheet for product and support filtering plus a 1-page executive summary for the CEO, turning scattered anecdotes into a shared monthly reference.
+- **Cheap by design (~$2 for 1,703 classifications).** Plain pre-filtering dropped roughly 14% of empty or noisy messages before calling the model, prompt caching kept the taxonomy cheap across batches, and checkpointing every 100 records let runs resume cleanly when hitting an API limit (proven at record 650 of 1,703) without paying twice.
+- **Audit the output numbers, not just the prompts.** An independent consistency review caught 51 duplicate rows introduced after a resumed run, which pushed me to add an automatic deduplication pass before export.
 
 ---
 
-## How it costs ~$2 a month
+## What changed
 
-Pipeline design choices that keep the cost down:
-
-- Deterministic pre-filter on message length and content type (saves ~14% of LLM calls)
-- Claude Haiku 4.5 for bulk classification, not a larger model
-- Ephemeral cache on the taxonomy system prompt (amortized across all calls)
-- Checkpointing every 100 records (a crash doesn't re-run already-classified records)
-
-Total cost for 1,703 classifications: ~$2 in API calls. The technical details are in the accordion below.
+Instead of scanning four apps by hand, the team could filter one standardized table each month to pull recurring bugs, top feature requests, and explicit churn warnings alongside a direct summary for leadership.
 
 ---
 
 <details>
 <summary><strong>The technical architecture</strong></summary>
 
-### Stack
-
-- **Python 3** with `anthropic`, `requests`, `csv`, `json`, `re`, `pathlib`
-- **Zendesk Incremental Export API** for tickets + Comments API for full conversations
-- **Anthropic Messages API** with `claude-haiku-4-5-20251001` and `cache_control: {"type": "ephemeral"}` on the system prompt
-- **JSONL** as intermediate format (append-friendly, diffable, debuggable)
-- **CSV UTF-8-sig** for Google Sheets compatibility
-- **Markdown** for the executive synthesis
-- **Local execution** - scripts in iCloud, outputs in `~/Downloads/`
-
-### Flow end-to-end
-
-```
-1. export_zendesk_2026.py     → zendesk_tickets_2026.jsonl     (1,145 tickets)
-2. consolidate_voc_2026.py    → voc_unified_2026.jsonl         (2,020 verbatims)
-3. classify_voc_haiku.py      → voc_classified_2026.jsonl      (theme + sentiment + signal)
-4. [dedup + export CSV]       → voc_classified_2026_final.csv  (Google Sheets)
-5. [executive synthesis]      → VoC_HelloBible_2026.md         (CEO read)
-6. run_monthly_voc.py         → orchestrates 1-5 every month
-```
-
-### The taxonomy
-
-27 themes with hierarchical prefixes for rollups (`bug.*`, `contenu.*`, `abonnement.*`, etc.). Plus 4 sentiments, 7 signals, and a `confidence` field on every classification.
-
-Some entries that show the domain encoding:
-
-- `abonnement.paiement_local` for Wave / Orange Money - African market payment friction that generic taxonomies miss
-- `contenu.ia_qualite` (factual AI errors) vs `contenu.theologie` (doctrinal disagreements) - a subtle but important distinction for an app that generates AI Bible content
-- `churn_risk` defined precisely as "the user threatens or announces leaving / unsubscribing"
-- "Mise en garde théologique" flagged separately because "the app replacing God" is a specific ethical churn risk that generic AI taxonomies miss entirely
-
-I didn't let the LLM "discover" the categories. The taxonomy is the product - it's what becomes the team's shared language for talking about users.
-
-### Cost engineering specifics
-
-- Deterministic pre-filter saves ~14% of LLM calls for free
-- Haiku at ~$0.80/M input + $4/M output tokens
-- Ephemeral cache amortizes the ~1.5kb taxonomy system prompt across all calls
-- Total cost: ~$2 for 1,703 classified records
-
-### Safety and idempotence
-
-- Strict JSON validation on Haiku output → unknown theme falls back to `bruit`
-- Exponential retry (5 attempts, 5s → 60s backoff) on rate limits
-- Graceful fallback: if all retries fail, the record is saved with `filter_reason: "classification_failed"` - never silent data loss
-- Checkpoints every 100 records (resumable state on disk)
-- Append-mode on all outputs (no data loss after interruption)
-- Self-deduplication post-hoc (a partial-stats bug introduced 51 duplicates on first run)
+- **Pipeline & scripts:** Standalone Python 3 (`anthropic`, `requests`, `csv`, `json`, `re`, `pathlib`) run locally from `run_monthly_voc.py`: `export_zendesk_2026.py` (Incremental Export + Comments API) -> `consolidate_voc_2026.py` (merges Zendesk, WhatsApp `_chat.txt`, UTF-16 BOM Google Play CSV, and manual iOS exports into normalized JSONL) -> `classify_voc_haiku.py` -> deduplicated UTF-8-sig CSV + `VoC_HelloBible_2026.md`.
+- **Model, caching & taxonomy schema:** Uses `claude-haiku-4-5-20251001` (`~$0.80/M` input, `$4/M` output) with `cache_control: {"type": "ephemeral"}` on the ~1.5 KB taxonomy prompt. Hierarchical keys (`bug.*`, `contenu.*`, `abonnement.*`) separate `abonnement.paiement_local`, `contenu.ia_qualite` vs `contenu.theologie`, `churn_risk`, and a confidence score. A deterministic pre-filter cuts ~14% of calls (`2,020` -> `1,703`).
+- **Parsing & reliability fixes:**
+  - WhatsApp `_chat.txt` broke on colons inside display names (`"~ Jean 3:16"`) -> fixed by splitting strictly on `": "`.
+  - Haiku occasionally appended trailing notes after JSON (`json.loads` `Extra data`) -> fixed by extracting the first valid JSON object; unknown themes fall back to `bruit`.
+  - 5-attempt exponential retry (`5s` to `60s`), `filter_reason: "classification_failed"` fallback so zero records drop silently, append-mode JSONL with 100-record checkpoints, and post-run deduplication after a reset stats dict created 51 duplicates on resume (caught by an independent Claude Opus audit).
 
 </details>
-
----
-
-## What broke (the useful ones)
-
-The bugs worth telling about - not the typos, the ones that taught me something:
-
-- **WhatsApp regex broken on colons in names** like "~ Jean 3:16". The first split on `:` captured the Bible reference as the message body. Fix: split on the first `": "` pattern instead.
-- **Haiku appending text after the JSON object** caused `json.loads` to fail with "Extra data". Fix: regex-extract the first JSON object instead of parsing the whole response.
-- **Hit the monthly Anthropic API limit at record 650/1,703** mid-classification. Bumped the limit, the script resumed from the checkpoint. The resumable design worked as intended.
-- **Partial stats + 51 duplicates after resume** because the stats dict reset on each run. Claude Opus was used to audit classification consistency and flagged that my numbers didn't add up arithmetically. Regenerated a clean deduplicated CSV.
-
----
-
-## What this changed operationally
-
-Before the pipeline, deciding what to build next at HelloBible relied on individual memory and whatever feedback was freshest. With the pipeline in place, the team had the data to answer three concrete questions every month:
-
-- **What was bothering users?** (filter the CSV by `sentiment: negative` and recurring themes)
-- **What did users actually want next?** (filter by `signal: feature_request` and roll up by theme)
-- **Who was threatening to churn?** (filter by `signal: churn_risk` and surface in support)
-
-The exec received a 1-page Markdown synthesis. The product team received the full CSV to dig into. Same data, two artifacts, ~$2 a month to keep both fresh.
-
-The taxonomy standardised how recurring issues and requests were categorized internally. During my time at HelloBible, the pipeline refreshed it monthly from a single Python command.

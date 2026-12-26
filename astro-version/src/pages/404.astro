@@ -4,7 +4,7 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 ---
 
-<BaseLayout title="404 · Page not found" description="This page does not exist, but the case studies do.">
+<BaseLayout title="404 · Page not found" description="This page does not exist, but the case studies do." noindex={true}>
   <Nav slot="nav" />
 
   <section class="notfound">
