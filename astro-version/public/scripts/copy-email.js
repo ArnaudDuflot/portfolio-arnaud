@@ -32,10 +32,15 @@
   function fallbackCopy(text, toast, btn) {
     var input = document.createElement('input');
     input.value = text;
+    input.setAttribute('readonly', '');
     input.style.position = 'fixed';
+    input.style.top = '0';
+    input.style.left = '0';
     input.style.opacity = '0';
     document.body.appendChild(input);
+    input.focus();
     input.select();
+    input.setSelectionRange(0, 99999);
     try {
       document.execCommand('copy');
       showCopied(toast, btn);

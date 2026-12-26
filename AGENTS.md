@@ -11,6 +11,7 @@ Active site source lives in `astro-version/` (Astro static build deployed via Cl
   - Never criticize or disparage other candidates, profiles, or tools.
   - Never invent metrics; label pilot sample sizes honestly (e.g., Day+1 / Day+2 vs Day+14).
 - **Canonical Contact & Assets:**
+  - Site: `https://arnaudduflot.com/`
   - Email: `duflot.arnaud@proton.me`
   - LinkedIn: `https://www.linkedin.com/in/arnaudduflot/`
   - CV PDF: keep `assets/cv-arnaud-duflot.pdf` and `astro-version/public/assets/cv-arnaud-duflot.pdf` identical.
@@ -31,5 +32,6 @@ Active site source lives in `astro-version/` (Astro static build deployed via Cl
 ## Technical & Deployment Rules
 
 - **Astro ViewTransitions:** `BaseLayout.astro` enables `<ViewTransitions />`. Every client script must re-bind on `astro:page-load` or use guarded `document` event delegation so navigation never breaks buttons, videos, lightboxes, or mobile nav.
-- **Local-First Verification:** Run `npm --prefix astro-version run build`, automated editorial/asset checks, and visual inspection (`rsvg-convert` for SVGs, local preview for pages) before declaring any change done.
+- **Local-First & Post-Deploy Verification:** Run `npm --prefix astro-version run build`, automated editorial/asset checks, and visual inspection (`rsvg-convert` for SVGs, local preview for pages) before declaring any change done. After any approved push to Cloudflare Pages, run a live `curl` check against `https://arnaudduflot.com/` and any modified `/scripts/*` or static endpoints to confirm the new body and `Cache-Control` headers are actually served in production (not masked by a stale CDN `HIT`).
+- **CDN Cache Hygiene (`public/_headers`):** Reserve `immutable` / long `max-age` strictly for content-hashed `/_astro/*` assets. Keep unhashed `/scripts/*` on `public, max-age=0, must-revalidate` (and bump `?v=` on breaking script changes).
 - **Cloudflare Pages Quota:** Never `git push` automatically after individual edits. Keep changes local and batch into a single grouped `git push` only when explicitly requested.
