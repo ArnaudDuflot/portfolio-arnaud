@@ -1,17 +1,17 @@
 ---
 title: "HelloBible Voice of Customer: 4 Channels, 27 Themes, ~$2 in API Costs"
 seoTitle: "Voice of Customer Pipeline ($2/mo, Claude) · Arnaud Duflot"
-seoDescription: "Python and Claude Haiku pipeline classifying 2,020 customer verbatims from Zendesk, WhatsApp, Play Store, and App Store across 27 themes for ~$2."
+seoDescription: "Multi-source Voice of Customer audit (3,841 signals) automated into a Python and Claude Haiku pipeline classifying 2,020 verbatims across 27 themes for ~$2."
 tag: "USER INSIGHT SYSTEM"
-pitch: "Four scattered feedback channels (Zendesk, WhatsApp, Play Store, App Store), 2,020 customer verbatims classified across 27 business-specific themes for ~$2 in API calls. Built with Python and Claude Haiku to run monthly from one command with resumable checkpoints."
-context: "Customer feedback at HelloBible lived across four disconnected channels with no shared taxonomy or single view. Product decisions on bugs, features, and churn risk were being made from memory and the loudest recent ticket. I built the pipeline that fixed it."
-result: "2,020 verbatims classified for 2026 across 27 themes, producing one filterable CSV for the team and one Markdown readout for the CEO for ~$2 in API costs. Built to run monthly from a single Python command during my tenure at HelloBible, resumable with checkpoints every 100 records."
+pitch: "Started with a 3,841-signal multi-channel audit in January 2026, then automated into a monthly Python and Claude Haiku pipeline classifying 2,020 verbatims across 27 business-specific themes for ~$2 in API costs."
+context: "Customer feedback at HelloBible lived across four disconnected channels with no shared taxonomy or single view. Product decisions on bugs, features, and churn risk were being made from memory and the loudest recent ticket. I ran the baseline cross-channel audit and built the monthly pipeline that automated it."
+result: "Surfaced four-channel convergence on tablet layout and Audio Bible plus high-impact weak signals (iOS VoiceOver, post-payment sync friction, regional store gaps), then automated monthly classification of 2,020 verbatims for 2026 across 27 themes for ~$2."
 hero: "/assets/voc-api-cost.jpg"
 stack: ["Python", "Anthropic SDK", "Claude Haiku 4.5", "Zendesk API", "JSONL", "CSV", "Markdown"]
 metrics:
-  - label: "Verbatims classified"
-    value: "2,020"
-    sublabel: "From 4 sources, unified"
+  - label: "Baseline + 2026 volume"
+    value: "3,841 -> 2,020"
+    sublabel: "Jan audit + monthly pipeline"
   - label: "Anthropic API cost"
     value: "~$2"
     sublabel: "1,703 LLM calls (Claude Haiku 4.5)"
@@ -24,24 +24,30 @@ order: 4
 
 ## The fragmentation problem
 
-During my tenure at HelloBible, user feedback arrived in four separate places: **1,145 Zendesk support tickets**, **516 messages from an 8-month WhatsApp beta group**, **326 Google Play reviews**, and **33 App Store reviews** from 2026 (out of 118 pasted manually because Apple offers no public reviews API).
+During my tenure at HelloBible, user feedback lived in four disconnected places: support emails (later migrated to Zendesk), a WhatsApp beta-tester group, Google Play reviews, and Apple App Store reviews. Reading channels one by one made cross-channel patterns invisible, and low-volume critical bugs got buried under noisy threads.
 
-Reading channels one by one made patterns invisible. No one could quickly check which bugs kept recurring, what features users requested most, or which paying users were threatening to cancel.
+In January 2026, I consolidated a **3,841-signal baseline audit** across all four sources (1,485 unique support emails, 511 Google Play reviews, 92 written App Store reviews, and 1,753 WhatsApp tester messages). Once that first readout proved its value, I engineered a standalone Python and Claude Haiku pipeline to classify **2,020 verbatims from 2026** (1,145 Zendesk tickets, 516 WhatsApp messages, 326 Play reviews, and 33 App Store reviews) on a repeatable monthly schedule.
 
----
-
-## Product choices that matter
-
-- **A business taxonomy, not generic AI labels.** Rather than letting a model invent vague tags on the fly, I built a 27-theme taxonomy (paired with 4 sentiments and 7 product signals) grounded in HelloBible's real edge cases: African local mobile payments (Wave and Orange Money), factual AI errors separated from doctrinal disagreements, explicit cancellation threats, and theological caution (users worrying about an app replacing direct reading).
-- **One monthly dataset, two team outputs.** Running one command produced a clean spreadsheet for product and support filtering plus a 1-page executive summary for the CEO, turning scattered anecdotes into a shared monthly reference.
-- **Cheap by design (~$2 for 1,703 classifications).** Plain pre-filtering dropped roughly 14% of empty or noisy messages before calling the model, prompt caching kept the taxonomy cheap across batches, and checkpointing every 100 records let runs resume cleanly when hitting an API limit (proven at record 650 of 1,703) without paying twice.
-- **Audit the output numbers, not just the prompts.** An independent consistency review caught 51 duplicate rows introduced after a resumed run, which pushed me to add an automatic deduplication pass before export.
+<figure>
+  <img src="/assets/voc-convergence.svg" alt="Cross-channel signal convergence matrix across Support Emails, Google Play, App Store, and WhatsApp Beta, showing 4/4 convergence on Tablet and Audio Bible, high-impact weak signals, and the automated ~$2 monthly pipeline." loading="lazy" />
+  <figcaption>January 2026 baseline audit (3,841 signals) and the automated monthly pipeline (~$2 for 2,020 verbatims in 2026).</figcaption>
+</figure>
 
 ---
 
-## What changed
+## Concrete product insights surfaced
 
-Instead of scanning four apps by hand, the team could filter one standardized table each month to pull recurring bugs, top feature requests, and explicit churn warnings alongside a direct summary for leadership.
+- **Four-channel convergence:** Tablet and iPad layout breaks and Audio Bible requests appeared across all four sources, turning scattered anecdotes into clear roadmap priorities alongside Notes and Highlighting and Dark Mode (top requests on both app stores).
+- **Critical operational blockers:** Support emails surfaced 125 post-payment Premium synchronization issues and 75 password-reset failures blocking paying users, moving auth and entitlement reliability to the top of the priority list.
+- **High-impact weak signals:** Isolating low-volume reports surfaced an iOS VoiceOver bug preventing visually impaired readers from using the app, plus 60 support emails from Francophone Africa where users received marketing campaigns for countries where the app was not yet available on the store.
+
+---
+
+## Product and engineering choices
+
+- **A business taxonomy, not generic AI labels.** Rather than letting a model invent vague tags on the fly, I built a 27-theme taxonomy (paired with 4 sentiments and 7 product signals) grounded in HelloBible's real edge cases: African mobile payments (Wave and Orange Money), factual AI errors separated from doctrinal disagreements, and explicit cancellation threats.
+- **Cheap and resumable by design (~$2 for 1,703 classifications).** Plain pre-filtering dropped roughly 14% of empty or noisy messages before calling the model, prompt caching kept the taxonomy cheap across batches, and checkpoints every 100 records let runs resume cleanly when hitting an API limit (proven at record 650 of 1,703) without paying twice.
+- **Audit the output numbers, not just the prompts.** An independent consistency review caught 51 duplicate rows introduced after a resumed run, which pushed me to add an automatic deduplication pass before exporting the filterable CSV and 1-page CEO readout.
 
 ---
 

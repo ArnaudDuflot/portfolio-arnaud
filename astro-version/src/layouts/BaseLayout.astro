@@ -18,7 +18,7 @@ interface Props {
 
 const {
   title,
-  description = "AI Product Builder & Product Ops (HelloBible 0-to-1 PMF: 10K+ DAU). Shipping n8n, Python & AI internal systems. Full-time (Paris/remote) or EU/US contractor.",
+  description = "AI Product Builder & Product Ops (HelloBible 0-to-1 PMF: 10K+ peak DAU, 45K MAU). Shipping n8n, Python & AI internal systems. Full-time (Paris/remote) or EU/US contractor.",
   image = "/assets/og-image.png",
   imageAlt = "Arnaud Duflot · AI Product Builder & Product Operations",
   ogType = 'website',
@@ -85,10 +85,15 @@ const fontHref =
   <meta name="theme-color" content="#EAE1CF" />
   {!noindex && <link rel="canonical" href={canonical} />}
 
+  <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <link rel="alternate" type="text/plain" title="LLM Context Summary" href="/llms.txt" />
   <link rel="me" href="https://www.linkedin.com/in/arnaudduflot/" />
+  <link rel="me" href="https://x.com/arnaud_duflot" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

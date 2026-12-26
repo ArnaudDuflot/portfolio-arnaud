@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Arnaud Duflot - AI Product Builder &amp; Product Operations</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      color: #0F172A;
+      background: #FFFFFF;
+      font-size: 9.6pt;
+      line-height: 1.42;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 13mm 15mm 12mm 15mm;
+      position: relative;
+      page-break-after: always;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* Header */
+    .header {
+      padding-bottom: 8px;
+      border-bottom: 1.8px solid #0F172A;
+      margin-bottom: 11px;
+    }
+
+    .name {
+      font-size: 20pt;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0F172A;
+      line-height: 1.15;
+    }
+
+    .headline {
+      font-size: 10.4pt;
+      font-weight: 700;
+      color: #1D4ED8;
+      margin-top: 3px;
+      line-height: 1.32;
+    }
+
+    .contact {
+      font-size: 8.8pt;
+      color: #475569;
+      margin-top: 5px;
+      line-height: 1.45;
+    }
+
+    .contact a {
+      color: #1D4ED8;
+      text-decoration: none;
+    }
+
+    /* Section Headings */
+    h2 {
+      font-size: 10pt;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #0F172A;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #CBD5E1;
+      margin-top: 11px;
+      margin-bottom: 7px;
+    }
+
+    .page--2 h2:first-of-type {
+      margin-top: 14px;
+    }
+
+    p {
+      color: #1E293B;
+    }
+
+    /* Skills Table */
+    .skills-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 2px;
+    }
+
+    .skills-table tr {
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .skills-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .skills-table th {
+      width: 31%;
+      text-align: left;
+      vertical-align: top;
+      padding: 4px 10px 4px 0;
+      font-weight: 700;
+      font-size: 9pt;
+      color: #0F172A;
+    }
+
+    .skills-table td {
+      padding: 4px 0;
+      font-size: 9pt;
+      color: #1E293B;
+      line-height: 1.38;
+    }
+
+    /* Experience */
+    .role {
+      margin-bottom: 11px;
+    }
+
+    .role__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .role__title {
+      font-size: 9.8pt;
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    .role__meta {
+      font-size: 8.8pt;
+      font-weight: 600;
+      color: #334155;
+      white-space: nowrap;
+    }
+
+    .role__sub {
+      font-size: 8.7pt;
+      font-style: italic;
+      color: #475569;
+      margin-top: 2px;
+      margin-bottom: 5px;
+      line-height: 1.35;
+    }
+
+    ul.bullets {
+      margin-left: 14px;
+      padding-left: 0;
+    }
+
+    ul.bullets li {
+      margin-bottom: 5px;
+      font-size: 9.2pt;
+      color: #1E293B;
+      line-height: 1.4;
+    }
+
+    ul.bullets li strong {
+      color: #0F172A;
+    }
+
+    /* Education */
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 5px;
+      font-size: 9.2pt;
+    }
+
+    .edu-row strong {
+      color: #0F172A;
+    }
+
+    .edu-year {
+      font-weight: 700;
+      color: #334155;
+      font-size: 9pt;
+      white-space: nowrap;
+      margin-left: 12px;
+    }
+
+    .edu-note {
+      font-size: 8.6pt;
+      font-style: italic;
+      color: #475569;
+      margin-left: 10px;
+      margin-top: -3px;
+      margin-bottom: 6px;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: auto;
+      padding-top: 7px;
+      border-top: 1px solid #E2E8F0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 8.2pt;
+      color: #64748B;
+    }
+  </style>
+</head>
+<body>
+  <!-- PAGE 1 -->
+  <div class="page">
+    <header class="header">
+      <div class="name">Arnaud Duflot</div>
+      <div class="headline">
+        AI Product Builder &amp; Product Operations | Consumer Mobile, AI Workflows &amp; Rapid Prototyping (Claude Code, Cursor, n8n)
+      </div>
+      <div class="contact">
+        Paris, France &bull; +33 6 50 39 67 40 &bull; duflot.arnaud@proton.me &bull;
+        Portfolio: <a href="https://arnaudduflot.com/">arnaudduflot.com</a> &bull;
+        LinkedIn: <a href="https://www.linkedin.com/in/arnaudduflot/">linkedin.com/in/arnaudduflot</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Profile</h2>
+      <p>
+        AI Product Builder &amp; Product Operations specialist turning user insights and operational data into shipped AI workflows, internal tools, and validated product releases. Operating within a 5-person core team alongside the Founder, CTO, Product Lead, and Senior Product Designer at HelloBible during 0-to-1 Product-Market Fit and early scale (&lt;2K to 10K+ peak DAU, 45K MAU), I led continuous user discovery, structured retention and funnel KPI reporting (Mixpanel, GA4, RevenueCat), engineered AI pipelines (Claude Code, Cursor, Node.js, Python, n8n), and validated 100+ production releases.
+      </p>
+    </section>
+
+    <section>
+      <h2>Skills &amp; Languages</h2>
+      <table class="skills-table">
+        <tr>
+          <th>AI Prototyping &amp; Engineering</th>
+          <td>Claude Code, Cursor, LLM APIs (Claude, OpenAI, Gemini, OpenRouter), Python, Node.js, JavaScript, Next.js, REST APIs, Webhooks, Git/GitHub</td>
+        </tr>
+        <tr>
+          <th>Product Analytics &amp; Data</th>
+          <td>Mixpanel, GA4, RevenueCat, App Store Connect, Google Play Console (funnels, cohorts, retention), SQL, BigQuery</td>
+        </tr>
+        <tr>
+          <th>Product Discovery &amp; Delivery</th>
+          <td>User research, VoC clustering, rapid prototyping, PRD / technical specs, Jira, Monday, Figma, Agile/Scrum, QA regression frameworks</td>
+        </tr>
+        <tr>
+          <th>Automation &amp; Systems</th>
+          <td>n8n (self-hosted), Google Apps Script, Reverse Engineering, Zendesk, Postman</td>
+        </tr>
+        <tr>
+          <th>Languages</th>
+          <td>French (Native), English (Fluent, TOEIC)</td>
+        </tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>Professional Experience</h2>
+
+      <div class="role">
+        <div class="role__top">
+          <div class="role__title">Product Builder &amp; Founding Product Operations | HelloBible</div>
+          <div class="role__meta">Paris, France | Feb. 2025 - Jul. 2026</div>
+        </div>
+        <div class="role__sub">
+          Consumer mobile app, 5-person core team alongside Founder, CTO, Product Lead &amp; Senior Product Designer | 0-to-1 PMF (&lt;2K to 10K+ peak DAU, 45K MAU, &gt;50% WAU/MAU, ~37% W1 / ~20% W5 retention)
+        </div>
+        <ul class="bullets">
+          <li>
+            <strong>0-to-1 PMF &amp; Feature Delivery:</strong> Co-led continuous user discovery alongside the Founder and Product Lead (100+ beta-tester WhatsApp community and daily user calls), translated insights into AI-standardized specs with the CTO, and validated 100+ production releases with offshore engineers via a 3-layer QA framework across 20+ services.
+          </li>
+          <li>
+            <strong>AI Workflow &amp; Localization Pipeline (~&euro;40/mo):</strong> Validated an n8n POC, then engineered a standalone Node.js pipeline reverse-engineering YouVersion's undocumented API (with DeepL Pro &amp; Bible.com APIs) to deliver 220 localized reading plans (110 EN, 110 NL) and audit 110 FR plans, cutting turnaround by 98% (~180h saved).
+          </li>
+          <li>
+            <strong>Voice of Customer AI Pipeline (~$2/mo):</strong> Consolidated a 3,841-signal multi-channel audit (surfacing 4-source convergence on tablet/audio plus iOS VoiceOver and post-payment sync blockers), then automated monthly classification in Python + Claude Haiku (2,020 verbatims across 4 channels into a 27-theme taxonomy).
+          </li>
+          <li>
+            <strong>Support Triage &amp; Product Telemetry ($0/mo):</strong> Migrated support from Gmail to Zendesk (2,687+ tickets handled, 80% macro-automated), built a self-hosted n8n + JS workflow cross-referencing RevenueCat exports to auto-tag 383 paying subscribers, and owned retention/monetization reporting across GA4, Mixpanel, RevenueCat, and store consoles.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Arnaud Duflot | AI Product Builder &amp; Product Operations</span>
+      <span>Page 1 of 2</span>
+    </footer>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page page--2">
+    <section>
+      <div class="role">
+        <div class="role__top">
+          <div class="role__title">Founding Product Manager | Broke &amp; Abroad</div>
+          <div class="role__meta">Paris, France | Mar. 2024 - Sept. 2024</div>
+        </div>
+        <div class="role__sub">
+          Consumer travel-tech startup: deal discovery, traveler social networking, and safer travel
+        </div>
+        <ul class="bullets">
+          <li>
+            <strong>Product Delivery &amp; QA:</strong> Designed and ran cross-functional testing frameworks across 5 core initiatives (deal search engine, traveler social network, AI chatbot, group savings, travel insurance); identified critical edge cases and steered UX iterations shipped by engineering.
+          </li>
+          <li>
+            <strong>Team Operations &amp; Growth Analytics:</strong> Facilitated daily standups and sprint operations for a hybrid team of 5 engineers (on-site and offshore), recognized by the CTO for operational autonomy and technical rigor; monitored GA and Stripe funnels to resolve payment drop-offs.
+          </li>
+        </ul>
+      </div>
+
+      <div class="role">
+        <div class="role__top">
+          <div class="role__title">Data Scientist Intern, Central Data Team | Gozem</div>
+          <div class="role__meta">Cotonou, Benin | May 2023 - Aug. 2023</div>
+        </div>
+        <div class="role__sub">
+          African consumer ride-hailing and fintech super-app
+        </div>
+        <ul class="bullets">
+          <li>
+            <strong>Churn Prediction &amp; SQL Feature Engineering:</strong> Extracted, cleaned, and engineered behavioral features from production databases using BigQuery and advanced SQL; built a logistic regression model in Python achieving ~87% AUC and aligned dashboard triggers with retention teams.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="edu-row">
+        <div><strong>MSc in Financial Data Intelligence, FinTech Specialization</strong> | Rennes School of Business</div>
+        <div class="edu-year">2023</div>
+      </div>
+      <div class="edu-note">Master's Thesis: Impact of blockchain on poverty reduction using data science and quantitative analysis.</div>
+
+      <div class="edu-row">
+        <div><strong>Grande &Eacute;cole Program, Master in Management (Market Finance &amp; FinTech)</strong> | Rennes School of Business</div>
+        <div class="edu-year">2022</div>
+      </div>
+
+      <div class="edu-row">
+        <div><strong>Preparatory Classes (CPGE ECE)</strong> | Lyc&eacute;e Gambetta-Carnot</div>
+        <div class="edu-year">2020</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Interests</h2>
+      <p style="font-size: 9.2pt;">
+        Endurance &amp; lap swimming; moral philosophy, behavioral psychology, and neuroscience; workflow automation and continuous AI watch.
+      </p>
+    </section>
+
+    <footer class="footer">
+      <span>Arnaud Duflot | AI Product Builder &amp; Product Operations</span>
+      <span>Page 2 of 2</span>
+    </footer>
+  </div>
+</body>
+</html>

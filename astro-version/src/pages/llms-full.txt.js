@@ -55,7 +55,7 @@ ${cleanBody}`;
 
   const text = `# Arnaud Duflot: Complete Portfolio & Case Studies
 
-> AI Product Builder, Product Operations specialist, and Founding PM based in Paris, France. Core team member (5-person team) during HelloBible's 0-to-1 Product-Market Fit phase (<2K to 10K+ DAU, 50K MAU). Turns user discovery, QA, and operational bottlenecks into shipped internal systems.
+> AI Product Builder, Product Operations specialist, and Founding PM based in Paris, France. Core team member (5-person team) during HelloBible's 0-to-1 Product-Market Fit phase (<2K to 10K+ peak DAU, 45K MAU, ~37% W1 and ~20% W5 retention, >50% WAU/MAU). Turns user discovery, QA, and operational bottlenecks into shipped internal systems.
 
 ## Profile & Availability
 - Base URL: ${baseUrl}/
@@ -66,6 +66,7 @@ ${cleanBody}`;
 - Operating loop: Observe where the team loses hours, isolate what needs deterministic code versus what an LLM should read or draft, ship a lean first version, and verify outputs against real data.
 - Email: duflot.arnaud@proton.me
 - LinkedIn: https://www.linkedin.com/in/arnaudduflot/
+- X (Twitter): https://x.com/arnaud_duflot
 - CV (PDF): ${baseUrl}/assets/cv-arnaud-duflot.pdf
 
 ---

@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470" role="img" aria-labelledby="vocTitle vocDesc">
+  <title id="vocTitle">HelloBible Voice of Customer: 4-Channel Convergence Matrix and Monthly Pipeline</title>
+  <desc id="vocDesc">January 2026 baseline audit of 3,841 signals across Support Emails, Google Play, App Store, and WhatsApp Beta showing cross-channel convergence on Tablet, Audio Bible, Dark Mode, Notes, and Login/Premium Sync, plus high-impact weak signals and the automated monthly Python and Claude Haiku pipeline.</desc>
+
+  <!-- Warm Oat Paper canvas -->
+  <rect width="860" height="470" rx="14" fill="#EAE1CF"/>
+  <rect x="0.75" y="0.75" width="858.5" height="468.5" rx="13.25" fill="none" stroke="#CFC2AA" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="34" font-family="Menlo, Monaco, monospace" font-size="11" font-weight="600" fill="#246342" letter-spacing="1.2">JAN 2026 BASELINE AUDIT (3,841 SIGNALS) -> MONTHLY AUTOMATION (~$2)</text>
+  <text x="28" y="59" font-family="Georgia, serif" font-size="21" font-weight="500" fill="#173222">Cross-channel signal convergence across 4 feedback sources</text>
+
+  <!-- 4 Source Pills -->
+  <g font-family="Inter, -apple-system, sans-serif">
+    <rect x="28" y="76" width="190" height="48" rx="8" fill="#F3ECE0" stroke="#CFC2AA" stroke-width="1.2"/>
+    <text x="42" y="96" font-size="11" font-weight="600" fill="#37483E">SUPPORT EMAILS</text>
+    <text x="42" y="114" font-family="Georgia, serif" font-size="15" font-weight="500" fill="#173222">1,485 unique</text>
+
+    <rect x="232" y="76" width="190" height="48" rx="8" fill="#F3ECE0" stroke="#CFC2AA" stroke-width="1.2"/>
+    <text x="246" y="96" font-size="11" font-weight="600" fill="#37483E">GOOGLE PLAY</text>
+    <text x="246" y="114" font-family="Georgia, serif" font-size="15" font-weight="500" fill="#173222">511 reviews</text>
+
+    <rect x="436" y="76" width="190" height="48" rx="8" fill="#F3ECE0" stroke="#CFC2AA" stroke-width="1.2"/>
+    <text x="450" y="96" font-size="11" font-weight="600" fill="#37483E">APP STORE</text>
+    <text x="450" y="114" font-family="Georgia, serif" font-size="15" font-weight="500" fill="#173222">92 written reviews</text>
+
+    <rect x="640" y="76" width="192" height="48" rx="8" fill="#F3ECE0" stroke="#CFC2AA" stroke-width="1.2"/>
+    <text x="654" y="96" font-size="11" font-weight="600" fill="#37483E">WHATSAPP BETA</text>
+    <text x="654" y="114" font-family="Georgia, serif" font-size="15" font-weight="500" fill="#173222">1,753 messages</text>
+  </g>
+
+  <!-- Left Panel: Convergence Matrix -->
+  <rect x="28" y="142" width="496" height="232" rx="10" fill="#F3ECE0" stroke="#CFC2AA" stroke-width="1.2"/>
+  <text x="44" y="167" font-family="Menlo, Monaco, monospace" font-size="11" font-weight="600" fill="#246342" letter-spacing="0.8">CROSS-CHANNEL CONVERGENCE MATRIX</text>
+
+  <!-- Table Header -->
+  <g font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#37483E">
+    <text x="44" y="194">Theme</text>
+    <text x="248" y="194" text-anchor="middle">Email</text>
+    <text x="310" y="194" text-anchor="middle">Play</text>
+    <text x="372" y="194" text-anchor="middle">iOS</text>
+    <text x="434" y="194" text-anchor="middle">Beta</text>
+    <text x="492" y="194" text-anchor="middle">Score</text>
+  </g>
+  <line x1="44" y1="203" x2="508" y2="203" stroke="#CFC2AA" stroke-width="1"/>
+
+  <!-- Row 1: Tablet / iPad (4/4) -->
+  <g font-family="Inter, -apple-system, sans-serif" font-size="12.5" fill="#173222">
+    <text x="44" y="228" font-weight="600">Tablet / iPad layout</text>
+    <circle cx="248" cy="224" r="6" fill="#246342"/>
+    <circle cx="310" cy="224" r="6" fill="#246342"/>
+    <circle cx="372" cy="224" r="6" fill="#246342"/>
+    <circle cx="434" cy="224" r="6" fill="#246342"/>
+    <rect x="472" y="213" width="40" height="20" rx="10" fill="#1B4D32"/>
+    <text x="492" y="227" font-family="Menlo, Monaco, monospace" font-size="11" font-weight="600" fill="#F7F4EC" text-anchor="middle">4/4</text>
+  </g>
+  <line x1="44" y1="241" x2="508" y2="241" stroke="#DFD4BF" stroke-width="1"/>
+
+  <!-- Row 2: Audio Bible (4/4) -->
+  <g font-family="Inter, -apple-system, sans-serif" font-size="12.5" fill="#173222">
+    <text x="44" y="263" font-weight="600">Audio Bible</text>
+    <circle cx="248" cy="259" r="6" fill="#246342"/>
+    <circle cx="310" cy="259" r="6" fill="#246342"/>
+    <circle cx="372" cy="259" r="6" fill="#246342"/>
+    <circle cx="434" cy="259" r="6" fill="#246342"/>
+    <rect x="472" y="248" width="40" height="20" rx="10" fill="#1B4D32"/>
+    <text x="492" y="262" font-family="Menlo, Monaco, monospace" font-size="11" font-weight="600" fill="#F7F4EC" text-anchor="middle">4/4</text>
+  </g>
+  <line x1="44" y1="276" x2="508" y2="276" stroke="#DFD4BF" stroke-width="1"/>
+
+  <!-- Row 3: Login & Premium sync (2/4 critical) -->
+  <g font-family="Inter, -apple-system, sans-serif" font-size="12.5" fill="#173222">
+    <text x="44" y="298" font-weight="600">Login &amp; Premium sync</text>
+    <circle cx="248" cy="294" r="6" fill="#9A7228"/>
+    <circle cx="310" cy="294" r="4" fill="none" stroke="#B6A78C" stroke-width="1.5"/>
+    <circle cx="372" cy="294" r="4" fill="none" stroke="#B6A78C" stroke-width="1.5"/>
+    <circle cx="434" cy="294" r="6" fill="#9A7228"/>
+    <rect x="472" y="283" width="40" height="20" rx="10" fill="#DFD4BF"/>
+    <text x="492" y="297" font-family="Menlo, Monaco, monospace" font-size="11" font-weight="600" fill="#173222" text-anchor="middle">P0</text>
+  </g>
+  <line x1="44" y1="311" x2="508" y2="311" stroke="#DFD4BF" stroke-width="1"/>
+
+  <!-- Row 4: Notes & Highlighting (2/4) -->
+  <g font-family="Inter, -apple-system, sans-serif" font-size="12.5" fill="#173222">
+    <text x="44" y="333">Notes &amp; highlighting</text>
+    <circle cx="248" cy="329" r="4" fill="none" stroke="#B6A78C" stroke-width="1.5"/>
+    <circle cx="310" cy="329" r="6" fill="#246342"/>
+    <circle cx="372" cy="329" r="6" fill="#246342"/>
+    <circle cx="434" cy="329" r="4" fill="none" stroke="#B6A78C" stroke-width="1.5"/>
+    <text x="492" y="333" font-family="Menlo, Monaco, monospace" font-size="11" fill="#37483E" text-anchor="middle">2/4</text>
+  </g>
+  <line x1="44" y1="346" x2="508" y2="346" stroke="#DFD4BF" stroke-width="1"/>
+
+  <!-- Row 5: Dark Mode (2/4) -->
+  <g font-family="Inter, -apple-system, sans-serif" font-size="12.5" fill="#173222">
+    <text x="44" y="365">Dark mode</text>
+    <circle cx="248" cy="361" r="4" fill="none" stroke="#B6A78C" stroke-width="1.5"/>
+    <circle cx="310" cy="361" r="6" fill="#246342"/>
+    <circle cx="372" cy="361" r="6" fill="#246342"/>
+    <circle cx="434" cy="361" r="4" fill="none" stroke="#B6A78C" stroke-width="1.5"/>
+    <text x="492" y="365" font-family="Menlo, Monaco, monospace" font-size="11" fill="#37483E" text-anchor="middle">2/4</text>
+  </g>
+
+  <!-- Right Panel: High-Impact Weak Signals -->
+  <rect x="540" y="142" width="292" height="232" rx="10" fill="#F3ECE0" stroke="#CFC2AA" stroke-width="1.2"/>
+  <text x="556" y="167" font-family="Menlo, Monaco, monospace" font-size="11" font-weight="600" fill="#246342" letter-spacing="0.8">HIGH-IMPACT SIGNALS SURFACED</text>
+
+  <g font-family="Inter, -apple-system, sans-serif">
+    <!-- Signal 1 -->
+    <rect x="556" y="182" width="260" height="54" rx="7" fill="#EAE1CF" stroke="#CFC2AA" stroke-width="1"/>
+    <text x="568" y="201" font-size="12" font-weight="600" fill="#173222">Post-payment &amp; login friction</text>
+    <text x="568" y="218" font-size="11.5" fill="#37483E">125 Premium sync + 75 password</text>
+    <text x="568" y="231" font-size="11.5" fill="#37483E">reset emails flagged as P0 blockers.</text>
+
+    <!-- Signal 2 -->
+    <rect x="556" y="245" width="260" height="54" rx="7" fill="#EAE1CF" stroke="#CFC2AA" stroke-width="1"/>
+    <text x="568" y="264" font-size="12" font-weight="600" fill="#173222">Regional store mismatch (60 emails)</text>
+    <text x="568" y="281" font-size="11.5" fill="#37483E">Francophone Africa users got promo</text>
+    <text x="568" y="294" font-size="11.5" fill="#37483E">emails where app was unavailable.</text>
+
+    <!-- Signal 3 -->
+    <rect x="556" y="308" width="260" height="54" rx="7" fill="#EAE1CF" stroke="#CFC2AA" stroke-width="1"/>
+    <text x="568" y="327" font-size="12" font-weight="600" fill="#173222">iOS VoiceOver accessibility bug</text>
+    <text x="568" y="344" font-size="11.5" fill="#37483E">Low-volume App Store report caught</text>
+    <text x="568" y="357" font-size="11.5" fill="#37483E">blocking visually impaired readers.</text>
+  </g>
+
+  <!-- Bottom Bar: Monthly Automation -->
+  <rect x="28" y="390" width="804" height="58" rx="10" fill="#173222"/>
+  <text x="46" y="414" font-family="Menlo, Monaco, monospace" font-size="11" font-weight="600" fill="#DFD4BF" letter-spacing="0.8">NEXT STEP: TURNED INTO A 1-COMMAND MONTHLY PIPELINE</text>
+  <text x="46" y="435" font-family="Inter, -apple-system, sans-serif" font-size="13" fill="#F7F4EC">Python + Claude Haiku 4.5  |  2,020 verbatims (2026)  |  27 business themes  |  ~$2 API cost  |  CSV + CEO readout</text>
+</svg>
