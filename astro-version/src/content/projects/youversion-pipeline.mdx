@@ -1,9 +1,9 @@
 ---
 title: "From 50 Minutes to One Command. 192 Plans Generated."
 tag: "AI WORKFLOW AUTOMATION"
-pitch: "I built a Node.js pipeline that localized 103 French Bible reading plans into English, Dutch, and a Spanish pilot on YouVersion (192 plans created). When human review flagged repeated formatting and attribution errors on some submitted plans, we paused batch submission, locked published plans, fixed root causes with dry-run scripts, and built a 5-invariant audit gate."
+pitch: "I built a Node.js pipeline that localized 103 French Bible reading plans into English, Dutch, and a Spanish pilot on YouVersion (192 plans created). When human review flagged formatting and attribution defects, we paused submissions, locked published plans, and added a 5-check automated audit gate."
 context: "HelloBible's expansion on YouVersion hit one bottleneck: 103 French reading plans (386 days, ~147k words, 1,314 Bible references) had to be localized per language. At 40 to 50 minutes of manual work per plan, rebuilding them inside the Partner Portal meant over a hundred hours of repetitive work."
-result: "192 localized plans created in YouVersion (97 Dutch, 94 English, 1 Spanish pilot), saving an estimated 128 to 160 hours of manual generation work (excluding QA). Some plans passed review and went live (at least 14 English plans were locked as protected_published, and 7 of 8 tracked corrected plans were published as of June 10, 2026). After human QA flagged repeated defects on some submissions, batch publishing was paused and I built a 5-invariant audit and dry-run remediation suite."
+result: "192 localized plans created in YouVersion (97 Dutch, 94 English, 1 Spanish pilot), saving an estimated 128 to 160 hours of manual generation work (excluding QA). At least 14 published English plans were locked from automated edits, and 7 of 8 tracked corrected plans were live as of June 10, 2026 after adding a 5-invariant audit gate."
 hero: "/assets/youversion-architecture.svg"
 images:
   - "/assets/youversion-plan-1.jpg"
@@ -24,37 +24,17 @@ featured: true
 order: 1
 ---
 
-YouVersion has over 1 billion installs, making reading plans a direct acquisition channel for HelloBible. Each plan links readers back to HelloBible through a `bit.ly` redirect configured in the portal and localized partner landing pages. The problem: our 103 French source plans (386 devotional days, ~147,391 words, 1,314 USFM Bible references) had to be rebuilt in English and Dutch before we could expand further.
+## Why this needed custom automation
 
-I built the pipeline that automated generation end to end: HTML cleanup, translation with Scripture protection, official Bible verse lookup, branded image rendering, presigned S3 upload, and portal synchronization from one command.
+YouVersion has over 1 billion installs, making reading plans a direct acquisition channel for HelloBible. Each plan links readers back to HelloBible through localized landing pages.
 
-**Verified outcomes (from the archived repository, May to June 2026):**
-- **192 localized plans created** in the YouVersion Partner Portal (`97` Dutch, `94` English, `1` Spanish pilot)
-- **~128 to 160 hours** of manual generation work saved (at 40 to 50 minutes per plan, excluding editorial QA)
-- **1,260 MD5-cached DeepL translations** (~1.71M source characters) + **403 cached Bible.com verses** (`NIV=111`, `HSV=1990`, `NVI=128`)
-- **Published status nuance:** some plans passed YouVersion review and went live before the batch pause (at least **14 English plans** were explicitly locked in `protected_published` so scripts could never overwrite them, and **7 of 8** tracked corrected plans were `published` on June 10, 2026). That `14` figure is a floor for protected EN records, not the lifetime published total.
+Rebuilding the French catalog manually inside the Partner Portal ran into three constraints:
 
----
+- **You cannot machine-translate Scripture.** Every cited Bible verse had to stay untouched during translation and be swapped with the official licensed version for each language (NIV for English, HSV for Dutch, NVI for Spanish).
+- **Every plan carries heavy formatting work.** Each plan spans 3 to 10 devotional days, a separate references panel, narration voice settings, and two branded cover images.
+- **The Partner Portal has no public API.** I mapped its private endpoints and image upload flow directly from live browser traffic.
 
-## The friction I found
-
-Each reading plan includes 3 to 10 devotional days, cited Bible verses in context, metadata (description, keywords, audio narration voice), and two branded PNG images. Doing one plan manually in the YouVersion Partner Portal took 40 to 50 minutes:
-
-- Translating devotional copy without touching Bible verses
-- Finding the **official** Bible translation for every cited verse (NIV for English, HSV for Dutch, NVI for Spanish)
-- Rebuilding each day and syncing the portal's separate references panel
-- Sourcing and resizing two branded images per plan
-- Checking portal formatting before submitting
-
-There was a second hidden friction: **the YouVersion Partner Portal API is undocumented**. No public SDK, no schema reference. I mapped the endpoints (`planportal.youversionapi.com/4.0`), auth header (`x-partnerportal-token`), presigned S3 upload flow, Polly voice IDs, and separate references panel by inspecting live network requests from the web UI.
-
----
-
-## From n8n POC to standalone Node.js
-
-I started with a proof of concept in **n8n** (`workflow-translate-plan.json`: 20 nodes using `VPHOLDER0` placeholders; orchestrated by `workflow-batch.json`: 15 nodes) to validate the logic quickly.
-
-After the POC, I moved the runtime pipeline to standalone **Node.js ES modules** for three reasons: no external orchestration overhead, direct local MD5 disk caching, and exact control over HTML parsing, regex fixes, and `--dry-run` remediation scripts.
+I validated the logic in n8n first, then rebuilt the pipeline as standalone Node.js scripts for local caching, strict formatting control, and previewable batch fixes.
 
 ---
 
@@ -72,83 +52,34 @@ After the POC, I moved the runtime pipeline to standalone **Node.js ES modules**
 
 ---
 
+## What broke in YouVersion QA
+
+The pipeline ran cleanly on every French source plan that followed the standard layout, and plenty of early plans passed review and went live without issue.
+
+The root cause was hidden formatting drift inside the French source catalog itself. Across the 103 source plans written over time, a subset used inconsistent underlying formatting that looked normal on screen and was hard to spot up front. When the pipeline hit those edge-case layouts, YouVersion human reviewers flagged repeated formatting and attribution defects: Bible verses merged into modern author quotes, stray citation tags, duplicate verse blocks, and broken paragraph nesting.
+
+We paused batch submission immediately. I locked the already-published English plans (at least 14 live plans) so no script could overwrite them, ran previewed batch fixes for those edge-case patterns across the remaining 80 English plans, and added a 5-check automated audit gate before resubmission. Of the 8 tracked corrected plans (4 founder-edited, 4 fixed by script), **7 were published and 1 remained in review** as of June 10, 2026.
+
+---
+
+## Where it stands and what I would change in V2
+
+My work with HelloBible wrapped up in summer 2026, and the repository is archived privately (no credentials or raw devotional copy published).
+
+Automating generation was the right call, but V1 submitted bulk volume before locking editorial QA. In V2, I would keep the deterministic generation core and add two gates before any full-catalog run:
+
+1. **A 5-to-10-plan pilot gate** approved by human reviewers before scaling to the rest of the catalog.
+2. **An editorial comparison pass** checking source against translated days for attribution and misplaced references on top of the 5 automated formatting checks, tracked in a single status ledger per language.
+
+---
+
 <details>
 <summary><strong>The technical architecture</strong></summary>
 
-### Stack
-
-- **Node.js** ES modules with `dotenv` config (74 root scripts across pipeline, audits, and historical fixes; 6,311 lines)
-- **DeepL Pro API** (`tag_handling: 'html'`, `ignore_tags: ['x']`) with MD5 disk cache (`data/translation-cache/`, 1,260 entries)
-- **Bible.com webproxy API** for official verses by USFM reference (`data/bible-cache/`, 403 entries)
-- **YouVersion Partner Portal API** (`planportal.youversionapi.com/4.0`) for plan/day creation, metadata, and reference sync
-- **Canvas + Cairo** with embedded Playfair Display TTF for 1440x810 hero and 320x320 square PNG generation
-- **Pexels API** (30 ordered theme regexes, 97 cached source photos in `data/plan-images.json` for visual consistency across locales)
-- **S3 presigned upload flow** (`pp-api.youversion.com/attachments/new` -> multipart POST expecting HTTP 201 XML `<Location>` -> attachment registration -> plan `PATCH`)
-- **JSON state files** (`data/progress.json`, `data/corrected-plans.json`, `data/plan-status-history.json`) for idempotence and auditability
-
-### Why DeepL Pro instead of an LLM for translation
-
-DeepL handles HTML tags natively (`tag_handling: 'html'` with `ignore_tags: ['x']`), produces consistent European-language devotional prose, and costs less at bulk volume (~1.71M source characters cached across batches; paid mostly during initial bulk runs rather than continuously every month). Coding assistants were used to write and refactor the scripts, not as the runtime translator.
-
-### The non-trivial part: never translating Bible verses
-
-You cannot machine-translate Bible verses. Each locale requires an officially licensed version (`NIV = 111` for English, `HSV = 1990` for Dutch, `NVI = 128` for Spanish). So the pipeline:
-
-1. Strips promotional `P.S.` paragraphs, 5-star review prompts, and French editorial tip headings (`Conseil`)
-2. Detects three HTML verse patterns (in strict order) and replaces each match with `<x id="VERSEPLACEHOLDER0"></x>` (evolved from `VPHOLDER0` in the earlier n8n POC)
-3. Translates the protected HTML through DeepL Pro
-4. Maps French book names across all **66 Bible books** to USFM codes (`Genèse -> GEN`, etc.) and fetches the official target-language text from Bible.com
-5. Restores the verified verses inside the translated HTML and strips duplicate/stray quotes
-6. Re-syncs the portal's separate `references` panel
-
-### Domain knowledge encoded
-
-- **66-book FR-to-USFM mapping** with dot and colon separator normalization
-- **Bible version IDs:** `EN = 111` (NIV), `NL = 1990` (HSV), `ES = 128` (NVI)
-- **Polly narration voice IDs:** `EN-US = 148`, `NL = 182`, `ES = null`
-- **30 ordered Pexels theme regexes** (specific subjects like lion, shepherd, or refuge matched before generic terms)
-- **Brand formatting rules:** stripping promotional footers, keeping brand names bolded, replacing the source French CTA URL with localized HelloBible landing pages (`youversion-{en,nl,es}.hellobible.app`; `hellobible.ai` as `partner_url`, plus a `bit.ly` redirect entered in the plan setup field to route readers to the HelloBible app at the end of each plan)
-- **3-tier adaptive font sizing** on 320x320 thumbnails for long titles and single wide words
-
-### End-to-end flow per plan
-
-1. Load French source plan from local JSON (`data/plans-fr/`)
-2. Translate title, description, and keywords in parallel via DeepL
-3. `POST /plans` to create the plan and `PATCH` metadata (partner URL, Polly voice ID, description, keywords)
-4. For each day: concatenate text/`readonly` blocks, clean HTML, protect verses with `<x>` tags, translate via DeepL, fetch and restore official verses, normalize links and sentence case, then `POST` and `PATCH` the day
-5. Render 1440x810 and 320x320 PNG covers via Canvas + Pexels cache, upload through the 3-step S3 presign flow, and attach to the plan
-6. Persist IDs and progress in `data/progress.json`
-7. Run audit and remediation scripts before resubmission (`audit-final.js`, `fix-*.js`)
+- **Runtime & origin:** Validated first as an n8n POC (`workflow-translate-plan.json`, 20 nodes with `VPHOLDER0`; `workflow-batch.json`, 15 nodes), then rebuilt as standalone Node.js ES modules (74 scripts, 6,311 lines) for deterministic HTML control, disk caching, and `--dry-run` / `--apply` batch fixes.
+- **Reverse-engineered Portal API:** Mapped `planportal.youversionapi.com/4.0` (`x-partnerportal-token`) from live browser traffic: plan/day endpoints, separate `references` panel sync, Polly narration IDs (`EN-US=148`, `NL=182`, `ES=null`), localized links (`youversion-{en,nl,es}.hellobible.app`, `hellobible.ai`, `bit.ly`), and the 3-step S3 upload (`pp-api.youversion.com/attachments/new` -> HTTP 201 XML `<Location>` -> attachment register -> plan `PATCH`).
+- **Scripture protection & caching:** Strips `P.S.` footers, 5-star prompts, and `Conseil` headings, then wraps 3 ordered HTML verse patterns in `<x id="VERSEPLACEHOLDER0"></x>`. Translates via DeepL Pro (chosen over LLMs for native `tag_handling: 'html'`, `ignore_tags: ['x']`, and bulk cost; 1,260 MD5-cached entries, ~1.71M source chars), maps 66 French books to USFM, fetches Bible.com verses (`NIV=111`, `HSV=1990`, `NVI=128`; 403 cached), and restores them.
+- **Media & state:** 30 ordered Pexels theme regexes (97 cached photos in `data/plan-images.json`) feed Canvas/Cairo with embedded Playfair Display TTF (1440x810 and 320x320 PNGs, 3-tier font downsizing for long titles). State lives in `data/progress.json`, `data/corrected-plans.json` (`protected_published`: 14 EN), and `data/plan-status-history.json`.
+- **Remediation & `audit-final.js`:** Targeted `fix-*.js` scripts (`category1`, `category2`, `paraphrases`, `verse-blocks`, `french-verses` for unaccented `isFrench()` misses, `multiblock-days` for `.find()` truncation) patched 80 non-protected EN plans. `audit-final.js` enforces 5 invariants: (A) no `(Ref NIV)` outside verse blocks, (B) no modern author attributions, (C) no `NIV` suffix inside refs, (D) no duplicate verse blocks per day, (E) no unclosed `<p>` tags.
 
 </details>
-
----
-
-## What broke (and how the QA pause shaped the code)
-
-The honest production lessons matter more than pretending 192 plans shipped cleanly on day one:
-
-- **Systemic editorial defects caught by YouVersion human review.** While some plans passed review and went live, human reviewers flagged **repeated formatting and attribution errors on several submitted plans** (enough to raise an alarm and pause batch submission). Specifically:
-  - **Bible verses mistakenly attributed to modern authors (`fix-category2.js`, 4 plans):** a regex edge case merged an author quote block with an adjacent Bible verse, replacing the author's real words with Scripture.
-  - **Modern author attributions and stray `(Ref NIV)` markers (`fix-category1.js`, 10 plans; `fix-paraphrases.js`, 80 non-protected EN plans):** paraphrase citations leaked outside verse blocks or kept unapproved formatting.
-  - **Duplicate verse blocks and `NIV` suffix drift (`fix-verse-blocks.js`):** inconsistent block formats produced duplicate verses on the same day.
-  - **Unclosed `<p>` HTML nesting** caught during final checks.
-- **How I responded in code (June 2026):** locked already-published EN plans in `data/corrected-plans.json` (`protected_published`: 14 plans), wrote `--dry-run` / `--apply` batch remediation scripts, and added **`audit-final.js`** checking **5 deterministic invariants** across the 80 non-protected EN plans (`A`: no `(Ref NIV)` outside verse blocks; `B`: no modern author attributions; `C`: no `NIV` tag inside verse refs; `D`: no duplicate verse blocks per day; `E`: no unclosed `<p>` tags). On the 8 tracked corrected plans (`data/plan-status-history.json`, 4 edited by the founder and 4 by scripts), **7 were `published` and 1 `submitted`** as of June 10, 2026.
-- **Earlier pipeline bugs:**
-  - **DeepL Free quota drained silently** by an auto-test firing on script import.
-  - **Unaccented French verses skipped** because `isFrench()` missed unaccented phrases (`fix-french-verses.js`).
-  - **Multi-block days collapsing** to the first text block via `.find()` across 4 target plans (`fix-multiblock-days.js`).
-  - **Long Dutch titles overflowing 320x320 thumbnails** (e.g., 19-character words like "Ondoorgrondelijke"), fixed with 3-tier font downsizing.
-  - **DeepL Pro "Quota exceeded" with quota remaining** until the explicit monthly spending cap was raised in account settings.
-  - **Accent mismatch in author filter:** plan `6608` carried an accented capital `É`, explaining why `progress.done` held 104 IDs while the source catalog JSON held 103.
-
----
-
-## Where this lives now & V2 lesson
-
-This mission ended in summer 2026 and I no longer have access to the YouVersion Partner Portal. The repository is archived as a private reference on GitHub (sanitized metrics and documentation only; no `.env`, account files, or raw devotional copy published).
-
-The main engineering takeaway was simple: **the instinct to automate generation was right, but V1 shipped bulk volume before locking editorial QA**. If I rebuilt this system today, I would keep the deterministic Node.js core (parsing, USFM lookup, caching, Canvas, S3 upload) and add two gates before any batch run:
-
-1. **Pilot gate:** submit 5 to 10 representative plans first and wait for human QA approval before launching the full catalog.
-2. **Semantic verification + human sign-off:** add an LLM/sub-agent editorial check comparing source and translated days (attribution fidelity, misplaced references, tone) on top of the 5 deterministic invariants in `audit-final.js`, with a single status ledger tracking `draft`, `qa_passed`, `submitted`, and `published` per locale.

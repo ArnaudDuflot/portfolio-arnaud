@@ -15,11 +15,11 @@ metrics:
     value: "~80%"
     sublabel: "Routine classification & P3 noise absorbed"
   - label: "Human-in-the-Loop"
-    value: "~15–20%"
+    value: "~15 to 20%"
     sublabel: "Ambiguous edge cases (Score < 0.60)"
 publishedAt: 2026-11-30
 featured: false
-order: 3
+order: 7
 ---
 
 ## 1. The Operational Problem (Context)
@@ -37,10 +37,10 @@ I architected an end-to-end event-driven triage pipeline (n8n backend + React Op
 
 - **Idempotent Multi-Channel Ingestion:** Normalizes incoming webhook payloads from Zendesk, App Store, and WhatsApp into a unified schema with deduplication keys to prevent double-ticket creation.
 - **Confidence-Threshold Routing (Deterministic Guardrails):**
-  - **High-Confidence Criticals (P0 & Score ≥ 0.80):** Bypass human queues entirely—automatically creates an engineering issue in Linear (`ENG-XXXX`), locks the UI escalation state to prevent duplicate triggers, and dispatches a priority acknowledgment to the user.
+  - **High-Confidence Criticals (P0 & Score ≥ 0.80):** Bypass human queues entirely: automatically creates an engineering issue in Linear (`ENG-XXXX`), locks the UI escalation state to prevent duplicate triggers, and dispatches a priority acknowledgment to the user.
   - **Ambiguous Edge Cases (Score < 0.60):** Halts automated escalation and isolates the item in a Human-in-the-Loop review queue, eliminating false positives.
   - **Noise & Marketing (P3):** Auto-archived silently with zero user-facing pollution.
-- **Explainable Signal Extraction:** Surfaces exact lexical triggers extracted directly from the user's verbatim alongside the confidence score (`0.00–1.00`) so Ops teams can audit why a decision was made in seconds.
+- **Explainable Signal Extraction:** Surfaces exact lexical triggers extracted directly from the user's verbatim alongside the confidence score (`0.00 to 1.00`) so Ops teams can audit why a decision was made in seconds.
 - **Closed-Loop Golden Dataset (Continuous Evals):** Every human resolution (*Qualify & Reply*) triggers the appropriate Zendesk macro for the customer while logging the verified `(verbatim, label)` pair into a Golden Dataset to benchmark prompt updates and prevent model regression.
 
 ---

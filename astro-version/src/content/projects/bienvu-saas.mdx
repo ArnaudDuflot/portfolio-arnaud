@@ -1,0 +1,74 @@
+---
+title: "BienVu: Quote Sites and Lead Dashboard for Local Builders"
+tag: "0-TO-1 VENTURE BUILD · LIVE MVP"
+pitch: "A commercial partner brought the local construction trades idea; I designed and built the entire web platform solo. One site hosts each builder on their own domain, filters spam quote requests in under a second, and gives them a simple mobile browser dashboard to track callbacks and signed jobs."
+context: "A sales partner with experience selling websites to local builders wanted to offer more than a static site: a quote-focused website paired with fast email alerts and a simple way to log signed jobs. I owned product design and full-stack development solo."
+result: "Live pre-pilot web platform on Vercel and MongoDB (0 paying clients yet). Four web views (agency site, custom-domain client sites, mobile browser dashboard, admin console), 10 screens, and 938 ms email alerts tested end to end. Google Ads campaigns are prepared as exportable draft packs in the admin console, not launched yet."
+hero: "/assets/bienvu-landing.jpg"
+images:
+  - "/assets/bienvu-architecture.svg"
+stack: ["Next.js 16", "React 19", "MongoDB", "Vercel", "n8n", "TypeScript"]
+metrics:
+  - label: "Alert latency"
+    value: "938 ms"
+    sublabel: "Quote form submit to email alert"
+  - label: "Product footprint"
+    value: "4 views · 10 screens"
+    sublabel: "Live web platform on Vercel"
+  - label: "Pilot status"
+    value: "Live MVP · Pre-pilot"
+    sublabel: "0 paying clients yet, Ads not launched"
+publishedAt: 2026-12-26
+featured: false
+order: 3
+---
+
+## Why I built this
+
+A commercial partner who sells to local construction trades proposed a joint project: he would bring the clients, and I would build the whole product from scratch.
+
+One web platform handles three things: creating each builder's own quote website, letting homeowners reach out and alerting the builder by email right away so they can call back and log signed quotes from their phone browser, and later launching their Google Ads campaigns using draft packs prepared in the back-office. I owned product design, frontend, backend, database, and the alert workflow solo.
+
+<figure>
+  <img src="/assets/bienvu-architecture.svg" alt="Four-step chronological flow of BienVu: 01 Creates the builder site (Live), 02 Prospect asks for a quote with 938 ms email alert (Live), 03 Builder calls back and logs signed quote in mobile web dashboard (Live), and 04 Launch Google Ads (Next phase)" />
+  <figcaption>How the platform works today (steps 01 to 03 live) vs next phase (step 04 Google Ads; click image to zoom).</figcaption>
+</figure>
+
+---
+
+## Product choices that matter
+
+- **Three numbers in a phone browser, nothing else.** On a jobsite, a builder does not want a heavy CRM. The mobile web dashboard shows only callbacks waiting, close rate, and signed revenue, filtered by default to who needs a call back. Each lead includes a one-tap Call link and a pre-filled SMS (*"I'm on a jobsite, I'll call you back today"*).
+- **Keep marketing prep out of the builder's view.** The agency back-office handles creating new client sites, drafting initial copy, and preparing Google Ads keyword packs, completely hidden from the client's dashboard.
+- **Stay manual until client #3.** Attaching custom domains and uploading future Google Ads packs stay semi-manual on purpose. Building API connections before three paying clients exist would waste weeks on the wrong problem.
+- **Plain code checks instead of AI for spam filtering.** I did not put an AI model in charge of sorting incoming leads. Basic rules (valid phone number, readable message, construction keywords) run in under a second and never guess. When testing caught a fake 4-digit phone number still sending an urgent email, I tightened both the form and the filter so junk stops before it reaches the builder.
+
+---
+
+## Where it stands
+
+Live today: the agency site, custom-domain builder websites, the quote form, the 938 ms email alert workflow, and the mobile browser dashboard.
+
+Not live yet: **0 paying clients so far**, and no Google Ads account or live ad campaign has been launched yet (the admin console only prepares draft keyword packs and tracks future spend once campaigns start). I paused feature work here; the next iteration waits until a real builder uses the site and dashboard on their phone for a few weeks.
+
+---
+
+<details>
+<summary><strong>The technical architecture</strong></summary>
+
+### Multi-tenant routing and auth
+
+- **Stack and routing:** Next.js 16.2 (App Router), React 19, TypeScript, MongoDB, Vercel, and n8n. `proxy.ts` rewrites custom domains via `getClientByDomain(host)` to `/v/[id]`; `validateCustomDomain()` blocks reserved hosts (`localhost`, `vercel.app`).
+- **Auth and isolation:** `lib/dal.ts` (`React.cache()`) enforces `401`/`403` JSON on API routes and redirects on pages. Sessions use `jose` HS256 HTTP-only JWT cookies, `scrypt` + `timingSafeEqual` salted hashes, and forced first-login resets (`mustChangePassword`).
+
+### Abuse controls, data layer, and performance
+
+- **Input and abuse guards:** `/api/leads` applies a honeypot (`body.website`), 8-to-15 digit phone validation, and MongoDB TTL rate limits (`15 req/15 min` on leads; `5/15 min` on login). Draft campaign CSV exports neutralize formula injection (`csvCell` escaping `=`, `+`, `@`).
+- **Database and reads:** Indexes (partial unique on `customDomain` and `auth.email`, TTL on `rate_limits`, compound `{ clientId, createdAt: -1 }`) run offline via `scripts/ensure-indexes.mjs`. `/reporting/[id]` runs parallel reads via `Promise.all`.
+
+### Event pipeline and verification
+
+- **Async triage:** Non-blocking `after()` emits `lead.created`, `lead.status_changed`, and `agency.contact_requested` (4s timeout, `x-webhook-secret`). n8n runs 24h FNV-1a dedup, trade-keyword + `gclid` scoring, and a `0.60` ambiguity gate (`HOT_P0` email in `938 ms`, `REVIEW_P1` agency review, silent spam drop).
+- **Pre-pilot ops and tests:** n8n runs behind a local `cloudflared` tunnel until hosted migration at client #1. Verified by 8/8 unit tests (`node --experimental-strip-types --test`) importing `leadStats.ts`, `ai.ts`, `domain.ts`, and `adsFormat.ts`, with 0 lint/tsc errors.
+
+</details>

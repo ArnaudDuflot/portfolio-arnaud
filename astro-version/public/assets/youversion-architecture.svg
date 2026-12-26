@@ -15,7 +15,7 @@
   <text x="56" y="88" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="500" fill="#46554B" letter-spacing="1.2">PIPELINE · 103 FR PLANS TO 192 CREATED (EN / NL / ES)</text>
 
   <circle cx="808" cy="83" r="5" fill="#246342"/>
-  <text x="822" y="88" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" fill="#37483E">Code (deterministic)</text>
+  <text x="822" y="88" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" fill="#37483E">Local code / checks</text>
 
   <circle cx="1018" cy="83" r="5" fill="#8C641C"/>
   <text x="1032" y="88" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" fill="#735012">External API / cache</text>
@@ -23,82 +23,82 @@
   <!-- ==================== TOP 4-BLOCK PIPELINE ==================== -->
 
   <!-- Block 01: Ingest & Clean -->
-  <rect x="56" y="132" width="265" height="356" rx="16" fill="#F7F3EA" stroke="#CFC4B0" stroke-width="1.5"/>
-  <text x="84" y="178" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="600" fill="#246342" letter-spacing="1">01 · CODE</text>
+  <rect x="56" y="132" width="265" height="356" rx="16" fill="#F7F3EA" stroke="#246342" stroke-width="1.5"/>
+  <text x="84" y="178" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="600" fill="#246342" letter-spacing="1">01 · LOCAL</text>
   <text x="84" y="232" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="600" fill="#173222" letter-spacing="-0.5">Ingest &amp;</text>
-  <text x="84" y="264" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="600" fill="#173222" letter-spacing="-0.5">Clean HTML</text>
+  <text x="84" y="264" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="600" fill="#173222" letter-spacing="-0.5">Clean Copy</text>
   <text x="84" y="328" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14.5" font-weight="600" fill="#1B4D32">103 plans · 386 days</text>
   <text x="84" y="366" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#37483E">147k words, 1,314 refs</text>
-  <text x="84" y="400" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#37483E">Strip P.S., tips, stars</text>
-  <text x="84" y="434" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#37483E">66 Bible books to USFM</text>
+  <text x="84" y="400" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#37483E">Strip promo footers</text>
+  <text x="84" y="434" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#37483E">66 Bible books mapped</text>
 
   <line x1="321" y1="310" x2="351" y2="310" stroke="#9A7228" stroke-width="2" marker-end="url(#arrowBrass)"/>
 
   <!-- Block 02: Protect & Localize -->
   <rect x="357" y="132" width="265" height="356" rx="16" fill="#FAF2DF" stroke="#9A7228" stroke-width="2"/>
-  <text x="385" y="178" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="600" fill="#735012" letter-spacing="1">02 · CODE + API</text>
+  <text x="385" y="178" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="600" fill="#735012" letter-spacing="1">02 · API + CACHE</text>
   <text x="385" y="232" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="600" fill="#2B2118" letter-spacing="-0.5">Protect &amp;</text>
   <text x="385" y="264" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="600" fill="#2B2118" letter-spacing="-0.5">Localize</text>
-  <text x="385" y="328" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="600" fill="#735012">&lt;x id="VERSE..."&gt;</text>
-  <text x="385" y="366" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#4E3E2B">DeepL HTML + ignore_tags</text>
-  <text x="385" y="400" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#4E3E2B">Bible.com NIV / HSV / NVI</text>
-  <text x="385" y="434" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#4E3E2B">1,260 + 403 cached JSONs</text>
+  <text x="385" y="328" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="600" fill="#735012">Verses kept intact</text>
+  <text x="385" y="366" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#4E3E2B">DeepL prose translation</text>
+  <text x="385" y="400" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#4E3E2B">Official NIV / HSV / NVI</text>
+  <text x="385" y="434" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#4E3E2B">1,260 TR · 403 verses</text>
 
   <line x1="622" y1="310" x2="652" y2="310" stroke="#9A7228" stroke-width="2" marker-end="url(#arrowBrass)"/>
 
-  <!-- Block 03: Media & Upload -->
+  <!-- Block 03: Covers & S3 Upload -->
   <rect x="658" y="132" width="265" height="356" rx="16" fill="#FAF2DF" stroke="#9A7228" stroke-width="2"/>
-  <text x="686" y="178" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="600" fill="#735012" letter-spacing="1">03 · CODE + API</text>
-  <text x="686" y="232" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="600" fill="#2B2118" letter-spacing="-0.5">Media &amp;</text>
+  <text x="686" y="178" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="600" fill="#735012" letter-spacing="1">03 · MEDIA + S3</text>
+  <text x="686" y="232" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="600" fill="#2B2118" letter-spacing="-0.5">Covers &amp;</text>
   <text x="686" y="264" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="600" fill="#2B2118" letter-spacing="-0.5">S3 Upload</text>
   <text x="686" y="328" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="600" fill="#735012">97 photos cached</text>
-  <text x="686" y="366" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#4E3E2B">30 theme regexes (Pexels)</text>
-  <text x="686" y="400" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#4E3E2B">Canvas + Playfair Display</text>
-  <text x="686" y="434" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#4E3E2B">1440x810 + 320x320 PNG</text>
+  <text x="686" y="366" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#4E3E2B">Theme-matched Pexels</text>
+  <text x="686" y="400" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#4E3E2B">2 branded PNG sizes</text>
+  <text x="686" y="434" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#4E3E2B">3-step S3 presign upload</text>
 
-  <line x1="923" y1="310" x2="953" y2="310" stroke="#246342" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <line x1="923" y1="310" x2="953" y2="310" stroke="#9A7228" stroke-width="2" marker-end="url(#arrowBrass)"/>
 
   <!-- Block 04: Portal Sync -->
-  <rect x="959" y="132" width="265" height="356" rx="16" fill="#E8EFE9" stroke="#1B4D32" stroke-width="2"/>
-  <text x="987" y="178" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="600" fill="#1B4D32" letter-spacing="1">04 · CODE</text>
-  <text x="987" y="232" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="600" fill="#173222" letter-spacing="-0.5">Portal Sync</text>
-  <text x="987" y="264" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="600" fill="#173222" letter-spacing="-0.5">&amp; State</text>
-  <text x="987" y="328" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="600" fill="#1B4D32">97 NL · 94 EN · 1 ES</text>
-  <text x="987" y="366" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#2A4434">Undocumented API v4.0</text>
-  <text x="987" y="400" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#2A4434">Refs panel + Polly ID</text>
-  <text x="987" y="434" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#2A4434">progress.json checkpoint</text>
+  <rect x="959" y="132" width="265" height="356" rx="16" fill="#FAF2DF" stroke="#9A7228" stroke-width="2"/>
+  <text x="987" y="178" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="600" fill="#735012" letter-spacing="1">04 · API + STATE</text>
+  <text x="987" y="232" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="600" fill="#2B2118" letter-spacing="-0.5">Portal Sync</text>
+  <text x="987" y="264" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="600" fill="#2B2118" letter-spacing="-0.5">&amp; State</text>
+  <text x="987" y="328" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="600" fill="#735012">97 NL · 94 EN · 1 ES</text>
+  <text x="987" y="366" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#4E3E2B">Private Portal API v4.0</text>
+  <text x="987" y="400" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#4E3E2B">Refs panel + voice ID</text>
+  <text x="987" y="434" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#4E3E2B">Resumable JSON state</text>
 
   <!-- ==================== BOTTOM QA & REMEDIATION STRIP ==================== -->
   <rect x="56" y="544" width="1168" height="196" rx="16" fill="#F7F3EA" stroke="#D6CBB7" stroke-width="1.5"/>
-  <text x="84" y="586" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="500" fill="#46554B" letter-spacing="1.2">JUNE 2026 QA LOOP · HUMAN REVIEW, REMEDIATION &amp; V2 LESSON</text>
+  <text x="84" y="586" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="500" fill="#46554B" letter-spacing="1.2">JUNE 2026 QA LOOP · HUMAN REVIEW, BATCH FIXES &amp; VERIFIED RESUBMISSION</text>
 
   <!-- Step 1: Human review -->
   <rect x="84" y="612" width="246" height="96" rx="10" fill="#FAF2DF" stroke="#9A7228" stroke-width="1.5"/>
   <text x="207" y="646" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600" fill="#2B2118">YouVersion Human QA</text>
   <text x="207" y="670" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#4E3E2B">Repeated defects flagged</text>
-  <text x="207" y="690" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" fill="#735012">Batch paused for QA fix</text>
+  <text x="207" y="690" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" fill="#735012">Batch paused for fixes</text>
 
   <line x1="330" y1="660" x2="360" y2="660" stroke="#246342" stroke-width="1.75" marker-end="url(#arrowGreen)"/>
 
   <!-- Step 2: Protected & batch fix -->
   <rect x="366" y="612" width="256" height="96" rx="10" fill="#E8EFE9" stroke="#246342" stroke-width="1.5"/>
-  <text x="494" y="646" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600" fill="#173222">Targeted Remediation</text>
-  <text x="494" y="670" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#2A4434">dry-run / --apply scripts</text>
-  <text x="494" y="690" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" fill="#1B4D32">14 published locked (EN)</text>
+  <text x="494" y="646" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600" fill="#173222">Targeted Batch Fixes</text>
+  <text x="494" y="670" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#2A4434">Dry-run before apply</text>
+  <text x="494" y="690" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" fill="#1B4D32">14 live EN plans locked</text>
 
   <line x1="622" y1="660" x2="652" y2="660" stroke="#246342" stroke-width="1.75" marker-end="url(#arrowGreen)"/>
 
-  <!-- Step 3: audit-final.js -->
-  <rect x="658" y="612" width="258" height="96" rx="10" fill="#E8EFE9" stroke="#1B4D32" stroke-width="1.75"/>
-  <text x="787" y="646" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600" fill="#173222">audit-final.js (5 gates)</text>
-  <text x="787" y="670" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#2A4434">A: refs · B: authors · C: NIV</text>
-  <text x="787" y="690" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" fill="#1B4D32">D: dupes · E: unclosed &lt;p&gt;</text>
+  <!-- Step 3: 5-invariant audit gate -->
+  <rect x="658" y="612" width="258" height="96" rx="10" fill="#E8EFE9" stroke="#246342" stroke-width="1.5"/>
+  <text x="787" y="646" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600" fill="#173222">5-Invariant Audit Gate</text>
+  <text x="787" y="670" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#2A4434">Refs, authors, dupes, HTML</text>
+  <text x="787" y="690" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" fill="#1B4D32">80 open EN plans checked</text>
 
   <line x1="916" y1="660" x2="946" y2="660" stroke="#246342" stroke-width="1.75" marker-end="url(#arrowGreen)"/>
 
-  <!-- Step 4: V2 design -->
-  <rect x="952" y="612" width="244" height="96" rx="10" fill="#EFE8DA" stroke="#B6A78C" stroke-width="1.5" stroke-dasharray="6 4"/>
-  <text x="1074" y="646" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600" fill="#173222">V2 Lesson (Design)</text>
-  <text x="1074" y="670" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#37483E">5-10 plan pilot gate first</text>
-  <text x="1074" y="690" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" fill="#46554B">AI QA + human sign-off</text>
+  <!-- Step 4: Verified Resubmission -->
+  <rect x="952" y="612" width="244" height="96" rx="10" fill="#E8EFE9" stroke="#1B4D32" stroke-width="2"/>
+  <text x="1074" y="646" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600" fill="#173222">Verified Resubmission</text>
+  <text x="1074" y="670" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#2A4434">7 of 8 tracked fixes live</text>
+  <text x="1074" y="690" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" fill="#1B4D32">As of June 10, 2026</text>
 </svg>

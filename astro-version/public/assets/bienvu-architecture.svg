@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#246342"/>
+    </marker>
+    <marker id="arrowBrass" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9A7228"/>
+    </marker>
+    <marker id="arrowMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7D725D"/>
+    </marker>
+  </defs>
+
+  <!-- Warm Oat Paper canvas -->
+  <rect width="1280" height="720" fill="#EFE8DA"/>
+
+  <!-- Single clean title + minimal Live vs Next legend -->
+  <text x="56" y="88" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="600" fill="#37483E" letter-spacing="1.2">HOW BIENVU WORKS · FROM SITE CREATION TO SIGNED QUOTES</text>
+
+  <rect x="936" y="76" width="14" height="14" rx="3" fill="#E8EFE9" stroke="#1B4D32" stroke-width="1.5"/>
+  <text x="958" y="88" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="500" fill="#37483E">Live today</text>
+
+  <rect x="1084" y="76" width="14" height="14" rx="3" fill="#EFE8DA" stroke="#7D725D" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="1106" y="88" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="500" fill="#46554B">Next phase</text>
+
+  <!-- ==================== 4 CHRONOLOGICAL STEPS ==================== -->
+
+  <!-- Step 01: Create Builder Site (LIVE) -->
+  <rect x="56" y="136" width="265" height="428" rx="16" fill="#F7F3EA" stroke="#246342" stroke-width="1.5"/>
+  <text x="84" y="186" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="600" fill="#246342" letter-spacing="1">01 · BUILD SITE · LIVE</text>
+  <text x="84" y="242" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="600" fill="#173222" letter-spacing="-0.5">Creates the</text>
+  <text x="84" y="276" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="600" fill="#173222" letter-spacing="-0.5">builder's site</text>
+  <text x="84" y="340" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#37483E">Admin console creates client</text>
+  <text x="84" y="376" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#37483E">Publishes on own domain</text>
+  <text x="84" y="412" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#37483E">Shows SIRET &amp; insurance</text>
+  <rect x="84" y="476" width="209" height="44" rx="8" fill="#EFE8DA" stroke="#CFC4B0" stroke-width="1.25"/>
+  <text x="188.5" y="503" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="600" fill="#37483E">Agency back-office</text>
+
+  <line x1="321" y1="350" x2="351" y2="350" stroke="#9A7228" stroke-width="2" marker-end="url(#arrowBrass)"/>
+
+  <!-- Step 02: Homeowner Quote & Spam Filter (LIVE) -->
+  <rect x="357" y="136" width="265" height="428" rx="16" fill="#FAF2DF" stroke="#9A7228" stroke-width="2"/>
+  <text x="385" y="186" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="600" fill="#735012" letter-spacing="1">02 · QUOTES · LIVE</text>
+  <text x="385" y="242" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="600" fill="#2B2118" letter-spacing="-0.5">Prospect asks</text>
+  <text x="385" y="276" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="600" fill="#2B2118" letter-spacing="-0.5">for a quote</text>
+  <text x="385" y="340" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#4E3E2B">Homeowner submits form</text>
+  <text x="385" y="376" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#4E3E2B">Code filters spam &amp; bots</text>
+  <text x="385" y="412" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#4E3E2B">Builder alerted right away</text>
+  <rect x="385" y="476" width="209" height="44" rx="8" fill="#F3E4C2" stroke="#9A7228" stroke-width="1.25"/>
+  <text x="489.5" y="503" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="600" fill="#63420C">Email alert in 938 ms</text>
+
+  <line x1="622" y1="350" x2="652" y2="350" stroke="#246342" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+  <!-- Step 03: Builder Calls Back & Signs (LIVE) -->
+  <rect x="658" y="136" width="265" height="428" rx="16" fill="#E8EFE9" stroke="#1B4D32" stroke-width="2"/>
+  <text x="686" y="186" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="600" fill="#1B4D32" letter-spacing="1">03 · SIGN · LIVE</text>
+  <text x="686" y="242" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="600" fill="#173222" letter-spacing="-0.5">Builder calls</text>
+  <text x="686" y="276" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="600" fill="#173222" letter-spacing="-0.5">&amp; signs job</text>
+  <text x="686" y="340" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#2A4434">3 numbers in phone browser</text>
+  <text x="686" y="376" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#2A4434">1-tap Call or jobsite SMS</text>
+  <text x="686" y="412" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#2A4434">Logs signed quote (EUR)</text>
+  <rect x="686" y="476" width="209" height="44" rx="8" fill="#D8E6DC" stroke="#246342" stroke-width="1.25"/>
+  <text x="790.5" y="503" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="600" fill="#173222">Mobile web dashboard</text>
+
+  <line x1="923" y1="350" x2="953" y2="350" stroke="#7D725D" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrowMuted)"/>
+
+  <!-- Step 04: Google Ads Acquisition (NEXT PHASE) -->
+  <rect x="959" y="136" width="265" height="428" rx="16" fill="#EFE8DA" stroke="#7D725D" stroke-width="1.75" stroke-dasharray="7 5"/>
+  <text x="987" y="186" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="600" fill="#46554B" letter-spacing="1">04 · ADS · NEXT PHASE</text>
+  <text x="987" y="242" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="600" fill="#173222" letter-spacing="-0.5">Launch</text>
+  <text x="987" y="276" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="600" fill="#173222" letter-spacing="-0.5">Google Ads</text>
+  <text x="987" y="340" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#37483E">Draft packs already built</text>
+  <text x="987" y="376" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#37483E">Not connected or live yet</text>
+  <text x="987" y="412" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#37483E">Will track cost / signed job</text>
+  <rect x="987" y="476" width="209" height="44" rx="8" fill="#E6DDCC" stroke="#9C8F77" stroke-width="1.25"/>
+  <text x="1091.5" y="503" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="600" fill="#37483E">Ready for client #1</text>
+
+  <!-- Quiet single status note -->
+  <text x="640" y="640" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14.5" fill="#46554B">Steps 01 to 03 are live in production today (0 paying clients yet). Step 04 launches once the first pilot starts.</text>
+</svg>
