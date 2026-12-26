@@ -37,7 +37,7 @@
   --status-dot: #246342;
 
   /* Fonts */
-  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Source Code Pro', monospace;
 
@@ -77,7 +77,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -180,6 +179,10 @@ main {
   z-index: 1;
 }
 
+main:focus {
+  outline: none;
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;
@@ -270,29 +273,67 @@ section {
   transform: translateY(0);
 }
 
-/* Page transitions (View Transitions API) */
+/* Page transitions (View Transitions API)
+   Keep chrome bars rock-solid; animate only main content directionally on GPU */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 0.22s;
-  animation-timing-function: var(--ease-out);
+  animation: none;
 }
 
-::view-transition-old(root) {
-  animation-name: page-fade-out;
+::view-transition-group(site-nav),
+::view-transition-group(mobile-nav) {
+  z-index: 100;
+  animation: none;
 }
 
-::view-transition-new(root) {
-  animation-name: page-fade-in;
+::view-transition-old(site-nav),
+::view-transition-old(mobile-nav) {
+  display: none;
 }
 
-@keyframes page-fade-out {
-  from { opacity: 1; }
-  to { opacity: 0; }
+::view-transition-new(site-nav),
+::view-transition-new(mobile-nav) {
+  animation: none;
 }
 
-@keyframes page-fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+::view-transition-group(page-main) {
+  animation: none;
+}
+
+::view-transition-old(page-main) {
+  animation: page-exit-forward 0.14s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(page-main) {
+  animation: page-enter-forward 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-nav-dir="back"]::view-transition-old(page-main) {
+  animation: page-exit-back 0.14s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+html[data-nav-dir="back"]::view-transition-new(page-main) {
+  animation: page-enter-back 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes page-exit-forward {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(-10px); }
+}
+
+@keyframes page-enter-forward {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes page-exit-back {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(10px); }
+}
+
+@keyframes page-enter-back {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -301,8 +342,9 @@ section {
     transition-duration: 0.01ms !important;
   }
   .reveal { opacity: 1; transform: none; }
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
     animation: none !important;
   }
 }

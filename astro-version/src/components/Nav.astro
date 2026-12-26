@@ -3,7 +3,7 @@ const pathname = Astro.url.pathname;
 const isHome = pathname === '/';
 ---
 
-<header class="nav">
+<header class="nav" transition:name="site-nav" transition:animate="none">
   <div class="container nav__inner">
     <a href="/" class="nav__logo" aria-label="Arnaud Duflot, home">
       Arnaud Duflot<span class="nav__dot" aria-hidden="true"></span>

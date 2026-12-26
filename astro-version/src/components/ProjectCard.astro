@@ -20,10 +20,19 @@ interface Props {
 const { slug, title, tag, pitch, hero, heroVideo, stack, featured, lead, keyMetric } = Astro.props;
 ---
 
-<a href={`/projects/${slug}`} class:list={['card', 'reveal', { 'card--lead': lead }]}>
+<a href={`/projects/${slug}`} class:list={['card', 'reveal', { 'card--lead': lead }]} data-nav-dir="forward">
   {hero ? (
     <div class="card__media-wrap">
-      <img src={hero} alt={`Preview of ${title}`} loading={lead ? 'eager' : 'lazy'} decoding="async" class="card__media" />
+      <img
+        src={hero}
+        alt={`Preview of ${title}`}
+        width="1280"
+        height="800"
+        loading={lead ? 'eager' : 'lazy'}
+        fetchpriority={lead ? 'high' : undefined}
+        decoding="async"
+        class="card__media"
+      />
       {heroVideo && (
         <span class="card__video-badge" aria-label="Includes demo video">▶ Demo video</span>
       )}
@@ -74,6 +83,10 @@ const { slug, title, tag, pitch, hero, heroVideo, stack, featured, lead, keyMetr
     transform: translateY(-2px);
     border-color: var(--accent-border);
     box-shadow: var(--shadow-md);
+  }
+
+  .card:active {
+    transform: scale(0.99);
   }
 
   .card--lead {

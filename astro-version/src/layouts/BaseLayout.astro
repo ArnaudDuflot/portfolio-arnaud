@@ -17,6 +17,8 @@ const {
 
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const ogImage = new URL(image, Astro.site).toString();
+const fontHref =
+  "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap";
 ---
 
 <!DOCTYPE html>
@@ -44,27 +46,19 @@ const ogImage = new URL(image, Astro.site).toString();
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href={fontHref} />
   <link
-    rel="preload"
-    as="style"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght,ital@9..144,400;9..144,500;9..144,600;9..144,400,1;9..144,500,1&family=JetBrains+Mono:wght@400;500&display=swap"
-  />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght,ital@9..144,400;9..144,500;9..144,600;9..144,400,1;9..144,500,1&family=JetBrains+Mono:wght@400;500&display=swap"
+    href={fontHref}
     rel="stylesheet"
     media="print"
     onload="this.media='all'"
   />
   <noscript>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght,ital@9..144,400;9..144,500;9..144,600;9..144,400,1;9..144,500,1&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
+    <link href={fontHref} rel="stylesheet" />
   </noscript>
 
   <ViewTransitions />
   <slot name="head" />
-  <!-- Cloudflare Web Analytics --><script is:inline type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "986fb2f9e0cf4d1f98026507d618cf26"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -73,16 +67,86 @@ const ogImage = new URL(image, Astro.site).toString();
     <slot name="default-nav" />
   </slot>
 
-  <main id="main-content" transition:animate="fade">
+  <main id="main-content" tabindex="-1" transition:name="page-main" transition:animate="none">
     <slot />
   </main>
 
   <slot name="footer" />
   <MobileNav />
 
-  <script is:inline src="/scripts/scroll-reveal.js"></script>
-  <script is:inline src="/scripts/copy-email.js"></script>
-  <script is:inline src="/scripts/video-player.js"></script>
-  <script is:inline src="/scripts/mobile-nav.js"></script>
+  <script is:inline>
+    (function () {
+      if (window.__navTransitionBound) return;
+      window.__navTransitionBound = true;
+
+      var clickedDir = null;
+      var currentDir = 'forward';
+      var hasNavigated = false;
+
+      document.addEventListener('click', function (e) {
+        var target = e.target;
+        var navLink = target && target.closest ? target.closest('a[data-nav-dir]') : null;
+        clickedDir = navLink ? navLink.getAttribute('data-nav-dir') : null;
+
+        // Smooth scroll ONLY for same-page hash links (never during cross-page navigation)
+        var hashLink = target && target.closest ? target.closest('a[href^="#"]') : null;
+        if (hashLink) {
+          var id = hashLink.getAttribute('href').slice(1);
+          var el = id ? document.getElementById(id) : null;
+          if (el) {
+            e.preventDefault();
+            var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+            history.pushState(null, '', '#' + id);
+          }
+        }
+      });
+
+      document.addEventListener('astro:before-preparation', function (event) {
+        var dir = clickedDir;
+        clickedDir = null;
+
+        if (!dir) {
+          var fromPath = (event.from && event.from.pathname) || location.pathname;
+          var toPath = (event.to && event.to.pathname) || '';
+          if (event.direction === 'back') {
+            dir = 'back';
+          } else if (fromPath.indexOf('/projects/') === 0 && toPath === '/') {
+            dir = 'back';
+          } else if (fromPath === '/' && toPath.indexOf('/projects/') === 0) {
+            dir = 'forward';
+          } else {
+            dir = 'forward';
+          }
+        }
+
+        currentDir = dir;
+        document.documentElement.dataset.navDir = dir;
+        hasNavigated = true;
+      });
+
+      document.addEventListener('astro:before-swap', function (event) {
+        if (event.newDocument && event.newDocument.documentElement) {
+          event.newDocument.documentElement.dataset.navDir = currentDir;
+        }
+      });
+
+      document.addEventListener('astro:page-load', function () {
+        if (hasNavigated) {
+          var main = document.getElementById('main-content');
+          if (main && typeof main.focus === 'function') {
+            main.focus({ preventScroll: true });
+          }
+        }
+      });
+    })();
+  </script>
+
+  <script is:inline defer src="/scripts/scroll-reveal.js"></script>
+  <script is:inline defer src="/scripts/copy-email.js"></script>
+  <script is:inline defer src="/scripts/video-player.js"></script>
+  <script is:inline defer src="/scripts/mobile-nav.js"></script>
+  <!-- Cloudflare Web Analytics -->
+  <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "986fb2f9e0cf4d1f98026507d618cf26"}'></script>
 </body>
 </html>
