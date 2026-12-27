@@ -7,42 +7,42 @@
 
   <rect width="1280" height="800" fill="#EFE8DA"/>
 
-  <text x="56" y="96" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="500" fill="#46554B" letter-spacing="1.4">PRODUCT QUALITY · ~75 RELEASES ACROSS 20+ SERVICES</text>
+  <text x="56" y="96" font-family="Georgia, serif" font-size="22" font-weight="500" fill="#173222" letter-spacing="-0.3">Product Quality: ~75 releases across 20+ services</text>
 
   <!-- 3 big columns -->
   <rect x="56" y="152" width="360" height="380" rx="16" fill="#F7F3EA" stroke="#CFC4B0" stroke-width="1.5"/>
-  <text x="88" y="200" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="600" fill="#246342">01 · SPECS</text>
-  <text x="88" y="256" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="600" fill="#173222" letter-spacing="-0.5">AI-Standardized</text>
-  <text x="88" y="292" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="600" fill="#173222" letter-spacing="-0.5">Dev Tickets</text>
+  <text x="88" y="200" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#246342">01 · Specs</text>
+  <text x="88" y="256" font-family="Georgia, serif" font-size="28" font-weight="500" fill="#173222" letter-spacing="-0.4">AI-Standardized</text>
+  <text x="88" y="292" font-family="Georgia, serif" font-size="28" font-weight="500" fill="#173222" letter-spacing="-0.4">Dev Tickets</text>
   <text x="88" y="364" font-family="Inter, system-ui, sans-serif" font-size="16.5" fill="#37483E">Voice notes turned into uniform</text>
   <text x="88" y="394" font-family="Inter, system-ui, sans-serif" font-size="16.5" fill="#37483E">English specs in Monday.</text>
-  <text x="88" y="454" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" fill="#46554B">Context · Goal · Devices · Version</text>
+  <text x="88" y="454" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="500" fill="#46554B">Context · Goal · Devices · Version</text>
 
   <line x1="416" y1="342" x2="452" y2="342" stroke="#246342" stroke-width="2" marker-end="url(#arrowGreen)"/>
 
   <rect x="460" y="152" width="360" height="380" rx="16" fill="#F7F3EA" stroke="#246342" stroke-width="1.75"/>
-  <text x="492" y="200" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="600" fill="#246342">02 · COVERAGE</text>
-  <text x="492" y="256" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="600" fill="#173222" letter-spacing="-0.5">Cross-Service</text>
-  <text x="492" y="292" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="600" fill="#173222" letter-spacing="-0.5">Test Matrix</text>
+  <text x="492" y="200" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#246342">02 · Coverage</text>
+  <text x="492" y="256" font-family="Georgia, serif" font-size="28" font-weight="500" fill="#173222" letter-spacing="-0.4">Cross-Service</text>
+  <text x="492" y="292" font-family="Georgia, serif" font-size="28" font-weight="500" fill="#173222" letter-spacing="-0.4">Test Matrix</text>
   <text x="492" y="364" font-family="Inter, system-ui, sans-serif" font-size="16.5" fill="#37483E">~30 critical paths mapped</text>
   <text x="492" y="394" font-family="Inter, system-ui, sans-serif" font-size="16.5" fill="#37483E">across 20+ home-screen services.</text>
-  <text x="492" y="454" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" fill="#1B4D32">Google Sheet · $0 extra QA tooling</text>
+  <text x="492" y="454" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="500" fill="#1B4D32">Google Sheet · $0 extra QA tooling</text>
 
   <line x1="820" y1="342" x2="856" y2="342" stroke="#246342" stroke-width="2" marker-end="url(#arrowGreen)"/>
 
   <rect x="864" y="152" width="360" height="380" rx="16" fill="#E8EFE9" stroke="#1B4D32" stroke-width="2"/>
-  <text x="896" y="200" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="600" fill="#1B4D32">03 · RISK TIERS</text>
-  <text x="896" y="256" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="600" fill="#173222" letter-spacing="-0.5">Three-Layer</text>
-  <text x="896" y="292" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="600" fill="#173222" letter-spacing="-0.5">Validation</text>
-  <text x="896" y="360" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="600" fill="#173222">1. Staging</text>
-  <text x="1028" y="360" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#2A4434">Dev handoff smoke</text>
-  <text x="896" y="404" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="600" fill="#173222">2. RC Build</text>
-  <text x="1028" y="404" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#2A4434">Targeted regression</text>
-  <text x="896" y="448" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="600" fill="#173222">3. Prod</text>
-  <text x="1028" y="448" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#2A4434">Live spot checks</text>
+  <text x="896" y="200" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#1B4D32">03 · Risk Tiers</text>
+  <text x="896" y="256" font-family="Georgia, serif" font-size="28" font-weight="500" fill="#173222" letter-spacing="-0.4">Three-Layer</text>
+  <text x="896" y="292" font-family="Georgia, serif" font-size="28" font-weight="500" fill="#173222" letter-spacing="-0.4">Validation</text>
+  <text x="896" y="360" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600" fill="#173222">1. Staging</text>
+  <text x="1020" y="360" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#2A4434">Dev handoff smoke</text>
+  <text x="896" y="404" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600" fill="#173222">2. RC Build</text>
+  <text x="1020" y="404" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#2A4434">Targeted regression</text>
+  <text x="896" y="448" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600" fill="#173222">3. Prod</text>
+  <text x="1020" y="448" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#2A4434">Live spot checks</text>
 
   <!-- Bottom bar -->
   <rect x="56" y="588" width="1168" height="116" rx="16" fill="#F7F3EA" stroke="#D6CBB7" stroke-width="1.5"/>
-  <text x="92" y="638" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="600" fill="#246342">OPERATIONAL PRINCIPLE</text>
-  <text x="92" y="674" font-family="Inter, system-ui, sans-serif" font-size="18" fill="#173222">Proportional QA effort: small patches skip full regression; major releases run the full 30-path matrix.</text>
+  <text x="92" y="636" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#246342">Operational principle</text>
+  <text x="92" y="672" font-family="Inter, system-ui, sans-serif" font-size="18" fill="#173222">Proportional QA effort: small patches skip full regression; major releases run the full 30-path matrix.</text>
 </svg>

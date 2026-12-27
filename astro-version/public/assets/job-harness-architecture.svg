@@ -12,21 +12,21 @@
   <rect width="1280" height="800" fill="#EFE8DA"/>
 
   <!-- Top bar: workflow label + right-aligned clean legend within x=1224 -->
-  <text x="56" y="96" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="500" fill="#46554B" letter-spacing="1.4">WORKFLOW 1 · DAILY SOURCING (18 NODES)</text>
+  <text x="56" y="96" font-family="Georgia, serif" font-size="22" font-weight="500" fill="#173222" letter-spacing="-0.3">Workflow 1: Daily Sourcing (18 nodes)</text>
 
-  <circle cx="964" cy="91" r="5" fill="#246342"/>
-  <text x="978" y="96" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" fill="#37483E">Code rules</text>
+  <circle cx="964" cy="90" r="5" fill="#246342"/>
+  <text x="978" y="95" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="500" fill="#37483E">Code rules</text>
 
-  <circle cx="1116" cy="91" r="5" fill="#8C641C"/>
-  <text x="1130" y="96" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" fill="#735012">AI model</text>
+  <circle cx="1116" cy="90" r="5" fill="#8C641C"/>
+  <text x="1130" y="95" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="500" fill="#735012">AI model</text>
 
   <!-- ==================== 4-BLOCK PIPELINE ==================== -->
 
   <!-- Block 01: Memory & Search -->
   <rect x="56" y="144" width="265" height="352" rx="16" fill="#F7F3EA" stroke="#CFC4B0" stroke-width="1.5"/>
-  <text x="84" y="190" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="600" fill="#246342" letter-spacing="1">01 · CODE</text>
-  <text x="84" y="244" font-family="Inter, system-ui, sans-serif" font-size="27" font-weight="600" fill="#173222" letter-spacing="-0.5">Memory &amp;</text>
-  <text x="84" y="278" font-family="Inter, system-ui, sans-serif" font-size="27" font-weight="600" fill="#173222" letter-spacing="-0.5">Search</text>
+  <text x="84" y="190" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="600" fill="#246342">01 · Code</text>
+  <text x="84" y="244" font-family="Georgia, serif" font-size="27" font-weight="500" fill="#173222" letter-spacing="-0.4">Memory &amp;</text>
+  <text x="84" y="278" font-family="Georgia, serif" font-size="27" font-weight="500" fill="#173222" letter-spacing="-0.4">Search</text>
   <text x="84" y="346" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#37483E">140 Sheet rows + Gmail</text>
   <text x="84" y="382" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#37483E">10 Tavily queries</text>
   <text x="84" y="418" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#37483E">14 hiring domains</text>
@@ -36,10 +36,10 @@
 
   <!-- Block 02: Pre-filter & Live Reads -->
   <rect x="357" y="144" width="265" height="352" rx="16" fill="#F7F3EA" stroke="#246342" stroke-width="1.5"/>
-  <text x="385" y="190" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="600" fill="#246342" letter-spacing="1">02 · CODE</text>
-  <text x="385" y="244" font-family="Inter, system-ui, sans-serif" font-size="27" font-weight="600" fill="#173222" letter-spacing="-0.5">Pre-filter &amp;</text>
-  <text x="385" y="278" font-family="Inter, system-ui, sans-serif" font-size="27" font-weight="600" fill="#173222" letter-spacing="-0.5">Live Reads</text>
-  <text x="385" y="346" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15.5" font-weight="600" fill="#1B4D32">195 -&gt; 102 (-48%)</text>
+  <text x="385" y="190" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="600" fill="#246342">02 · Code</text>
+  <text x="385" y="244" font-family="Georgia, serif" font-size="27" font-weight="500" fill="#173222" letter-spacing="-0.4">Pre-filter &amp;</text>
+  <text x="385" y="278" font-family="Georgia, serif" font-size="27" font-weight="500" fill="#173222" letter-spacing="-0.4">Live Reads</text>
+  <text x="385" y="346" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#1B4D32">195 -&gt; 102 (-48%)</text>
   <text x="385" y="382" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#37483E">0 AI tokens spent</text>
   <text x="385" y="418" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#37483E">Live API + form fields</text>
 
@@ -48,9 +48,9 @@
 
   <!-- Block 03: Score & Draft (AI isolated) -->
   <rect x="658" y="144" width="265" height="352" rx="16" fill="#FAF2DF" stroke="#9A7228" stroke-width="2"/>
-  <text x="686" y="190" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="600" fill="#735012" letter-spacing="1">03 · AI</text>
-  <text x="686" y="244" font-family="Inter, system-ui, sans-serif" font-size="27" font-weight="600" fill="#2B2118" letter-spacing="-0.5">Score &amp;</text>
-  <text x="686" y="278" font-family="Inter, system-ui, sans-serif" font-size="27" font-weight="600" fill="#2B2118" letter-spacing="-0.5">Draft</text>
+  <text x="686" y="190" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="600" fill="#735012">03 · AI</text>
+  <text x="686" y="244" font-family="Georgia, serif" font-size="27" font-weight="500" fill="#2B2118" letter-spacing="-0.4">Score &amp;</text>
+  <text x="686" y="278" font-family="Georgia, serif" font-size="27" font-weight="500" fill="#2B2118" letter-spacing="-0.4">Draft</text>
   <text x="686" y="346" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#4E3E2B">Gemini 3.6 Flash</text>
   <text x="686" y="382" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#4E3E2B">Fetched text + CV only</text>
   <text x="686" y="418" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#4E3E2B">Quotes + form answers</text>
@@ -60,40 +60,40 @@
 
   <!-- Block 04: Verify & Deliver -->
   <rect x="959" y="144" width="265" height="352" rx="16" fill="#E8EFE9" stroke="#1B4D32" stroke-width="2"/>
-  <text x="987" y="190" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="600" fill="#1B4D32" letter-spacing="1">04 · CODE</text>
-  <text x="987" y="244" font-family="Inter, system-ui, sans-serif" font-size="27" font-weight="600" fill="#173222" letter-spacing="-0.5">Verify &amp;</text>
-  <text x="987" y="278" font-family="Inter, system-ui, sans-serif" font-size="27" font-weight="600" fill="#173222" letter-spacing="-0.5">Deliver</text>
+  <text x="987" y="190" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="600" fill="#1B4D32">04 · Code</text>
+  <text x="987" y="244" font-family="Georgia, serif" font-size="27" font-weight="500" fill="#173222" letter-spacing="-0.4">Verify &amp;</text>
+  <text x="987" y="278" font-family="Georgia, serif" font-size="27" font-weight="500" fill="#173222" letter-spacing="-0.4">Deliver</text>
   <text x="987" y="346" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#2A4434">Exact quote check</text>
   <text x="987" y="382" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#2A4434">Max 3 yrs · Visa/geo rules</text>
   <text x="987" y="418" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#2A4434">Proton email + Sheet</text>
 
   <!-- ==================== WORKFLOW 2 STRIP ==================== -->
   <rect x="56" y="556" width="1168" height="168" rx="16" fill="#F7F3EA" stroke="#D6CBB7" stroke-width="1.5"/>
-  <text x="84" y="598" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="500" fill="#46554B" letter-spacing="1.4">WORKFLOW 2 · GMAIL SYNC (15 NODES · 3x/DAY)</text>
+  <text x="84" y="598" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="600" fill="#37483E">Workflow 2: Gmail Sync (15 nodes · 3x/day)</text>
 
   <!-- Mini step 1 -->
   <rect x="84" y="622" width="232" height="72" rx="10" fill="#EFE8DA" stroke="#CFC4B0" stroke-width="1.25"/>
   <text x="200" y="654" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600" fill="#173222">Recruiter replies</text>
-  <text x="200" y="677" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" fill="#46554B">Last 14 days (Gmail)</text>
+  <text x="200" y="677" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#46554B">Last 14 days (Gmail)</text>
 
   <line x1="316" y1="658" x2="348" y2="658" stroke="#9A7228" stroke-width="1.75" marker-end="url(#arrowBrass)"/>
 
   <!-- Mini step 2 (AI) -->
   <rect x="354" y="622" width="218" height="72" rx="10" fill="#FAF2DF" stroke="#9A7228" stroke-width="1.5"/>
   <text x="463" y="654" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600" fill="#2B2118">AI classifies</text>
-  <text x="463" y="677" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" fill="#735012">Status + exact quote</text>
+  <text x="463" y="677" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#735012">Status + exact quote</text>
 
   <line x1="572" y1="658" x2="604" y2="658" stroke="#246342" stroke-width="1.75" marker-end="url(#arrowGreen)"/>
 
   <!-- Mini step 3 (Code Guard) -->
   <rect x="610" y="622" width="292" height="72" rx="10" fill="#E8EFE9" stroke="#246342" stroke-width="1.5"/>
   <text x="756" y="654" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600" fill="#173222">Code verification</text>
-  <text x="756" y="677" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" fill="#1B4D32">85%+ score &amp; exact quote</text>
+  <text x="756" y="677" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#1B4D32">85%+ score &amp; exact quote</text>
 
   <line x1="902" y1="658" x2="934" y2="658" stroke="#246342" stroke-width="1.75" marker-end="url(#arrowGreen)"/>
 
   <!-- Mini step 4 (Output) -->
   <rect x="940" y="622" width="256" height="72" rx="10" fill="#EFE8DA" stroke="#CFC4B0" stroke-width="1.25"/>
   <text x="1068" y="654" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600" fill="#173222">Sheet update</text>
-  <text x="1068" y="677" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" fill="#46554B">0 false positives (dry run)</text>
+  <text x="1068" y="677" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#46554B">0 false positives (dry run)</text>
 </svg>
