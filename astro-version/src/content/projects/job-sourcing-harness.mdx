@@ -1,86 +1,169 @@
 ---
-title: "Job Sourcing Harness: Daily Search, Code Checks, and Reply Sync"
-seoTitle: "n8n Job Sourcing Harness & Gmail Sync · Arnaud Duflot"
-seoDescription: "Two self-hosted n8n workflows with JS filters, live ATS fetches, Gemini evals, and Gmail-to-Sheets sync. Early Day+2 result: 2 interviews from first 5 apps."
+title: "Job Sourcing Harness: Local AI Triage, Code Gates, and Reply Sync"
+seoTitle: "Local n8n Job Sourcing Harness & Gmail Sync · Arnaud Duflot"
+seoDescription: "One-command local n8n harness (28 + 20 nodes, Gemma 4 12B, 0 EUR/run): 30-day rejection cache, OOM hardening, 12/12 benchmark, and audited unseen live batch."
 tag: "AI Workflows · Active Pilot"
-pitch: "Two self-hosted n8n workflows that replace a fragile daily prompt with full tracker memory, live job board reads, plain code filters, and Gmail-to-Sheets status sync."
-context: "Running a daily AI prompt for job search meant repeating the same exclusion rules every morning. Dead links, false-remote posts, and experience caps buried in job descriptions still slipped through."
-result: "Two self-hosted n8n workflows (18 and 15 nodes) running live on my own job search. Early Day+2 verified outcome: 2 interview invites out of the first 5 applications submitted through the harness (BeReal in under 15 hours, plus Musixmatch). Cumulative metrics will be updated at Day+14."
+pitch: "One command runs two local n8n workflows (28 and 20 nodes) on Gemma 4 12B at 0 EUR: live ATS reads, deterministic code gates, a 30-day rejection cache, Gmail reply sync, and automatic RAM cleanup."
+context: "Running a daily AI prompt for job search meant repeating exclusion rules every morning while dead links, false-remote posts, buried experience caps, and silent API failures still slipped through."
+result: "Two local n8n workflows (28-node Sourcing v4 and 20-node Gmail Sync) running on Gemma 4 12B at 0 EUR/token via one Raycast command with automatic RAM cleanup. Early verified outcome: 2 HR interview invites from the first 6 applications submitted Dec 21 and 22 (BeReal in under 15 hours, Musixmatch Day+2). First full 0 EUR live run processed 275 listings into 85 live reads and 13 kept, surfacing strong targets alongside five concrete out-of-sample false-positive classes now feeding the next regression cycle."
 hero: "/assets/job-harness-architecture.svg"
 images:
   - "/assets/job-harness-interview-proof.png"
   - "/assets/job-harness-proton-digest.png"
-  - "/assets/job-harness-n8n-sourcing.png"
-  - "/assets/job-harness-n8n-sync.png"
-stack: ["n8n", "JavaScript", "ATS APIs", "Gemini 3.6 Flash", "Tavily API", "Gmail + Sheets"]
+  - "/assets/job-harness-n8n-sourcing-v4.png"
+  - "/assets/job-harness-n8n-sync-v4.png"
+stack: ["n8n", "Gemma 4 12B (Local)", "JavaScript", "Raycast + Node.js", "ATS & Tavily APIs", "Gmail + Sheets"]
 metrics:
-  - label: "Day+2 verified result"
-    value: "2 / 5"
-    sublabel: "Interviews from first 5 apps (BeReal < 15h, Musixmatch)"
-  - label: "Noise cut pre-LLM"
-    value: "48%"
-    sublabel: "93 / 195 results dropped in JS, 0 tokens"
-  - label: "Time saved (est.)"
-    value: "~45 min/day"
-    sublabel: "Search, link checks, ATS form answers & sync"
-publishedAt: 2026-12-21
+  - label: "HR invites (first 6 apps)"
+    value: "2 / 6"
+    sublabel: "BeReal in < 15h, Musixmatch Day+2 (Dec 21 and 22)"
+  - label: "Live local run cost"
+    value: "0 EUR"
+    sublabel: "275 found -> 85 live reads -> 13 kept (Gemma 4 12B)"
+  - label: "30-job Golden eval"
+    value: "12 / 12"
+    sublabel: "100% precision & recall (up from 6/12); live batch audited"
+publishedAt: 2026-12-29
 featured: false
 order: 2
 ---
 
-## How the two workflows run
+## One command, two local workflows
 
-A language model browsing on its own works from partial search snippets, drops negative rules over long contexts, and can fabricate quotes. Instead of writing a longer prompt, I split the job across two self-hosted n8n workflows sharing one Google Sheet of 140 tracked applications.
+A browsing prompt drops rules over long sessions, skims snippets, and fabricates quotes. I split sourcing into two self-hosted n8n workflows sharing one Google Sheet, launched from one Raycast command at zero token cost.
 
-1. **Morning sourcing.** Every morning at 09:00 CET, the first workflow loads all 140 Sheet rows and recent Gmail confirmations into memory, scans 14 hiring domains across Paris, Remote EU, and Remote US, and drops duplicates, agencies, and out-of-scope titles in plain code before the AI runs. Surviving links are fetched live along with their real application questions. The AI only scores fit, pulls verbatim quotes for experience and location rules, and drafts short form answers. A final code pass checks every quote word-for-word against the live posting and enforces eligibility and writing rules. Matches land in a daily Proton audit email and append to the Sheet.
-2. **Reply sync.** Three times a day, the second workflow reads recent recruiter replies in Gmail (ignoring automated receipts), updates active applications only when confidence is high and backed by an exact quote from the email, and leaves closed rows untouched.
+1. **One-command lifecycle.** The shortcut starts n8n if off, keeps macOS awake while locked, boots Gemma 4 12B locally, and chains both workflows via webhooks and callbacks (no double runs or timeouts). A guaranteed cleanup block unloads the model, closes idle services, frees 8.4 GB of RAM, and notifies on completion.
+2. **Sourcing (28 nodes) and reply sync (20 nodes).** Sourcing scans 21 domains, drops duplicates, agencies, excluded titles, and cached rejects in code, reads live pages, scores fit in compact JSON, and verifies experience and location quotes verbatim before sending a Proton digest. Reply sync classifies Gmail recruiter replies locally and updates active rows only on high confidence backed by an exact quote.
 
 <figure>
-  <img class="img-warm" src="/assets/job-harness-proton-digest.png" alt="Proton HTML audit email listing 10 Tavily queries across 14 domains and the Top 3 priority matches with scores and drafted pitches" loading="lazy" decoding="async" />
-  <figcaption>Daily Proton HTML audit email: source breakdown across 10 queries and 14 domains, followed by the Top 3 matches and drafted answers (click image to zoom).</figcaption>
+  <img class="img-warm" src="/assets/job-harness-proton-digest.png" alt="Proton HTML audit email showing the v2 source breakdown across 10 queries and 14 domains, followed by the Top 3 priority matches with scores and drafted pitches" loading="lazy" decoding="async" />
+  <figcaption>Daily Proton HTML audit email (v2 snapshot: 10 queries across 14 domains; expanded to 14 queries across 21 domains in v3/v4), followed by priority matches (click image to zoom).</figcaption>
 </figure>
 
 ---
 
-## Product choices that matter
+## Production hardening and model evaluation
 
-- **Deduplicate by role, not by company.** BeReal was already in my Sheet from a prior application on Dec 4. Matching by URL, posting ID, and title kept a new opening visible and flagged it instead of blocking the whole company.
-- **Cut noise before spending AI tokens.** Dropping 93 of 195 raw results in plain code (Dec 22) kept running costs near zero: Tavily runs on its free tier, and light Gemini calls fit inside Google AI Pro developer credits (~9 EUR per month).
-- **Verify every AI claim against live text.** Instead of trusting summaries, the model has to return exact quotes that code verifies word-for-word against the fetched page.
-- **Zero filler on quiet days.** On Dec 24, after catching 13 experience caps and 16 false-remote or visa blocks, zero roles cleared and the digest stayed empty instead of padding a top three.
+- **Local KV-cache OOM to sequential loop.** On run one, n8n HTTP batching fired 85 postings concurrently, exhausting unified memory and failing 84 of 85 calls with HTTP 503. Switching to a one-by-one loop, dropping dead 404s pre-inference, and trimming context from 32K to 16K stabilized full runs.
+- **Fail-loud alerts and selective rejection cache.** Both guards held live: the alert fired instead of reporting zero roles, and the 30-day rejection cache stored 47 permanent rejects while caching zero transient 503s. On the follow-up run, those 47 entries skipped 54 repeat hits, cutting 275 results to 85 live reads and 13 kept at 0 EUR.
+- **Role-level dedup and compact triage.** Matching by URL, posting ID, and title kept a new BeReal role visible despite an earlier application there. Swapping three unused cover drafts for compact JSON triage and an anonymized profile made local runs practical.
+- **30-job model benchmark.** Testing three local models behind the code gatekeeper showed Gemma 4 12B beating two peers on precision and speed. Fixing remote-EU rules, closed banners, and truncation lifted recall from 6/12 to 12/12 at 100% precision.
 
 ---
 
-## Early proof and where it stands
+## Early proof and out-of-sample reality
 
-From the first batch of 5 applications submitted through the harness, **2 turned into interviews**: BeReal (scored 95/100 on Dec 21, HR invite in under 15 hours on Dec 22) and Musixmatch (scored 75/100, Day+2 invite), alongside 2 rejections and 1 awaiting reply.
+From the first 6 applications submitted Dec 21 and 22, **2 became HR interviews**: BeReal (under 15 hours) and Musixmatch (Day+2).
 
 <figure>
   <img class="img-warm" src="/assets/job-harness-interview-proof.png" alt="Anonymized BeReal HR interview invitation email received December 22 at 12:59 for the AI Product Builder role, with the Ashby booking link redacted" loading="lazy" decoding="async" />
   <figcaption>Anonymized HR interview invite received Dec 22 at 12:59, under 15 hours after detection (Ashby booking URL redacted; click image to zoom).</figcaption>
 </figure>
 
-I intentionally run n8n locally on macOS for zero hosting cost and zero server maintenance (one click when I start my daily search), and replies arriving only on free Proton stay manual. Next upgrades wait for the Day+14 cumulative readout.
+Three realities stay tracked openly:
+
+- **Calibration is not live precision.** On the first unseen 0 EUR batch (85 live postings), Gemma 4 12B found real targets (Modjo Technical PM, Combo AI RevOps, Swan Payment PM, Streem Customer Ops Engineer) plus five unseen false positives: Group Product Manager seniority, Webinar/Renewals/Enablement titles, a 3 to 7 years range, an unrenamed default template, and non-EU remote strings. Each feeds the next code rule and regression test.
+- **Manual Proton replies.** Recruiter emails arriving solely on free Proton stay updated manually.
+- **Cold vs cached runtime.** The cold local run took ~38 minutes before releasing RAM; Day 2 runs are projected at 3 to 7 minutes as the rejection cache absorbs repeats, keeping hosting at 0 EUR and resume data on-device.
 
 ---
 
 <details>
-<summary><strong>The technical architecture</strong></summary>
+<summary><strong>Technical architecture, OOM postmortem &amp; 30-job benchmark</strong></summary>
 
-- **Sources & live ATS fetch:** 10 Tavily queries scan 14 domains (Ashby, Greenhouse US/EU, Lever US/EU, Workable, Teamtailor, Recruitee, Flatchr, Taleez, WTTJ, Station F, YC Work at a Startup, Notion, Tally, Typeform). Direct APIs fetch Greenhouse (`?questions=true`), Ashby (`includeCompensation=true`), and Lever JSON; remaining boards use cleaned HTML fetch.
-- **Code barriers & tracker integrity:** Dedup keys canonical URL, ATS ID, and normalized `(company, title)` across 140 Sheet rows + Gmail confirmations. Barrier 1 drops aggregators, generic careers pages, blocklists, and out-of-scope titles (Senior/Lead/Head/Staff/Principal, interns, pure SWE/data). Barrier 2 verifies verbatim `years_quote`/`location_quote`, enforces `years_required <= 3` + 4+ yr regex, UK-only/US-W2 blocks, `RECRUITMENT_AGENCY_RE`/`EXCLUDED_SECTOR_RE` (regression-tested after Growetalents), em-dashes, and apostrophes. Leads append as `"À trier"` (KPI row uses `=SUM(B4:E4)`).
-- **Gmail sync:** Scans 14 days (skipping receipts and `[Sourcing]` digests), only mutates `"Applied"`/`"En process"`, requires `>= 85%` confidence + verbatim quote, guarded by a `dryRun` toggle (initial test: 137 rows, 9 scanned, 7 analyzed, 3 `Refusé` already marked, 0 false positives).
-- **Reliability & build fixes:** Dec 22 run (cap raised 60 -> 110): 195 -> 102 pre-filtered -> 77 live reads (25 dead/JS-blocked: Greenhouse 8, Ashby 5, Workable 5, Lever 3, Notion 2, Recruitee 1, Direct 1) -> 3 kept. Replaced `gemini-3.5-flash-lite` (27% to 34% HTTP 503s: `26/77`, `19/70`) with offline `gemini-3.6-flash` (`thinking_level=minimal`, `batchSize=8`, `15 min` timeout, up from `batchSize=1`/`5m00s` and `batchSize=4`/`400ms`), hitting `0/64` errors on Dec 24. Fixed Gemini Search Grounding 503/120s timeouts, AI Studio HTTP 402 (wallet top-up), Tavily `ERR_INVALID_CHAR` trailing newline, and an over-broad "Artefact" filter (`analytics`/`context`/`data engineer`).
-- **Ops, cost & v3 roadmap:** Runs locally (`n8n start`, 0 EUR hosting; Tavily ~300/1,000 free monthly credits; Gemini on ~9 EUR/$10 AI Pro credits). v3 adds a rejected-URL cache + weekly recall audit, WTTJ slug/suffix normalization (`"deepomatic-1"` overlap `< 70%`), and direct VC portfolio ATS polling (Ashby, Greenhouse, Lever).
+### One-command local orchestration (`;job` -> `run-veille-1clic.mjs`)
+
+- Replaces idle crons with 2 local Webhooks + completion callbacks (lockfile against double-runs, zero HTTP timeout).
+- Exact sequence: checks/starts `n8n` if off -> activates native macOS `caffeinate -i` (prevents sleep even screen-locked) -> starts `Magnitude 0.3.57` and loads `Gemma 4 12B Q4 QAT` (`6.89 GB` disk / `8.4 GB` RAM on Apple M4 24 GB, `~35 s`, model-agnostic OpenAI-compatible API, `0 EUR/token`) -> triggers Sourcing v4-local (`28` nodes) &amp; awaits callback -> verifies model warm -> chains Gmail Sync local (`20` nodes, `3/3` exact in `6.6 s/email`) -> guaranteed `finally` block unloads Gemma, shuts down Magnitude (and n8n if started for the run), and fires native macOS notification (`"RAM libérée"`).
+
+### Dec 29 KV-cache OOM postmortem &amp; first live 0 EUR run
+
+- **01:55 AM concurrency incident:** First `;job` run revealed n8n `HTTP Request` batching fired 85 items concurrently while item #1 was still running -> local KV-cache OOM (`514 MB required vs 388 MB available`), HTTP 503 on `84/85` jobs.
+- **Both guards verified live:** Fail-loud alert fired (`[ALERTE Sourcing] Panne évaluation IA : 84/85 erreurs`); selective 30-day `Cache Rejets` (Google Sheets tab) stored `47` permanent rejects (`46` dead 404s + `1` screened-out role, Salience Labs) while caching `0` of the `84` transient 503s.
+- **Four-layer hardening:** Replaced HTTP batching with true 1-by-1 sequential loop (`splitInBatches`), short-circuited dead 404/closed pages before Magnitude, trimmed `Gemma 4 12B` context `32K -> 16K` (`4.5x` max `~3,600`-token prompt, relieving unified memory pressure), and moved Google Cloud OAuth from `Testing` (7-day expiry) to `In production`.
+- **02:22 to 03:00 AM clean 0 EUR live run (~38 min, full RAM release):** `275` found -> `89` post-prefilter/dedup (including `54` repeat hits skipped by the `47` active `Cache Rejets` entries across overlapping queries, `100` title excludes, `16` duplicate URLs, plus tracked-row and agency drops) -> `89` opened (cap `150`) -> `85` live reads -> `13` kept, adding `73` permanent rejects to `Cache Rejets` (Day 2 projected at `3 to 7 min`).
+- **Out-of-sample audit (85 unseen live postings):** Real target matches surfaced (`Modjo` Technical PM `95/100`, `Combo` AI RevOps `65 to 80K EUR` `95/100`, `Swan` Payment PM, `Streem` Customer Ops Engineer) alongside 5 unseen false-positive patterns absent from the 30-job Golden Dataset: `Group Product Manager` seniority scope, `Webinar`/`Renewals`/`Enablement` titles, `"3-7 years"` cap format, an unrenamed `"Modèle par défaut"` ATS template, and multi-region non-EU remote `"United States; Canada; Japan; Thailand"`.
+
+### 30-job Golden Dataset benchmark (Magnitude 0.3.57 on Apple M4, 24 GB)
+
+All three models were evaluated on the exact same 30 complete real ATS postings (`2,278` to `11,194` chars, mean `6,112`) behind the real deterministic JS Gatekeeper (`12 PASS` / `18 REJECT` after cleaning 2 ground-truth labels where Gemma v1 was right: closed BeYs listing and upfront design mockup required by email at Vekta).
+
+<div tabindex="0" role="region" aria-labelledby="benchmark-table-caption" class="table-wrapper">
+  <table>
+    <caption id="benchmark-table-caption">30-job Golden Dataset benchmark behind the deterministic JS Gatekeeper (Magnitude 0.3.57, Apple M4 24 GB)</caption>
+    <thead>
+      <tr>
+        <th scope="col">Model</th>
+        <th scope="col">RAM</th>
+        <th scope="col">JSON</th>
+        <th scope="col">Quotes (yrs / loc)</th>
+        <th scope="col">Precision</th>
+        <th scope="col">Recall</th>
+        <th scope="col">F1</th>
+        <th scope="col">Avg time</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><code>Inkling 2 Mini</code><span class="table-sub">3-bit IQ3_S · v1</span></th>
+        <td data-label="RAM">17.3 GB</td>
+        <td data-label="JSON">30/30</td>
+        <td data-label="Quotes">14/14 · 30/30</td>
+        <td data-label="Precision">100% (0 FP)</td>
+        <td data-label="Recall">21.4% (3/14)</td>
+        <td data-label="F1">35.3%</td>
+        <td data-label="Avg time">42.3 s</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>Qwen3.5 4B</code><span class="table-sub">4-bit Q4 · v1</span></th>
+        <td data-label="RAM">~5 GB</td>
+        <td data-label="JSON">28/30</td>
+        <td data-label="Quotes">14/14 · 26/30</td>
+        <td data-label="Precision">75.0% (1 FP)</td>
+        <td data-label="Recall">21.4% (3/14)</td>
+        <td data-label="F1">33.3%</td>
+        <td data-label="Avg time">13.5 s</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>Gemma 4 12B</code><span class="table-sub">Q4 QAT · v1 pre-fix</span></th>
+        <td data-label="RAM">8.4 GB</td>
+        <td data-label="JSON">28/30 (2 TO)</td>
+        <td data-label="Quotes">16/16 · 28/30</td>
+        <td data-label="Precision">100% (0 FP)</td>
+        <td data-label="Recall">42.9% (6/12*)</td>
+        <td data-label="F1">60.0%</td>
+        <td data-label="Avg time">31.9 s</td>
+      </tr>
+      <tr class="row-highlight">
+        <th scope="row"><code>Gemma 4 12B</code><span class="table-sub">Q4 QAT · v2 post-fix</span></th>
+        <td data-label="RAM">8.4 GB</td>
+        <td data-label="JSON">30/30</td>
+        <td data-label="Quotes">18/18 · 30/30</td>
+        <td data-label="Precision">100% (0 FP)</td>
+        <td data-label="Recall">100% (12/12)</td>
+        <td data-label="F1">100%</td>
+        <td data-label="Avg time">30.9 s</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+*Note: `Gemma 4 12B` v1 scored `6/14` raw (`42.9%`) and `6/12` after correcting 2 ground-truth labels where the model was right (closed BeYs listing and Vekta's upfront mockup requirement). Error analysis fixed country-plus-EU remote rules (`Musixmatch`), closed-role banner regex (accented `é` bug), head-plus-tail `8,500`-char truncation (`0` timeouts), `is_niche_blocker`/`effort_score` calibration, compact JSON triage (`~224` avg output tokens, ~5x lighter), and candidate profile anonymization.*
+
+### Sources, cloud lineage &amp; continuous verification (`verify-all.mjs`)
+
+- **Sources &amp; cloud guard lineage:** 14 Tavily queries scan 21 unique domains (`~420/1,000` free monthly credits, no card), live fetch cap `150`. Earlier cloud runs validated the same resilience model: Dec 27 `72/72` Gemini 503s -> multi-model fallback; Dec 28 `77/77` Google AI Studio HTTP 403 billing failure caught live by the red outage alert.
+- **Continuous verification (`verify-all.mjs`):** Validates workflow JSON syntax and node graph integrity, runs 4 test suites + 5 regression tests (including real production leaks: Growetalents anonymous agency/iGaming, Airwallex `"ES - Remote"` / `"3-5+ years"`, Wiremind WTTJ cross-board suffix dedup, plus n8n draft vs publish cron ops fix), secret-leak scan, and zero em-dash / apostrophe typography checks.
+- **Gmail Sync local (`20` nodes):** Scans 14 days (skipping receipts and `[Sourcing]` digests), only mutates `"Applied"`/`"En process"`, requires `>= 85%` confidence + verbatim quote, guarded by `dryRun`, verified locally at `3/3` exact in `6.6 s/email` before firing the orchestrator callback.
 
 <figure>
-  <img src="/assets/job-harness-n8n-sourcing.png" alt="n8n canvas of Workflow 1 (Sourcing) showing all 18 nodes from schedule trigger through memory index, Tavily search, live ATS fetch, Gemini eval, JS Gatekeeper, and Proton/Sheet outputs" loading="lazy" decoding="async" />
-  <figcaption>Workflow 1 ("Sourcing", 18 nodes) in n8n (click image to zoom).</figcaption>
+  <img src="/assets/job-harness-n8n-sourcing-v4.png" alt="n8n canvas of Workflow 1 (Sourcing v4-local) stacked in two readable rows showing all 28 nodes: webhook trigger, Sheet and 30-day Rejection Cache reads, 14 Tavily searches, live ATS fetch, 1-by-1 local Gemma 4 12B loop, dead-page bypass, deterministic Gatekeeper, Cache/Sheet/Proton outputs, and launcher callback" loading="lazy" decoding="async" />
+  <figcaption>Workflow 1 ("Sourcing v4-local", 28 nodes) in n8n, stacked into two readable rows showing the 1-by-1 local Gemma loop, dead-page bypass, 30-day Rejection Cache writes, and orchestrator callback (click image to zoom).</figcaption>
 </figure>
 
 <figure>
-  <img src="/assets/job-harness-n8n-sync.png" alt="n8n canvas of Workflow 2 (Sync Gmail) showing all 15 nodes from schedule trigger through Sheet read, Gmail recruiter reply scan, Gemini classification, JS Gatekeeper, test-mode guard, and Sheet status update" loading="lazy" decoding="async" />
-  <figcaption>Workflow 2 ("Sync Gmail", 15 nodes) in n8n, with test-mode guard before Sheet writes (click image to zoom).</figcaption>
+  <img src="/assets/job-harness-n8n-sync-v4.png" alt="n8n canvas of Workflow 2 (Local Gmail Sync) stacked in two readable rows showing all 20 nodes: webhook trigger, Sheet read, Gmail recruiter reply scan, 1-by-1 local Gemma classification loop, deterministic Gatekeeper, dry-run guard, Sheet update, Proton summary, and launcher callback" loading="lazy" decoding="async" />
+  <figcaption>Workflow 2 ("Local Gmail Sync", 20 nodes) in n8n, chained via webhook on the warm local Gemma 4 12B model with dry-run guard and launcher callback (click image to zoom).</figcaption>
 </figure>
 
 </details>

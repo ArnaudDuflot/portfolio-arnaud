@@ -11,14 +11,15 @@
   <!-- Warm Oat Paper canvas -->
   <rect width="1280" height="800" fill="#EFE8DA"/>
 
-  <!-- Top bar: workflow label + right-aligned clean legend within x=1224 -->
-  <text x="56" y="96" font-family="Georgia, serif" font-size="22" font-weight="500" fill="#173222" letter-spacing="-0.3">Workflow 1: Daily Sourcing (18 nodes)</text>
+  <!-- Top bar: workflow label + one-command subtitle + right-aligned clean legend within x=1224 -->
+  <text x="56" y="72" font-family="Georgia, serif" font-size="22" font-weight="500" fill="#173222" letter-spacing="-0.3">Workflow 1: Sourcing v4 (28 nodes · 0 EUR local)</text>
+  <text x="56" y="106" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="400" fill="#37483E">One command (;job): boots n8n + Magnitude, keeps Mac awake, chains webhooks, frees 8.4 GB RAM in finally.</text>
 
-  <circle cx="964" cy="90" r="5" fill="#246342"/>
-  <text x="978" y="95" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="500" fill="#37483E">Code rules</text>
+  <circle cx="964" cy="66" r="5" fill="#246342"/>
+  <text x="978" y="71" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="500" fill="#37483E">Code rules</text>
 
-  <circle cx="1116" cy="90" r="5" fill="#8C641C"/>
-  <text x="1130" y="95" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="500" fill="#735012">AI model</text>
+  <circle cx="1116" cy="66" r="5" fill="#8C641C"/>
+  <text x="1130" y="71" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="500" fill="#735012">AI model</text>
 
   <!-- ==================== 4-BLOCK PIPELINE ==================== -->
 
@@ -27,9 +28,9 @@
   <text x="84" y="190" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="600" fill="#246342">01 · Code</text>
   <text x="84" y="244" font-family="Georgia, serif" font-size="27" font-weight="500" fill="#173222" letter-spacing="-0.4">Memory &amp;</text>
   <text x="84" y="278" font-family="Georgia, serif" font-size="27" font-weight="500" fill="#173222" letter-spacing="-0.4">Search</text>
-  <text x="84" y="346" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#37483E">140 Sheet rows + Gmail</text>
-  <text x="84" y="382" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#37483E">10 Tavily queries</text>
-  <text x="84" y="418" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#37483E">14 hiring domains</text>
+  <text x="84" y="346" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#37483E">Sheet + 30d Reject Cache</text>
+  <text x="84" y="382" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#37483E">14 Tavily queries</text>
+  <text x="84" y="418" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#37483E">21 hiring domains</text>
 
   <!-- Arrow 01 -> 02 -->
   <line x1="321" y1="320" x2="351" y2="320" stroke="#246342" stroke-width="2" marker-end="url(#arrowGreen)"/>
@@ -39,21 +40,21 @@
   <text x="385" y="190" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="600" fill="#246342">02 · Code</text>
   <text x="385" y="244" font-family="Georgia, serif" font-size="27" font-weight="500" fill="#173222" letter-spacing="-0.4">Pre-filter &amp;</text>
   <text x="385" y="278" font-family="Georgia, serif" font-size="27" font-weight="500" fill="#173222" letter-spacing="-0.4">Live Reads</text>
-  <text x="385" y="346" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#1B4D32">195 -&gt; 102 (-48%)</text>
-  <text x="385" y="382" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#37483E">0 AI tokens spent</text>
-  <text x="385" y="418" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#37483E">Live API + form fields</text>
+  <text x="385" y="346" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600" fill="#1B4D32">275 -&gt; 89 (-68%)</text>
+  <text x="385" y="382" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#37483E">54 skipped by 30d cache</text>
+  <text x="385" y="418" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#37483E">404s cut · 85 live reads</text>
 
   <!-- Arrow 02 -> 03 -->
   <line x1="622" y1="320" x2="652" y2="320" stroke="#9A7228" stroke-width="2" marker-end="url(#arrowBrass)"/>
 
-  <!-- Block 03: Score & Draft (AI isolated) -->
+  <!-- Block 03: Score & Triage (Local Gemma 4 12B) -->
   <rect x="658" y="144" width="265" height="352" rx="16" fill="#FAF2DF" stroke="#9A7228" stroke-width="2"/>
   <text x="686" y="190" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="600" fill="#735012">03 · AI</text>
   <text x="686" y="244" font-family="Georgia, serif" font-size="27" font-weight="500" fill="#2B2118" letter-spacing="-0.4">Score &amp;</text>
-  <text x="686" y="278" font-family="Georgia, serif" font-size="27" font-weight="500" fill="#2B2118" letter-spacing="-0.4">Draft</text>
-  <text x="686" y="346" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#4E3E2B">Gemini 3.6 Flash</text>
-  <text x="686" y="382" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#4E3E2B">Fetched text + CV only</text>
-  <text x="686" y="418" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#4E3E2B">Quotes + form answers</text>
+  <text x="686" y="278" font-family="Georgia, serif" font-size="27" font-weight="500" fill="#2B2118" letter-spacing="-0.4">Triage</text>
+  <text x="686" y="346" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#4E3E2B">Gemma 4 12B (16K, 0 EUR)</text>
+  <text x="686" y="382" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#4E3E2B">1-by-1 loop (no KV OOM)</text>
+  <text x="686" y="418" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#4E3E2B">Compact JSON (~224 tok)</text>
 
   <!-- Arrow 03 -> 04 -->
   <line x1="923" y1="320" x2="953" y2="320" stroke="#246342" stroke-width="2" marker-end="url(#arrowGreen)"/>
@@ -63,13 +64,13 @@
   <text x="987" y="190" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="600" fill="#1B4D32">04 · Code</text>
   <text x="987" y="244" font-family="Georgia, serif" font-size="27" font-weight="500" fill="#173222" letter-spacing="-0.4">Verify &amp;</text>
   <text x="987" y="278" font-family="Georgia, serif" font-size="27" font-weight="500" fill="#173222" letter-spacing="-0.4">Deliver</text>
-  <text x="987" y="346" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#2A4434">Exact quote check</text>
-  <text x="987" y="382" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#2A4434">Max 3 yrs · Visa/geo rules</text>
-  <text x="987" y="418" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#2A4434">Proton email + Sheet</text>
+  <text x="987" y="346" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#2A4434">Exact quote + geo/yr gate</text>
+  <text x="987" y="382" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#2A4434">50%+ fail -&gt; alert only</text>
+  <text x="987" y="418" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#2A4434">Proton digest + Sheet</text>
 
   <!-- ==================== WORKFLOW 2 STRIP ==================== -->
   <rect x="56" y="556" width="1168" height="168" rx="16" fill="#F7F3EA" stroke="#D6CBB7" stroke-width="1.5"/>
-  <text x="84" y="598" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="600" fill="#37483E">Workflow 2: Gmail Sync (15 nodes · 3x/day)</text>
+  <text x="84" y="598" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="600" fill="#37483E">Workflow 2: Local Gmail Sync (20 nodes · chained via webhook)</text>
 
   <!-- Mini step 1 -->
   <rect x="84" y="622" width="232" height="72" rx="10" fill="#EFE8DA" stroke="#CFC4B0" stroke-width="1.25"/>
@@ -80,8 +81,8 @@
 
   <!-- Mini step 2 (AI) -->
   <rect x="354" y="622" width="218" height="72" rx="10" fill="#FAF2DF" stroke="#9A7228" stroke-width="1.5"/>
-  <text x="463" y="654" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600" fill="#2B2118">AI classifies</text>
-  <text x="463" y="677" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#735012">Status + exact quote</text>
+  <text x="463" y="654" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600" fill="#2B2118">Gemma 4 12B</text>
+  <text x="463" y="677" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#735012">3/3 exact · 6.6 s/email</text>
 
   <line x1="572" y1="658" x2="604" y2="658" stroke="#246342" stroke-width="1.75" marker-end="url(#arrowGreen)"/>
 
@@ -92,8 +93,8 @@
 
   <line x1="902" y1="658" x2="934" y2="658" stroke="#246342" stroke-width="1.75" marker-end="url(#arrowGreen)"/>
 
-  <!-- Mini step 4 (Output) -->
+  <!-- Mini step 4 (Output + RAM cleanup) -->
   <rect x="940" y="622" width="256" height="72" rx="10" fill="#EFE8DA" stroke="#CFC4B0" stroke-width="1.25"/>
-  <text x="1068" y="654" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600" fill="#173222">Sheet update</text>
-  <text x="1068" y="677" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#46554B">0 false positives (dry run)</text>
+  <text x="1068" y="654" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600" fill="#173222">Sheet + RAM cleanup</text>
+  <text x="1068" y="677" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#46554B">Unloads model &amp; notifies</text>
 </svg>
