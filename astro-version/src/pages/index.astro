@@ -8,6 +8,8 @@ import ProjectCard from '../components/ProjectCard.astro';
 const allProjects = await getCollection('projects');
 const projects = allProjects
   .sort((a, b) => a.data.order - b.data.order);
+const shippedProjects = projects.filter((p) => p.data.order <= 6);
+const rdProjects = projects.filter((p) => p.data.order > 6);
 
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://arnaudduflot.com';
 const latestDate = new Date(
@@ -71,6 +73,12 @@ const homeJsonLd = {
         'TypeScript',
         'Anthropic Claude API',
         'Google Gemini API',
+        'SQL',
+        'Google BigQuery',
+        'scikit-learn',
+        'Machine Learning Evaluation',
+        'Churn Modeling',
+        'Experimentation and Uplift Testing',
       ],
       homeLocation: {
         '@type': 'Place',
@@ -107,7 +115,7 @@ const homeJsonLd = {
     {
       '@type': 'ItemList',
       '@id': `${siteUrl}/#case-studies`,
-      name: 'Shipped Product Operations & AI Systems Case Studies',
+      name: 'Product Operations, AI Systems and Data Science Case Studies',
       numberOfItems: projects.length,
       itemListElement: projects.map((p, idx) => ({
         '@type': 'ListItem',
@@ -160,23 +168,47 @@ const homeJsonLd = {
   <section id="work" class="work section--ruled">
     <div class="container">
       <div class="section-header reveal">
-        <h2 class="section-title">Operations systems I've built.</h2>
+        <h2 class="section-title">Systems I've built and audited.</h2>
       </div>
-      <div class="work__grid">
-        {projects.map((project, index) => (
-          <ProjectCard
-            slug={project.slug}
-            title={project.data.title}
-            tag={project.data.tag}
-            pitch={project.data.pitch}
-            hero={project.data.hero}
-            heroVideo={project.data.heroVideo}
-            stack={project.data.stack}
-            featured={project.data.featured}
-            lead={index === 0}
-            keyMetric={project.data.metrics?.[0]}
-          />
-        ))}
+
+      <div class="work__group">
+        <h3 class="work__group-title reveal">Shipped systems &amp; live builds</h3>
+        <div class="work__grid">
+          {shippedProjects.map((project) => (
+            <ProjectCard
+              slug={project.slug}
+              title={project.data.title}
+              tag={project.data.tag}
+              pitch={project.data.pitch}
+              hero={project.data.hero}
+              heroVideo={project.data.heroVideo}
+              stack={project.data.stack}
+              featured={project.data.featured}
+              lead={false}
+              keyMetric={project.data.metrics?.[0]}
+            />
+          ))}
+        </div>
+      </div>
+
+      <div class="work__group work__group--rd">
+        <h3 class="work__group-title reveal">R&amp;D prototypes &amp; technical post-mortems</h3>
+        <div class="work__grid">
+          {rdProjects.map((project) => (
+            <ProjectCard
+              slug={project.slug}
+              title={project.data.title}
+              tag={project.data.tag}
+              pitch={project.data.pitch}
+              hero={project.data.hero}
+              heroVideo={project.data.heroVideo}
+              stack={project.data.stack}
+              featured={project.data.featured}
+              lead={false}
+              keyMetric={project.data.metrics?.[0]}
+            />
+          ))}
+        </div>
       </div>
     </div>
   </section>
@@ -190,6 +222,9 @@ const homeJsonLd = {
       <div class="about__content reveal">
         <p>
           I work at the intersection of product discovery, operations, and engineering execution. At <strong>HelloBible</strong>, I operated inside a 5-person core team alongside the founder, CTO, product lead, and designer during the 0-to-1 Product-Market Fit phase (&lt;2K to 10K+ peak DAU, 45K MAU, ~37% W1 and ~20% W5 retention, &gt;50% WAU/MAU), turning messy support, localization, and QA workflows into reliable internal tools.
+        </p>
+        <p>
+          Before moving into product and operations, I trained in quantitative data science on <strong>Gozem</strong>'s Central Data Team (<a href="/projects/gozem-churn-prediction/" class="about__link">BigQuery SQL on 901,413 user records</a>, Python churn modeling, and Giskard checks), which still shapes how I evaluate AI systems today: inspect the raw data first, isolate leakage and failure modes, and tie outputs to real unit economics.
         </p>
         <p>
           My default loop is the same on every project: observe where the team loses hours, isolate what needs deterministic code versus what an LLM should read or draft, ship a lean first version, and verify outputs against real data.
@@ -343,10 +378,38 @@ const homeJsonLd = {
   }
 
   /* Work grid */
+  .work__group + .work__group {
+    margin-block-start: 3.25rem;
+    padding-block-start: 2.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .work__group-title {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+    margin: 0 0 1.35rem;
+  }
+
   .work__grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.75rem;
+  }
+
+  .about__link {
+    color: var(--accent-bright);
+    text-decoration: underline;
+    text-decoration-color: var(--accent-border);
+    text-underline-offset: 3px;
+    transition: color 0.18s var(--ease-out), text-decoration-color 0.18s var(--ease-out);
+  }
+
+  .about__link:hover {
+    color: var(--text);
+    text-decoration-color: var(--accent);
   }
 
   /* About */

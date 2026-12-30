@@ -37,28 +37,34 @@
   <line x1="354" y1="353" x2="404" y2="353" stroke="#246342" stroke-width="2" marker-end="url(#arrowForest)"/>
 
   <!-- Center: Confidence Router -->
-  <rect x="412" y="280" width="318" height="146" rx="16" fill="#E8EFE9" stroke="#1B4D32" stroke-width="1.75"/>
-  <text x="438" y="314" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#1B4D32">Confidence router</text>
-  <text x="438" y="346" font-family="Georgia, serif" font-size="17.5" font-weight="500" fill="#173222">Confidence Scoring (0.00 to 1.00)</text>
-  <text x="438" y="375" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#37483E">Highlights exact trigger phrases</text>
-  <text x="438" y="402" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#735012">n8n Backend + React Ops Board</text>
+  <rect x="412" y="266" width="318" height="196" rx="16" fill="#E8EFE9" stroke="#1B4D32" stroke-width="1.75"/>
+  <text x="438" y="304" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#1B4D32">Confidence router</text>
+  <text x="438" y="340" font-family="Georgia, serif" font-size="18" font-weight="500" fill="#173222">Confidence Scoring (0.00 to 1.00)</text>
+  <text x="438" y="372" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#37483E">Highlights exact trigger phrases</text>
+  <text x="438" y="400" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#37483E">4 complete routing bands (0 gaps)</text>
+  <text x="438" y="434" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#735012">n8n Backend + React Ops Board</text>
 
   <!-- Connectors right -->
-  <line x1="730" y1="306" x2="808" y2="306" stroke="#246342" stroke-width="2" marker-end="url(#arrowForest)"/>
-  <line x1="730" y1="353" x2="808" y2="353" stroke="#9A7228" stroke-width="2" marker-end="url(#arrowBrass)"/>
-  <line x1="730" y1="400" x2="808" y2="400" stroke="#68776D" stroke-width="1.75" marker-end="url(#arrowMuted)"/>
+  <line x1="730" y1="288" x2="808" y2="288" stroke="#246342" stroke-width="2" marker-end="url(#arrowForest)"/>
+  <line x1="730" y1="342" x2="808" y2="342" stroke="#246342" stroke-width="1.75" marker-end="url(#arrowForest)"/>
+  <line x1="730" y1="396" x2="808" y2="396" stroke="#9A7228" stroke-width="2" marker-end="url(#arrowBrass)"/>
+  <line x1="730" y1="446" x2="808" y2="446" stroke="#68776D" stroke-width="1.75" marker-end="url(#arrowMuted)"/>
 
-  <!-- Routing tiers -->
-  <rect x="816" y="280" width="376" height="48" rx="10" fill="#E8EFE9" stroke="#246342" stroke-width="1.25"/>
-  <text x="836" y="301" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#1B4D32">P0 &amp; Score &gt;= 0.80 -&gt; Auto-escalate</text>
-  <text x="836" y="319" font-family="Inter, system-ui, sans-serif" font-size="12.5" fill="#2A4434">Linear ENG-XXXX + State Lock + Priority Ack</text>
+  <!-- Routing tiers (4 complete bands) -->
+  <rect x="816" y="266" width="376" height="44" rx="10" fill="#E8EFE9" stroke="#246342" stroke-width="1.25"/>
+  <text x="834" y="285" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1B4D32">P0 &amp; Score &gt;= 0.80 -&gt; Auto-escalate</text>
+  <text x="834" y="302" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#2A4434">Linear ENG-XXXX + State Lock + Priority Ack</text>
 
-  <rect x="816" y="338" width="376" height="48" rx="10" fill="#FAF2DF" stroke="#9A7228" stroke-width="1.25"/>
-  <text x="836" y="359" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#735012">Score &lt; 0.60 -&gt; Human review</text>
-  <text x="836" y="377" font-family="Inter, system-ui, sans-serif" font-size="12.5" fill="#4E3E2B">Review Queue + Macro + Golden Dataset Log</text>
+  <rect x="816" y="320" width="376" height="44" rx="10" fill="#F7F3EA" stroke="#246342" stroke-opacity="0.55" stroke-width="1.25"/>
+  <text x="834" y="339" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#173222">0.60 to 0.79 (or P1/P2) -&gt; Standard queue</text>
+  <text x="834" y="356" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#37483E">Tagged on triage board · No auto-Linear</text>
 
-  <rect x="816" y="396" width="376" height="44" rx="10" fill="#EFE8DA" stroke="#CFC4B0" stroke-width="1.25"/>
-  <text x="836" y="423" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="500" fill="#46554B">P3 Noise / Marketing -&gt; Silent archive</text>
+  <rect x="816" y="374" width="376" height="44" rx="10" fill="#FAF2DF" stroke="#9A7228" stroke-width="1.25"/>
+  <text x="834" y="393" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#735012">Score &lt; 0.60 -&gt; Human review</text>
+  <text x="834" y="410" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#4E3E2B">Ambiguous Queue + Macro + Golden Dataset</text>
+
+  <rect x="816" y="428" width="376" height="36" rx="10" fill="#EFE8DA" stroke="#CFC4B0" stroke-width="1.25"/>
+  <text x="834" y="450" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="500" fill="#46554B">P3 Noise / Marketing -&gt; Silent archive</text>
 
   <!-- Bottom KPI strip -->
   <line x1="88" y1="506" x2="1192" y2="506" stroke="#D6CBB7" stroke-width="1.25"/>

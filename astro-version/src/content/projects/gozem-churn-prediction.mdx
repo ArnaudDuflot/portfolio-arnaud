@@ -1,0 +1,156 @@
+---
+title: "Gozem Churn Prototype: 901,413 BigQuery Records & 2026 Production Audit"
+seoTitle: "Gozem Churn ML Prototype (901,413 Users) & 2026 Audit · Arnaud Duflot"
+seoDescription: "2023 internal R&D churn study on 901,413 Gozem BigQuery records (0.85 AUC / 0.87 F1 Random Forest), re-audited in 2026 for time leakage, overfitting, calibration, and uplift A/B design."
+tag: "Data Science & ML · R&D Post-Mortem"
+pitch: "Built a 2023 internal R&D study on 901,413 BigQuery records (6 ML families, 0.85 AUC / 0.87 F1), then audited it in 2026 for time leakage, overfitting, calibration, and uplift A/B design."
+context: "Built during a 4-month Data Scientist internship on Gozem's Central Data Team (May to August 2023, Cotonou, Benin). Gozem operates a West African ride-hailing, e-commerce delivery, and fintech super-app; this internal R&D feasibility study tested whether warehouse behavioral history could reliably flag e-commerce customers at risk of churning before committing engineering resources to a production system."
+result: "Extracted and cleaned 901,413 user records in Google BigQuery (51,878 e-commerce buyers; 28,741 Lomé cohort across two notebook extracts), tested 6 Python ML families across stratified holdouts (4 compared head-to-head on Lomé, where Random Forest led at 0.85 AUC, 81.2% accuracy vs 74.6% majority baseline, and 0.87 churn F1), and ran early Giskard checks. Scoped strictly as an exploratory R&D feasibility study (not scheduled for production rollout during the internship), then re-audited in 2026 to specify the exact four fixes required before live CRM deployment."
+hero: "/assets/gozem-churn-architecture.svg"
+images:
+  - "/assets/gozem-churn-audit.svg"
+stack: ["BigQuery SQL", "Python", "scikit-learn", "Giskard", "Calibration & Uplift"]
+metrics:
+  - label: "Warehouse scale"
+    value: "901,413"
+    sublabel: "BigQuery rows -> 28,741 Lomé buyers"
+  - label: "Best Lomé model (RF)"
+    value: "0.85 AUC"
+    sublabel: "81.2% acc vs 74.6% baseline · 0.87 F1"
+  - label: "2026 production audit"
+    value: "4 prod fixes"
+    sublabel: "T0 freeze, CV leak, calibration, A/B uplift"
+publishedAt: 2026-12-30
+featured: false
+order: 7
+---
+
+## 2023 R&D scope: super-app churn baseline
+
+On Gozem's Central Data Team in 2023, I extracted 901,413 user records (900,614 distinct IDs) from Google BigQuery in SQL, filtered out 849,535 accounts with zero e-commerce orders, and ran our primary head-to-head benchmark on the flagship Lomé cohort (28,741 buyers, 74.6% churned).
+
+Three 2023 habits held up well: testing a LifeTimeValue ablation after spotting a 0.92 correlation with trip spend, executing a stratified 80/20 split strictly before SMOTE so the 5,749-user Lomé holdout stayed clean, and comparing multiple model families instead of stopping at logistic regression. Random Forest led on Lomé at 0.85 ROC AUC and 81.2% accuracy (+6.5 points over the 74.6% majority baseline), with cross-vertical rides and wallet features carrying 50.5% of total weight. I also started model vulnerability scanning with Giskard and explored a Streamlit interface with an ML engineer colleague.
+
+<figure>
+  <img src="/assets/gozem-churn-audit.svg" alt="Left panel compares five models on the Lomé n=5,749 holdout against the 74.6% majority baseline, led by Random Forest at 81.2% accuracy and 0.85 AUC. Right panel shows Random Forest feature importances across e-commerce, ride-hailing, and wallet signals." loading="lazy" />
+  <figcaption>Apples-to-apples Lomé holdout benchmark (n = 5,749) and Random Forest cross-vertical feature importance audit (click image to zoom).</figcaption>
+</figure>
+
+---
+
+## 2026 production post-mortem: four gaps before shipping
+
+Auditing the 2023 notebook against 2026 production standards surfaced four clear blockers before live CRM rollout:
+
+- **Same-day time leakage and naive zero-fill.** Computing recency features (40.7% of Random Forest weight) on the same snapshot date as the churn label mixes past and present activity, while filling missing cancellation dates with zero made buyers who never cancelled look identical to buyers who cancelled today. Production freezes rolling 30/60/90-day activity at a fixed cutoff date T0 on active buyers, predicts churn over the next 15 days, tests strictly on later months, and keeps missing values separate from zero.
+- **Overfitting and cross-validation after SMOTE.** While the holdout stayed clean, 5-fold cross-validation ran on already-resampled training rows, inflating CV to 85.5% and hiding unconstrained Random Forest overfitting (0.99 train vs 81.2% test accuracy and 0.64 active F1). Production drops SMOTE, trains regularized boosted trees (LightGBM or CatBoost) on the real churn rate inside clean fold pipelines, and optimizes precision-recall and probability accuracy instead of raw accuracy.
+- **Skewed probabilities and missing A/B unit economics.** Resampling to 50/50 distorted predicted risk scores, pushing default-threshold Logistic Regression to 70.4% (below the 74.6% majority baseline despite 0.78 AUC). Production calibrates real risk probabilities, sends vouchers only where expected saved margin beats total promo cost, and proves net reorder lift through a randomized control group (uplift A/B test) so we do not subsidize organic reorders.
+- **Global weights vs per-user CRM triggers.** Global feature weights explain the whole dataset, not why one specific customer is about to leave. Production moves out of Colab into scheduled nightly scoring that attaches the top churn driver per user (routing a recent cancellation to a delivery gesture vs a low balance to a wallet nudge) alongside weekly data drift alerts and automated Giskard checks.
+
+---
+
+## From 2023 ML rigor to 2026 LLM evaluation
+
+The same evaluation discipline carries directly into my 2026 LLM systems ([Job Sourcing Harness](/projects/job-sourcing-harness/)): in-sample or leaked scores (0.99 train, 85.5% post-SMOTE CV, or 12/12 on a tuned 30-job set) never equal live production quality. Whether scoring churn or triaging job boards with local Gemma 4 12B, shipping safely means locking evaluation boundaries, auditing unseen error classes directly, and measuring real business outcomes over headline accuracy.
+
+---
+
+<details>
+<summary><strong>Notebook forensics, Lomé benchmark table &amp; uplift A/B spec</strong></summary>
+
+### Cohort funnel &amp; two-extract audit (verified from 2023 notebook outputs)
+
+- **BigQuery SQL funnel (all-cities extract):** `901,413` extracted rows (`900,614` distinct user IDs; `799` duplicate rows, `0.09%`) -> dropped `849,535` non-ordering accounts (`94.2%`) -> `51,878` e-commerce buyers (`5.8%`, `> 15d` `CHURN` extract at `90.7%` churn, `n = 10,376` holdout).
+- **Primary Lomé benchmark extract (`TheUserIsLost` target):** `28,741` Lomé buyers from a separate warehouse extract and churn definition (`74.64%` churned / `25.36%` active). `80/20` stratified split ran strictly before resampling (`22,992` raw train rows -> SMOTE balanced to `34,326` rows, `17,163` per class; untouched test set **`n = 5,749`** with `4,291` churned and `1,458` active -> exact **`74.64%`** majority-class baseline).
+- **Collinearity &amp; missingness findings:** Correlation audit flagged `TripAmountPaid` vs `LifeTimeValue` (`r = 0.92`; dropping `LifeTimeValue` lifted Logistic Regression from `69.6%` to `70.4%`), `CompletedTrips` vs `CancelledTrips` (`r = 0.88`), and `OrderAmountPaid` vs `CompletedOrders` (`r = 0.85`). Naive `fillna(0)` collapsed absent cancellation dates onto `0` days ago, inflating `DaysSinceLastCancelledOrder` (`19.1%` weight).
+
+### Apples-to-apples Lomé holdout benchmark (`n = 5,749`)
+
+Every model below was mathematically verified to have scored on the exact same `n = 5,749` Lomé holdout (`4,291` churned, `1,458` active). Two earlier exploratory runs scored on the separate `51,878`-buyer all-cities extract (`n = 10,376`, `90.7%` `CHURN` baseline) are excluded from this ranking to avoid comparing incompatible extracts (`LDA`: `83.2%`, `8,633/10,376`; `Keras/TensorFlow ANN`: `78.6%`, `8,160/10,376`, both below that extract's `90.7%` majority baseline).
+
+<div tabindex="0" role="region" aria-labelledby="gozem-benchmark-caption" class="table-wrapper">
+  <table>
+    <caption id="gozem-benchmark-caption">Apples-to-apples model comparison on the untouched Lomé stratified holdout (n = 5,749; 74.64% majority baseline; vs Base computed from unrounded counts)</caption>
+    <thead>
+      <tr>
+        <th scope="col">Model</th>
+        <th scope="col">Test acc</th>
+        <th scope="col">vs Base</th>
+        <th scope="col">ROC AUC</th>
+        <th scope="col">Churn F1</th>
+        <th scope="col">Active F1</th>
+        <th scope="col">2026 Audit Note</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><code>Majority baseline</code><span class="table-sub">Always predict churn</span></th>
+        <td data-label="Test acc">74.6%</td>
+        <td data-label="vs Base">0.0 pp</td>
+        <td data-label="ROC AUC">0.50</td>
+        <td data-label="Churn F1">0.85</td>
+        <td data-label="Active F1">0.00</td>
+        <td data-label="Audit">Proves raw accuracy alone is misleading</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>Random Forest</code><span class="table-sub">sklearn default</span></th>
+        <td data-label="Test acc"><strong>81.2%</strong></td>
+        <td data-label="vs Base"><strong>+6.5 pp</strong></td>
+        <td data-label="ROC AUC"><strong>0.85</strong></td>
+        <td data-label="Churn F1"><strong>0.87</strong></td>
+        <td data-label="Active F1"><strong>0.64</strong></td>
+        <td data-label="Audit">Train 0.99 overfit; CV 85.5% post-SMOTE leak</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>Decision Tree</code><span class="table-sub">5-fold GridSearchCV</span></th>
+        <td data-label="Test acc">79.8%</td>
+        <td data-label="vs Base">+5.1 pp</td>
+        <td data-label="ROC AUC">n/r</td>
+        <td data-label="Churn F1">n/r</td>
+        <td data-label="Active F1">n/r</td>
+        <td data-label="Audit">+4.9 pp over default DT (max_depth=7); post-SMOTE CV</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>SVM (SVC poly)</code><span class="table-sub">Polynomial deg-3</span></th>
+        <td data-label="Test acc">75.8%</td>
+        <td data-label="vs Base">+1.1 pp</td>
+        <td data-label="ROC AUC">n/r</td>
+        <td data-label="Churn F1">n/r</td>
+        <td data-label="Active F1">n/r</td>
+        <td data-label="Audit">Linear Keras hinge SVM collapsed at 48.2%</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>Decision Tree</code><span class="table-sub">sklearn default</span></th>
+        <td data-label="Test acc">74.9%</td>
+        <td data-label="vs Base">+0.3 pp</td>
+        <td data-label="ROC AUC">n/r</td>
+        <td data-label="Churn F1">n/r</td>
+        <td data-label="Active F1">n/r</td>
+        <td data-label="Audit">High variance without depth cap</td>
+      </tr>
+      <tr>
+        <th scope="row"><code>Logistic Reg.</code><span class="table-sub">LTV dropped (69.6% w/ LTV)</span></th>
+        <td data-label="Test acc">70.4%</td>
+        <td data-label="vs Base">-4.3 pp</td>
+        <td data-label="ROC AUC">0.78</td>
+        <td data-label="Churn F1">0.77</td>
+        <td data-label="Active F1">0.55</td>
+        <td data-label="Audit">SMOTE prior shifted 0.50 cutoff (AUC/F1 from w/ LTV report)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### Random Forest confusion matrix &amp; feature breakdown
+
+- **Exact Lomé holdout confusion matrix (`n = 5,749`):** `TP = 3,707`, `FN = 584`, `FP = 499`, `TN = 959`. Class 1 (Churned, `4,291`): `0.88` precision, `0.86` recall, `0.87` F1. Class 0 (Active, `1,458`): `0.62` precision, `0.66` recall, `0.64` F1 (`76.1%` balanced accuracy). Dropping `LifeTimeValue` yielded `81.1%` (`4,664/5,749`, virtually unchanged).
+- **9-feature importance breakdown (`99.9%` total):** E-commerce `49.4%` (`DaysSinceLastCancelledOrder` `19.1%`, `OrderAmountPaid` `16.4%`, `CompletedOrders` `13.9%`); Ride-hailing `35.4%` (`DaysSinceLastTrip` `14.4%`, `TripAmountPaid` `8.5%`, `CompletedTrips` `6.3%`, `CancelledTrips` `6.2%`); Fintech wallet `15.1%` (`WalletAmount` `7.9%`, `DaysSinceLastTopUp` `7.2%`). Cross-vertical signals represent `50.5%` of total weight; same-snapshot `DaysSinceLast*` features represent `40.7%`.
+
+### Production uplift A/B test &amp; MLOps specification (2026 redesign)
+
+- **Eligibility &amp; ROI gate:** Score active e-commerce buyers at `T0` (`>= 1` completed order in prior 30d) using calibrated probabilities trained on the real base rate. Target only segments where expected incremental retention gain exceeds total incentive cost (`incremental_lift * unit_margin > expected_promo_cost`, accounting for vouchers redeemed by users who would have reordered organically).
+- **Randomization:** Stratified by city and prior order frequency tier into **Treatment** (targeted push/voucher tailored to each user's top churn driver) vs **Untouched Control holdout** sized for statistical power.
+- **Primary metric &amp; guardrails:** Primary metric is **incremental 15-day reorder rate and net contribution margin after promo cost** per targeted user. Guardrails track promo burn, organic voucher cannibalization, push opt-out/uninstall rate, and weekly score calibration and feature drift checks.
+- **Privacy boundary:** All warehouse identifiers, project IDs, table schemas, credential paths, and raw user currency amounts remain strictly excluded from this write-up.
+
+</details>

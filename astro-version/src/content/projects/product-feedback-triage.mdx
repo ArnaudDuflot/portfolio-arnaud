@@ -21,7 +21,7 @@ metrics:
     sublabel: "Uncertain cases (Score < 0.60)"
 publishedAt: 2026-11-30
 featured: false
-order: 7
+order: 8
 ---
 
 ## Why I built this
@@ -34,8 +34,9 @@ I built a working prototype (shown in the video above) to test confidence-gated 
 
 ## Product choices that matter
 
-- **Auto-escalate high-confidence critical bugs only.** When a payment or crash issue clears the high-confidence threshold, it bypasses the manual queue, opens an engineering issue right away, locks the state against duplicates, and sends an acknowledgment.
-- **Stop and ask a human when uncertain.** Any message scoring below 0.60 pauses automation and lands in a human review queue instead of guessing, while obvious marketing and low-priority noise archive silently.
+- **Auto-escalate high-confidence critical bugs only.** When a P0 payment or crash issue clears 0.80 confidence, it bypasses the manual queue, opens an engineering issue in Linear right away, locks the state against duplicates, and sends an acknowledgment.
+- **Route standard and mid-confidence items to the normal triage queue.** Messages scoring between 0.60 and 0.79 (and high-confidence P1/P2 items) land in the standard triage board with priority tags and highlighted trigger phrases for regular support or PM handling, without triggering automatic engineering escalation.
+- **Stop and ask a human when uncertain.** Any message scoring below 0.60 pauses automation and lands in an ambiguous human review queue instead of guessing, while obvious P3 marketing and spam archive silently.
 - **Show why a message got its score.** Rather than showing a black-box label, the review board highlights the exact words from the user's message that triggered the score so auditing takes seconds.
 - **Turn human fixes into a test set.** Whenever an operator resolves a borderline case and sends a reply, that verified label is saved into a Golden Dataset to check future prompt updates before shipping them.
 
@@ -51,9 +52,10 @@ This is a working end-to-end R&D prototype (n8n backend plus React review board)
 <summary><strong>The technical architecture</strong></summary>
 
 - **Ingestion & idempotency:** Event-driven pipeline built on `n8n` + a `React` Ops Control Board. Incoming webhooks from Zendesk, App Store reviews, and WhatsApp normalize into one unified schema with deduplication keys to prevent duplicate issue creation.
-- **Confidence thresholds & state locks:**
+- **Confidence thresholds & state locks (all 4 routing bands):**
   - **P0 & score `>= 0.80`:** Benchmarked `< 250ms` ingestion-to-Linear (`ENG-XXXX`) escalation across prototype test runs, paired with a UI escalation state lock and automated priority acknowledgment.
-  - **Score `< 0.60`:** Automated escalation halts and routes the item into the Human-in-the-Loop review queue.
+  - **Score `0.60 to 0.79` (or P1/P2 `>= 0.60`):** Routed to the standard `À traiter` triage queue with priority tags and highlighted trigger phrases for regular PM/support handling (no automatic Linear escalation).
+  - **Score `< 0.60`:** Automated escalation halts and isolates the item in the Ambiguous Human-in-the-Loop review queue.
   - **P3 noise / marketing:** Auto-archived silently with zero user-facing output.
 - **Signal extraction & Golden Dataset:** Each item surfaces the exact lexical triggers extracted from the user's message next to its `0.00 to 1.00` confidence score. On human resolution (*Qualify & Reply*), the board triggers the matching Zendesk macro and logs the verified `(verbatim, label)` pair into a Golden Dataset for regression checks on future prompt updates.
 

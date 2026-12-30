@@ -10,6 +10,7 @@ hero: "/assets/job-harness-architecture.svg"
 images:
   - "/assets/job-harness-interview-proof.png"
   - "/assets/job-harness-proton-digest.png"
+  - "/assets/job-harness-macos-notif.png"
   - "/assets/job-harness-n8n-sourcing-v4.png"
   - "/assets/job-harness-n8n-sync-v4.png"
 stack: ["n8n", "Gemma 4 12B (Local)", "JavaScript", "Raycast + Node.js", "ATS & Tavily APIs", "Gmail + Sheets"]
@@ -24,7 +25,7 @@ metrics:
     value: "12 / 12"
     sublabel: "100% precision & recall (up from 6/12); live batch audited"
 publishedAt: 2026-12-29
-featured: false
+featured: true
 order: 2
 ---
 
@@ -64,7 +65,7 @@ Three realities stay tracked openly:
 
 - **Calibration is not live precision.** On the first unseen 0 EUR batch (85 live postings), Gemma 4 12B found real targets (Modjo Technical PM, Combo AI RevOps, Swan Payment PM, Streem Customer Ops Engineer) plus five unseen false positives: Group Product Manager seniority, Webinar/Renewals/Enablement titles, a 3 to 7 years range, an unrenamed default template, and non-EU remote strings. Each feeds the next code rule and regression test.
 - **Manual Proton replies.** Recruiter emails arriving solely on free Proton stay updated manually.
-- **Cold vs cached runtime.** The cold local run took ~38 minutes before releasing RAM; Day 2 runs are projected at 3 to 7 minutes as the rejection cache absorbs repeats, keeping hosting at 0 EUR and resume data on-device.
+- **Cold vs cached runtime.** The cold local run took ~38 minutes before releasing RAM; Run 2 dropped to 14.3 minutes (-62%) with 124 repeat listings skipped by the 30-day rejection cache and automatic RAM cleanup, keeping hosting at 0 EUR and resume data on-device.
 
 ---
 
@@ -76,12 +77,17 @@ Three realities stay tracked openly:
 - Replaces idle crons with 2 local Webhooks + completion callbacks (lockfile against double-runs, zero HTTP timeout).
 - Exact sequence: checks/starts `n8n` if off -> activates native macOS `caffeinate -i` (prevents sleep even screen-locked) -> starts `Magnitude 0.3.57` and loads `Gemma 4 12B Q4 QAT` (`6.89 GB` disk / `8.4 GB` RAM on Apple M4 24 GB, `~35 s`, model-agnostic OpenAI-compatible API, `0 EUR/token`) -> triggers Sourcing v4-local (`28` nodes) &amp; awaits callback -> verifies model warm -> chains Gmail Sync local (`20` nodes, `3/3` exact in `6.6 s/email`) -> guaranteed `finally` block unloads Gemma, shuts down Magnitude (and n8n if started for the run), and fires native macOS notification (`"RAM libérée"`).
 
+<figure>
+  <img src="/assets/job-harness-macos-notif.png" alt="Native macOS completion notification from run-veille-1clic.mjs reading: Veille & Sync terminés, 0 offre(s), 0 maj Gmail, 124 cachée(s) en 14.3 min. RAM libérée." loading="lazy" decoding="async" />
+  <figcaption>Run 2 measured completion notification: 14.3 minutes (-62% vs the ~38 min cold run), 124 cached skips, zero filler matches, and automatic RAM release at 0 EUR (click image to zoom).</figcaption>
+</figure>
+
 ### Dec 29 KV-cache OOM postmortem &amp; first live 0 EUR run
 
 - **01:55 AM concurrency incident:** First `;job` run revealed n8n `HTTP Request` batching fired 85 items concurrently while item #1 was still running -> local KV-cache OOM (`514 MB required vs 388 MB available`), HTTP 503 on `84/85` jobs.
 - **Both guards verified live:** Fail-loud alert fired (`[ALERTE Sourcing] Panne évaluation IA : 84/85 erreurs`); selective 30-day `Cache Rejets` (Google Sheets tab) stored `47` permanent rejects (`46` dead 404s + `1` screened-out role, Salience Labs) while caching `0` of the `84` transient 503s.
 - **Four-layer hardening:** Replaced HTTP batching with true 1-by-1 sequential loop (`splitInBatches`), short-circuited dead 404/closed pages before Magnitude, trimmed `Gemma 4 12B` context `32K -> 16K` (`4.5x` max `~3,600`-token prompt, relieving unified memory pressure), and moved Google Cloud OAuth from `Testing` (7-day expiry) to `In production`.
-- **02:22 to 03:00 AM clean 0 EUR live run (~38 min, full RAM release):** `275` found -> `89` post-prefilter/dedup (including `54` repeat hits skipped by the `47` active `Cache Rejets` entries across overlapping queries, `100` title excludes, `16` duplicate URLs, plus tracked-row and agency drops) -> `89` opened (cap `150`) -> `85` live reads -> `13` kept, adding `73` permanent rejects to `Cache Rejets` (Day 2 projected at `3 to 7 min`).
+- **02:22 to 03:00 AM clean 0 EUR live run (~38 min, full RAM release) &amp; Run 2 speedup (`14.3 min`):** Run 1 found `275` -> `89` post-prefilter/dedup (including `54` repeat hits skipped by the `47` active `Cache Rejets` entries across overlapping queries, `100` title excludes, `16` duplicate URLs, plus tracked-row and agency drops) -> `89` opened (cap `150`) -> `85` live reads -> `13` kept, adding `73` permanent rejects to `Cache Rejets`. Run 2 (Dec 29 evening) completed in `14.3 min` (`-62%`), skipping `124` cached URLs with `0` filler matches and automatic `"RAM libérée"` cleanup.
 - **Out-of-sample audit (85 unseen live postings):** Real target matches surfaced (`Modjo` Technical PM `95/100`, `Combo` AI RevOps `65 to 80K EUR` `95/100`, `Swan` Payment PM, `Streem` Customer Ops Engineer) alongside 5 unseen false-positive patterns absent from the 30-job Golden Dataset: `Group Product Manager` seniority scope, `Webinar`/`Renewals`/`Enablement` titles, `"3-7 years"` cap format, an unrenamed `"Modèle par défaut"` ATS template, and multi-region non-EU remote `"United States; Canada; Japan; Thailand"`.
 
 ### 30-job Golden Dataset benchmark (Magnitude 0.3.57 on Apple M4, 24 GB)

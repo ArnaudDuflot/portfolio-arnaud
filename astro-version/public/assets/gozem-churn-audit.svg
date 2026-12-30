@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 510" width="860" height="510" role="img" aria-labelledby="gozemAuditTitle gozemAuditDesc">
+  <title id="gozemAuditTitle">Gozem Lomé Churn Benchmark and Cross-Vertical Feature Importance Audit</title>
+  <desc id="gozemAuditDesc">Left panel compares five models evaluated on the same n=5,749 Lome holdout against the 74.6% majority-class baseline, led by Random Forest at 81.2% accuracy and 0.85 AUC while Logistic Regression sits below baseline at 70.4% due to SMOTE prior shift. Right panel shows Random Forest feature importances across 9 variables: 49.4% e-commerce, 35.4% ride-hailing, and 15.1% wallet, with 40.7% tied to same-snapshot recency.</desc>
+
+  <!-- Warm Oat Paper canvas -->
+  <rect width="860" height="510" rx="14" fill="#EAE1CF"/>
+  <rect x="0.75" y="0.75" width="858.5" height="508.5" rx="13.25" fill="none" stroke="#CFC2AA" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="34" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#246342">Lomé stratified holdout (n = 5,749) · 74.6% majority-class baseline</text>
+  <text x="28" y="60" font-family="Georgia, serif" font-size="21" font-weight="500" fill="#173222">Model accuracy vs baseline and cross-vertical signal breakdown</text>
+
+  <!-- ==================== LEFT PANEL: BENCHMARK ==================== -->
+  <rect x="28" y="78" width="396" height="346" rx="10" fill="#F3ECE0" stroke="#CFC2AA" stroke-width="1.2"/>
+  <text x="44" y="104" font-family="Inter, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#246342">Lomé holdout accuracy (same n = 5,749 split)</text>
+
+  <!-- Scale ticks (50% to 90%: x=150 to x=318, 4.2px per 1%) -->
+  <g font-family="Inter, -apple-system, sans-serif" font-size="10.5" fill="#48574E">
+    <text x="150" y="128" text-anchor="middle">50%</text>
+    <text x="192" y="128" text-anchor="middle">60%</text>
+    <text x="234" y="128" text-anchor="middle">70%</text>
+    <text x="276" y="128" text-anchor="middle">80%</text>
+    <text x="318" y="128" text-anchor="middle">90%</text>
+  </g>
+  <line x1="150" y1="135" x2="318" y2="135" stroke="#CFC2AA" stroke-width="1"/>
+
+  <!-- Vertical dashed line for 74.6% majority baseline: x = 150 + 24.6 * 4.2 = 253.3 -->
+  <line x1="253.3" y1="135" x2="253.3" y2="306" stroke="#9A7228" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="253.3" y="321" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#735012">74.6% majority baseline</text>
+
+  <!-- Bar 1: Random Forest 81.2% (w = 31.2 * 4.2 = 131.0) -->
+  <g font-family="Inter, -apple-system, sans-serif">
+    <text x="44" y="160" font-size="12" font-weight="600" fill="#173222">Random Forest</text>
+    <rect x="150" y="146" width="131.0" height="20" rx="4" fill="#1B4D32"/>
+    <text x="287" y="160" font-size="11.5" font-weight="600" fill="#173222">81.2% · 0.85 AUC</text>
+  </g>
+
+  <!-- Bar 2: Decision Tree tuned 79.8% (w = 29.8 * 4.2 = 125.2) -->
+  <g font-family="Inter, -apple-system, sans-serif">
+    <text x="44" y="193" font-size="12" font-weight="500" fill="#173222">Decision Tree</text>
+    <text x="44" y="206" font-size="10" fill="#48574E">GridSearchCV</text>
+    <rect x="150" y="182" width="125.2" height="20" rx="4" fill="#246342"/>
+    <text x="281" y="196" font-size="11.5" font-weight="600" fill="#173222">79.8% (+4.9 pp)</text>
+  </g>
+
+  <!-- Bar 3: SVM poly 75.8% (w = 25.8 * 4.2 = 108.4) -->
+  <g font-family="Inter, -apple-system, sans-serif">
+    <text x="44" y="232" font-size="12" fill="#173222">SVM (poly d=3)</text>
+    <rect x="150" y="218" width="108.4" height="20" rx="4" fill="#48574E"/>
+    <text x="264" y="232" font-size="11.5" fill="#37483E">75.8%</text>
+  </g>
+
+  <!-- Bar 4: Decision Tree base 74.9% (w = 24.9 * 4.2 = 104.6) -->
+  <g font-family="Inter, -apple-system, sans-serif">
+    <text x="44" y="264" font-size="12" fill="#173222">Decision Tree</text>
+    <text x="44" y="276" font-size="10" fill="#48574E">Default</text>
+    <rect x="150" y="253" width="104.6" height="20" rx="4" fill="#48574E"/>
+    <text x="260" y="267" font-size="11.5" fill="#37483E">74.9%</text>
+  </g>
+
+  <!-- Bar 5: Logistic Regression 70.4% (w = 20.4 * 4.2 = 85.7) -->
+  <g font-family="Inter, -apple-system, sans-serif">
+    <text x="44" y="298" font-size="12" font-weight="500" fill="#735012">Logistic Reg.</text>
+    <rect x="150" y="285" width="85.7" height="20" rx="4" fill="#9A7228"/>
+    <text x="260" y="299" font-size="11.5" font-weight="600" fill="#735012">70.4% · 0.78 AUC</text>
+  </g>
+
+  <!-- Left panel audit note -->
+  <rect x="44" y="334" width="364" height="76" rx="7" fill="#EAE1CF" stroke="#CFC2AA" stroke-width="1"/>
+  <text x="56" y="352" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#735012">Why LogReg sits below baseline:</text>
+  <text x="56" y="368" font-family="Inter, -apple-system, sans-serif" font-size="11" fill="#37483E">SMOTE 50/50 prior shifted the default 0.50 cutoff.</text>
+  <text x="56" y="385" font-family="Inter, -apple-system, sans-serif" font-size="10.5" fill="#48574E">Excluded (separate 51.9K extract, 90.7%): LDA 83.2%,</text>
+  <text x="56" y="399" font-family="Inter, -apple-system, sans-serif" font-size="10.5" fill="#48574E">Keras ANN 78.6%. Linear Keras SVM collapsed: 48.2%.</text>
+
+  <!-- ==================== RIGHT PANEL: FEATURE IMPORTANCES ==================== -->
+  <rect x="436" y="78" width="396" height="346" rx="10" fill="#F3ECE0" stroke="#CFC2AA" stroke-width="1.2"/>
+  <text x="452" y="104" font-family="Inter, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#246342">Random Forest feature importance (9 inputs)</text>
+
+  <!-- Vertical legend -->
+  <g font-family="Inter, -apple-system, sans-serif" font-size="10.5">
+    <rect x="452" y="117" width="10" height="10" rx="2" fill="#246342"/>
+    <text x="467" y="126" fill="#173222" font-weight="500">E-com (49.4%)</text>
+
+    <rect x="562" y="117" width="10" height="10" rx="2" fill="#9A7228"/>
+    <text x="577" y="126" fill="#735012" font-weight="500">Rides (35.4%)</text>
+
+    <rect x="672" y="117" width="10" height="10" rx="2" fill="#48574E"/>
+    <text x="687" y="126" fill="#37483E" font-weight="500">Wallet (15.1%)</text>
+  </g>
+  <line x1="452" y1="135" x2="816" y2="135" stroke="#CFC2AA" stroke-width="1"/>
+
+  <!-- 9 Feature Bars (x_bar=624, scale 7.6px per 1%, max 19.1% = 145.2px -> x=769.2, label at x=776) -->
+  <g font-family="Inter, -apple-system, sans-serif" font-size="11.5">
+    <!-- 1 -->
+    <text x="452" y="159" font-weight="600" fill="#173222">DaysSinceLastCancelled *</text>
+    <rect x="624" y="147" width="145.2" height="15" rx="3" fill="#246342"/>
+    <text x="776" y="159" font-weight="600" fill="#173222">19.1%</text>
+
+    <!-- 2 -->
+    <text x="452" y="185" fill="#173222">OrderAmountPaid</text>
+    <rect x="624" y="173" width="124.6" height="15" rx="3" fill="#246342"/>
+    <text x="756" y="185" fill="#37483E">16.4%</text>
+
+    <!-- 3 -->
+    <text x="452" y="211" font-weight="600" fill="#735012">DaysSinceLastTrip *</text>
+    <rect x="624" y="199" width="109.4" height="15" rx="3" fill="#9A7228"/>
+    <text x="741" y="211" font-weight="600" fill="#735012">14.4%</text>
+
+    <!-- 4 -->
+    <text x="452" y="237" fill="#173222">CompletedOrders</text>
+    <rect x="624" y="225" width="105.6" height="15" rx="3" fill="#246342"/>
+    <text x="737" y="237" fill="#37483E">13.9%</text>
+
+    <!-- 5 -->
+    <text x="452" y="263" fill="#173222">TripAmountPaid</text>
+    <rect x="624" y="251" width="64.6" height="15" rx="3" fill="#9A7228"/>
+    <text x="696" y="263" fill="#37483E">8.5%</text>
+
+    <!-- 6 -->
+    <text x="452" y="289" fill="#173222">WalletAmount</text>
+    <rect x="624" y="277" width="60.0" height="15" rx="3" fill="#48574E"/>
+    <text x="691" y="289" fill="#37483E">7.9%</text>
+
+    <!-- 7 -->
+    <text x="452" y="315" font-weight="600" fill="#37483E">DaysSinceLastTopUp *</text>
+    <rect x="624" y="303" width="54.7" height="15" rx="3" fill="#48574E"/>
+    <text x="686" y="315" font-weight="600" fill="#37483E">7.2%</text>
+
+    <!-- 8 -->
+    <text x="452" y="341" fill="#173222">CompletedTrips</text>
+    <rect x="624" y="329" width="47.9" height="15" rx="3" fill="#9A7228"/>
+    <text x="679" y="341" fill="#37483E">6.3%</text>
+
+    <!-- 9 -->
+    <text x="452" y="367" fill="#173222">CancelledTrips</text>
+    <rect x="624" y="355" width="47.1" height="15" rx="3" fill="#9A7228"/>
+    <text x="678" y="367" fill="#37483E">6.2%</text>
+  </g>
+
+  <!-- Right panel audit note -->
+  <rect x="452" y="381" width="364" height="31" rx="6" fill="#EAE1CF" stroke="#CFC2AA" stroke-width="1"/>
+  <text x="462" y="400" font-family="Inter, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#735012">* Same-snapshot recency (40.7%) + 0-fill NaNs: primary T0 fix.</text>
+
+  <!-- ==================== BOTTOM BAR ==================== -->
+  <rect x="28" y="438" width="804" height="56" rx="10" fill="#173222"/>
+  <text x="46" y="460" font-family="Inter, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#DFD4BF">Key forensic findings</text>
+  <text x="46" y="481" font-family="Inter, -apple-system, sans-serif" font-size="12.5" fill="#F7F4EC">Rides + wallet = 50.5% of RF weight  |  RF train 0.99 &amp; leaked CV 85.5% vs real test 81.2% (active F1: 0.64)</text>
+</svg>

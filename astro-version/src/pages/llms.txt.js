@@ -24,7 +24,7 @@ Base URL: ${baseUrl}/
 - Availability: Full-time (Paris or remote) and International Contractor (EU and US)
 - Location & Timezone: Paris, France (CET/CEST, daily overlap with US East Coast)
 - Languages: English (working language), French (native)
-- Core Stack: n8n, Node.js, Python, JavaScript/TypeScript, Next.js, React, MongoDB, Anthropic Claude API, Google Gemini API, DeepL API, Zendesk API, RevenueCat, Linear, Google Sheets
+- Core Stack: n8n, Node.js, Python, SQL, Google BigQuery, scikit-learn, Giskard, JavaScript/TypeScript, Next.js, React, MongoDB, Anthropic Claude API, Google Gemini API, DeepL API, Zendesk API, RevenueCat, Linear, Google Sheets
 - Email: duflot.arnaud@proton.me
 - LinkedIn: https://www.linkedin.com/in/arnaudduflot/
 - X (Twitter): https://x.com/arnaud_duflot

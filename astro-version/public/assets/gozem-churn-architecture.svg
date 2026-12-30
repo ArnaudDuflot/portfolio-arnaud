@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" role="img" aria-labelledby="gozemArchTitle gozemArchDesc">
+  <title id="gozemArchTitle">Gozem Churn Prototype (2023) to Production Spec (2026)</title>
+  <desc id="gozemArchDesc">Four-column visual comparing the 2023 Gozem R&amp;D churn prototype (901K BigQuery rows, 28.7K Lome buyers, Random Forest 0.85 AUC) against the four clear production upgrades required before live CRM rollout: point-in-time feature freeze, future-month validation without SMOTE distortion, calibrated ROI thresholds with a control-group A/B test, and scheduled CRM scoring with per-user reasons and drift alerts.</desc>
+
+  <defs>
+    <marker id="arrowDown" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#246342"/>
+    </marker>
+  </defs>
+
+  <!-- Warm Oat Paper canvas -->
+  <rect width="1280" height="800" fill="#EFE8DA"/>
+
+  <!-- Clean Header -->
+  <text x="56" y="72" font-family="Georgia, serif" font-size="25" font-weight="500" fill="#173222" letter-spacing="-0.3">Gozem Churn Prototype (2023) -&gt; Production Spec (2026)</text>
+  <text x="56" y="106" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="400" fill="#37483E">Four concrete fixes to take a 2023 internal R&amp;D feasibility study into a live CRM retention pipeline.</text>
+
+  <!-- Legend (clean, aligned right within x <= 1224) -->
+  <rect x="920" y="54" width="12" height="12" rx="3" fill="#FAF2DF" stroke="#9A7228" stroke-width="1.5"/>
+  <text x="940" y="65" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="500" fill="#735012">2023 Prototype</text>
+
+  <rect x="1076" y="54" width="12" height="12" rx="3" fill="#E8EFE9" stroke="#1B4D32" stroke-width="1.5"/>
+  <text x="1096" y="65" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="500" fill="#1B4D32">2026 Prod Fix</text>
+
+  <!-- ==================== 4 CLEAN VERTICAL COLUMNS ==================== -->
+
+  <!-- Column 1: Time & Data -->
+  <text x="56" y="156" font-family="Georgia, serif" font-size="20" font-weight="500" fill="#173222">1. Time &amp; Data</text>
+
+  <rect x="56" y="174" width="265" height="184" rx="14" fill="#FAF2DF" stroke="#9A7228" stroke-width="1.5"/>
+  <text x="78" y="206" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#735012">2023 PROTOTYPE</text>
+  <text x="78" y="246" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#2B2118">Recency measured on</text>
+  <text x="78" y="268" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#2B2118">the same day as churn.</text>
+  <text x="78" y="308" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#735012">Missing cancels filled</text>
+  <text x="78" y="330" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#735012">as 0 (same as today).</text>
+
+  <line x1="188.5" y1="358" x2="188.5" y2="404" stroke="#246342" stroke-width="2" marker-end="url(#arrowDown)"/>
+
+  <rect x="56" y="414" width="265" height="206" rx="14" fill="#E8EFE9" stroke="#1B4D32" stroke-width="1.75"/>
+  <text x="78" y="446" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1B4D32">2026 PROD FIX</text>
+  <text x="78" y="486" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#173222">Freeze data at date T0</text>
+  <text x="78" y="512" font-family="Inter, system-ui, sans-serif" font-size="14.5" fill="#2A4434">Score active buyers only</text>
+  <text x="78" y="546" font-family="Inter, system-ui, sans-serif" font-size="14.5" fill="#2A4434">Predict next 15 days</text>
+  <text x="78" y="580" font-family="Inter, system-ui, sans-serif" font-size="14.5" fill="#2A4434">Keep missing values</text>
+  <text x="78" y="600" font-family="Inter, system-ui, sans-serif" font-size="14.5" fill="#2A4434">separate from 0</text>
+
+  <!-- Column 2: Train vs Test -->
+  <text x="357" y="156" font-family="Georgia, serif" font-size="20" font-weight="500" fill="#173222">2. Train vs Test</text>
+
+  <rect x="357" y="174" width="265" height="184" rx="14" fill="#FAF2DF" stroke="#9A7228" stroke-width="1.5"/>
+  <text x="379" y="206" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#735012">2023 PROTOTYPE</text>
+  <text x="379" y="246" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#2B2118">RF overfit: 0.99 train</text>
+  <text x="379" y="268" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#2B2118">vs 81.2% test (0.64 F1).</text>
+  <text x="379" y="308" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#735012">Cross-validation ran</text>
+  <text x="379" y="330" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#735012">after SMOTE (85.5%).</text>
+
+  <line x1="489.5" y1="358" x2="489.5" y2="404" stroke="#246342" stroke-width="2" marker-end="url(#arrowDown)"/>
+
+  <rect x="357" y="414" width="265" height="206" rx="14" fill="#E8EFE9" stroke="#1B4D32" stroke-width="1.75"/>
+  <text x="379" y="446" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1B4D32">2026 PROD FIX</text>
+  <text x="379" y="486" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#173222">Test on future months</text>
+  <text x="379" y="512" font-family="Inter, system-ui, sans-serif" font-size="14.5" fill="#2A4434">Drop SMOTE; train on</text>
+  <text x="379" y="532" font-family="Inter, system-ui, sans-serif" font-size="14.5" fill="#2A4434">the real churn rate</text>
+  <text x="379" y="566" font-family="Inter, system-ui, sans-serif" font-size="14.5" fill="#2A4434">Cap tree depth via</text>
+  <text x="379" y="586" font-family="Inter, system-ui, sans-serif" font-size="14.5" fill="#2A4434">LightGBM or CatBoost</text>
+
+  <!-- Column 3: ROI & A/B Test -->
+  <text x="658" y="156" font-family="Georgia, serif" font-size="20" font-weight="500" fill="#173222">3. ROI &amp; A/B Test</text>
+
+  <rect x="658" y="174" width="265" height="184" rx="14" fill="#FAF2DF" stroke="#9A7228" stroke-width="1.5"/>
+  <text x="680" y="206" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#735012">2023 PROTOTYPE</text>
+  <text x="680" y="246" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#2B2118">50/50 resampling</text>
+  <text x="680" y="268" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#2B2118">skewed risk scores.</text>
+  <text x="680" y="308" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#735012">No promo cost cutoff</text>
+  <text x="680" y="330" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#735012">or control group test.</text>
+
+  <line x1="790.5" y1="358" x2="790.5" y2="404" stroke="#246342" stroke-width="2" marker-end="url(#arrowDown)"/>
+
+  <rect x="658" y="414" width="265" height="206" rx="14" fill="#E8EFE9" stroke="#1B4D32" stroke-width="1.75"/>
+  <text x="680" y="446" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1B4D32">2026 PROD FIX</text>
+  <text x="680" y="486" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#173222">Prove real net lift</text>
+  <text x="680" y="512" font-family="Inter, system-ui, sans-serif" font-size="14.5" fill="#2A4434">Calibrate risk scores</text>
+  <text x="680" y="546" font-family="Inter, system-ui, sans-serif" font-size="14.5" fill="#2A4434">Gate vouchers when</text>
+  <text x="680" y="566" font-family="Inter, system-ui, sans-serif" font-size="14.5" fill="#2A4434">saved margin &gt; cost</text>
+  <text x="680" y="600" font-family="Inter, system-ui, sans-serif" font-size="14.5" fill="#2A4434">Holdout A/B control</text>
+
+  <!-- Column 4: Live CRM Ops -->
+  <text x="959" y="156" font-family="Georgia, serif" font-size="20" font-weight="500" fill="#173222">4. Live CRM Ops</text>
+
+  <rect x="959" y="174" width="265" height="184" rx="14" fill="#FAF2DF" stroke="#9A7228" stroke-width="1.5"/>
+  <text x="981" y="206" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#735012">2023 PROTOTYPE</text>
+  <text x="981" y="246" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#2B2118">Manual Colab notebook</text>
+  <text x="981" y="268" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#2B2118">with global weights only.</text>
+  <text x="981" y="308" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#735012">Early Giskard scan &amp;</text>
+  <text x="981" y="330" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#735012">Streamlit UI explored.</text>
+
+  <line x1="1091.5" y1="358" x2="1091.5" y2="404" stroke="#246342" stroke-width="2" marker-end="url(#arrowDown)"/>
+
+  <rect x="959" y="414" width="265" height="206" rx="14" fill="#E8EFE9" stroke="#1B4D32" stroke-width="1.75"/>
+  <text x="981" y="446" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1B4D32">2026 PROD FIX</text>
+  <text x="981" y="486" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#173222">Automated CRM sync</text>
+  <text x="981" y="512" font-family="Inter, system-ui, sans-serif" font-size="14.5" fill="#2A4434">Nightly batch scoring</text>
+  <text x="981" y="546" font-family="Inter, system-ui, sans-serif" font-size="14.5" fill="#2A4434">Top churn reason per</text>
+  <text x="981" y="566" font-family="Inter, system-ui, sans-serif" font-size="14.5" fill="#2A4434">user to tailor offers</text>
+  <text x="981" y="600" font-family="Inter, system-ui, sans-serif" font-size="14.5" fill="#2A4434">Weekly drift alerts</text>
+
+  <!-- ==================== CLEAN BOTTOM SUMMARY STRIP ==================== -->
+  <rect x="56" y="662" width="1168" height="82" rx="14" fill="#173222"/>
+  <text x="84" y="695" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#DFD4BF">Verified 2023 warehouse baseline</text>
+  <text x="84" y="724" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#F7F4EC">901,413 BigQuery rows  -&gt;  28,741 Lomé buyers  -&gt;  Random Forest 0.85 AUC / 0.87 churn F1  |  50.5% rides + wallet signal</text>
+</svg>
