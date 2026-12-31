@@ -34,7 +34,7 @@ Rebuilding the French catalog manually inside the Partner Portal ran into three 
 
 - **You cannot machine-translate Scripture.** Every cited Bible verse had to stay untouched during translation and be swapped with the official licensed version for each language (NIV for English, HSV for Dutch, NVI for Spanish).
 - **Every plan carries heavy formatting work.** Each plan spans 3 to 10 devotional days, a separate references panel, narration voice settings, and two branded cover images.
-- **The Partner Portal has no public API.** I mapped its private endpoints and image upload flow directly from live browser traffic.
+- **The Partner Portal had no built-in bulk import.** I automated HelloBible's authorized partner workflows, reference syncing, and cover uploads end to end.
 
 I validated the logic in n8n first, then rebuilt the pipeline as standalone Node.js scripts for local caching, strict formatting control, and previewable batch fixes.
 
@@ -79,7 +79,7 @@ Automating generation was the right call, but V1 submitted bulk volume before lo
 <summary><strong>The technical architecture</strong></summary>
 
 - **Runtime & origin:** Validated first as an n8n POC (`workflow-translate-plan.json`, 20 nodes with `VPHOLDER0`; `workflow-batch.json`, 15 nodes), then rebuilt as standalone Node.js ES modules (74 scripts, 6,311 lines) for deterministic HTML control, disk caching, and `--dry-run` / `--apply` batch fixes.
-- **Reverse-engineered Portal API:** Mapped `planportal.youversionapi.com/4.0` (`x-partnerportal-token`) from live browser traffic: plan/day endpoints, separate `references` panel sync, Polly narration IDs (`EN-US=148`, `NL=182`, `ES=null`), localized links (`youversion-{en,nl,es}.hellobible.app`, `hellobible.ai`, `bit.ly`), and the 3-step S3 upload (`pp-api.youversion.com/attachments/new` -> HTTP 201 XML `<Location>` -> attachment register -> plan `PATCH`).
+- **Authorized Partner Portal automation:** Automated HelloBible's authenticated Partner Portal endpoints (plan/day payloads, separate `references` panel sync, Polly narration IDs `EN-US=148`, `NL=182`, `ES=null`, localized links, and the 3-step cover upload flow).
 - **Scripture protection & caching:** Strips `P.S.` footers, 5-star prompts, and `Conseil` headings, then wraps 3 ordered HTML verse patterns in `<x id="VERSEPLACEHOLDER0"></x>`. Translates via DeepL Pro (chosen over LLMs for native `tag_handling: 'html'`, `ignore_tags: ['x']`, and bulk cost; 1,260 MD5-cached entries, ~1.71M source chars), maps 66 French books to USFM, fetches Bible.com verses (`NIV=111`, `HSV=1990`, `NVI=128`; 403 cached), and restores them.
 - **Media & state:** 30 ordered Pexels theme regexes (97 cached photos in `data/plan-images.json`) feed Canvas/Cairo with embedded Playfair Display TTF (1440x810 and 320x320 PNGs, 3-tier font downsizing for long titles). State lives in `data/progress.json`, `data/corrected-plans.json` (`protected_published`: 14 EN), and `data/plan-status-history.json`.
 - **Remediation & `audit-final.js`:** Targeted `fix-*.js` scripts (`category1`, `category2`, `paraphrases`, `verse-blocks`, `french-verses` for unaccented `isFrench()` misses, `multiblock-days` for `.find()` truncation) patched 80 non-protected EN plans. `audit-final.js` enforces 5 invariants: (A) no `(Ref NIV)` outside verse blocks, (B) no modern author attributions, (C) no `NIV` suffix inside refs, (D) no duplicate verse blocks per day, (E) no unclosed `<p>` tags.

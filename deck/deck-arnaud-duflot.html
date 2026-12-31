@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Arnaud Duflot - Executive Portfolio Deck (2027)</title>
+  <style>
+    @page {
+      size: 13.333in 7.5in;
+      margin: 0;
+    }
+
+    :root {
+      --bg: #EFE8DA;
+      --surface: #F7F3EA;
+      --surface-tint: #E8EFE9;
+      --bg-deep: #E5DAC6;
+      --border: #CFC2AA;
+      --border-strong: #B6A78C;
+      --text: #173222;
+      --text-muted: #37483E;
+      --text-faint: #48574E;
+      --accent: #246342;
+      --accent-bright: #1B4D32;
+      --accent-soft: #E2ECE5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .slide {
+      width: 13.333in;
+      height: 7.5in;
+      padding: 0.56in 0.72in 0.44in 0.72in;
+      background: var(--bg);
+      position: relative;
+      page-break-after: always;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide:last-child {
+      page-break-after: auto;
+    }
+
+    /* Typography */
+    .eyebrow {
+      font-size: 11pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 40pt;
+      font-weight: 500;
+      line-height: 1.07;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 27pt;
+      font-weight: 500;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16.5pt;
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .accent {
+      color: var(--accent);
+    }
+
+    .lead {
+      font-size: 13.5pt;
+      line-height: 1.48;
+      color: var(--text-muted);
+      max-width: 10.6in;
+    }
+
+    /* Footer */
+    .slide__footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9.5pt;
+      color: var(--text-faint);
+    }
+
+    .slide__footer a {
+      color: var(--accent-bright);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Common components */
+    .card {
+      background: var(--surface);
+      border: 1.25px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+
+    .card--accent {
+      background: var(--surface-tint);
+      border: 1.5px solid var(--accent);
+    }
+
+    .card--green-border {
+      background: var(--surface);
+      border: 1.5px solid var(--accent);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 10pt;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .pill--accent {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-bright);
+    }
+
+    .kpi-num {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 32pt;
+      font-weight: 500;
+      color: var(--accent-bright);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-label {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 6px;
+    }
+
+    .kpi-sub {
+      font-size: 9.5pt;
+      color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    ul.clean {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    ul.clean li {
+      font-size: 11.2pt;
+      line-height: 1.42;
+      color: var(--text-muted);
+      padding-left: 16px;
+      position: relative;
+    }
+
+    ul.clean li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      position: absolute;
+      left: 0;
+      top: 7px;
+    }
+
+    ul.clean li strong {
+      color: var(--text);
+    }
+
+    /* Tables */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.2pt;
+    }
+
+    table.data-table th {
+      text-align: left;
+      padding: 8px 10px;
+      font-size: 9pt;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-faint);
+      border-bottom: 1.5px solid var(--border-strong);
+    }
+
+    table.data-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    table.data-table tr.row-win td {
+      background: var(--surface-tint);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Slide 1 Cover */
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1fr 2.95in;
+      gap: 0.6in;
+      align-items: center;
+      flex: 1;
+    }
+
+    .cover-photo {
+      width: 2.95in;
+      height: 3.7in;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 16px;
+      border: 1.5px solid var(--border-strong);
+      box-shadow: 0 12px 28px rgba(23, 50, 34, 0.12);
+    }
+
+    /* Flow steps */
+    .flow-row {
+      display: grid;
+      grid-template-columns: 1fr 24px 1fr 24px 1fr 24px 1fr;
+      align-items: stretch;
+      gap: 6px;
+      margin-top: 16px;
+    }
+
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18pt;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .flow-3 {
+      display: grid;
+      grid-template-columns: 1fr 28px 1fr 28px 1fr;
+      align-items: stretch;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .step-num {
+      font-size: 9.5pt;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .step-rule {
+      height: 1px;
+      background: var(--border);
+      margin: 10px 0 12px 0;
+    }
+
+    .item-block {
+      margin-bottom: 10px;
+    }
+
+    .item-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .item-title {
+      font-size: 10.8pt;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .item-desc {
+      font-size: 9.8pt;
+      color: var(--text-muted);
+      line-height: 1.32;
+      margin-top: 2px;
+    }
+
+    .bottom-strip {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1.25px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .strip-tag {
+      font-size: 9pt;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+      background: var(--accent-soft);
+      padding: 5px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .strip-text {
+      font-size: 11pt;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    /* Timeline rows on Slide 2 */
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 2.55in 1fr;
+      gap: 18px;
+      padding: 8.5px 14px;
+      background: var(--surface);
+      border: 1.25px solid var(--border);
+      border-radius: 10px;
+      align-items: center;
+    }
+
+    .timeline-row--lead {
+      background: var(--surface-tint);
+      border-color: var(--accent);
+    }
+
+    .role-name {
+      font-size: 10.8pt;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .role-dates {
+      font-size: 8.8pt;
+      font-weight: 600;
+      color: var(--accent-bright);
+      margin-top: 2px;
+    }
+
+    .role-summary {
+      font-size: 9.8pt;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .edu-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 14px;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 9.4pt;
+      color: var(--text);
+    }
+
+    .role-summary strong {
+      color: var(--text);
+    }
+
+    /* Bands visual on Slide 8 */
+    .band-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 10pt;
+      margin-bottom: 8px;
+    }
+
+    .band-row--alert {
+      background: var(--surface-tint);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Slide 10 dark forest accent card */
+    .cta-panel {
+      background: var(--text);
+      color: var(--surface);
+      border-radius: 18px;
+      padding: 40px 44px;
+      margin-top: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cta-panel h1 {
+      color: var(--surface);
+      font-size: 38pt;
+    }
+
+    .cta-panel .cta-sub {
+      font-size: 14pt;
+      color: #D2DFD6;
+      margin-top: 14px;
+      line-height: 1.48;
+      max-width: 9.2in;
+    }
+
+    .cta-links {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .cta-link-box {
+      background: rgba(247, 243, 234, 0.09);
+      border: 1px solid rgba(247, 243, 234, 0.25);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .cta-link-label {
+      font-size: 8.8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #A9C4B3;
+      font-weight: 700;
+    }
+
+    .cta-link-val {
+      font-size: 10.8pt;
+      color: #F7F3EA;
+      font-weight: 600;
+      margin-top: 4px;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SLIDE 1: COVER -->
+  <section class="slide">
+    <div class="cover-grid">
+      <div>
+        <div class="eyebrow">Arnaud Duflot · Portfolio Deck (2027)</div>
+        <h1>
+          I take <span class="accent">50-minute manual processes</span> and turn them into one-command pipelines.
+        </h1>
+        <p class="lead" style="margin-top: 18px;">
+          <strong>AI Product Manager, AI Product Builder &amp; Product Operations.</strong> Product Builder &amp; Founding Product Ops inside the 5-person core team at HelloBible (OpenAI consumer app: voice AI, memory chat, camera vision; &lt;2K to 10K+ peak DAU, 45K MAU). I combine BigQuery SQL analytics, production AI workflows, and deterministic evaluation systems.
+        </p>
+        <div class="pill-row" style="margin-top: 24px;">
+          <span class="pill pill--accent">HelloBible AI-Native · 45K MAU</span>
+          <span class="pill">901,413 BigQuery User Records</span>
+          <span class="pill">Local LLM Eval Harness ($0/tok)</span>
+          <span class="pill">Paris · Remote EU/US · Switzerland</span>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end;">
+        <img src="../astro-version/public/assets/arnaud-duflot.jpg" alt="Arnaud Duflot" class="cover-photo" />
+      </div>
+    </div>
+    <footer class="slide__footer">
+      <span><a href="https://arnaudduflot.com/">https://arnaudduflot.com/</a> · duflot.arnaud@proton.me · linkedin.com/in/arnaudduflot</span>
+      <span>01 / 10</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 2: EXECUTIVE SNAPSHOT -->
+  <section class="slide">
+    <div class="eyebrow">Background &amp; Track Record</div>
+    <h2>Product ownership, AI systems, and quantitative data fluency</h2>
+
+    <div style="display:flex; flex-direction:column; gap:8px; margin-top: 8px;">
+      <div class="timeline-row">
+        <div>
+          <div class="role-name">Independent AI Product Builder</div>
+          <div class="role-dates">Aug 2026 to Present · Paris</div>
+        </div>
+        <div class="role-summary">
+          <strong>Local LLM Eval Harness &amp; 0-to-1 Builds.</strong> Shipped a local Gemma 4 12B sourcing &amp; Gmail sync harness ($0/tok, 48 n8n nodes, 30-job Golden Set + 85 unseen audit), solo multi-tenant MVP BienVu (Next.js 16 + MongoDB), a 4-band confidence triage prototype, and the 2026 Gozem production ML post-mortem.
+        </div>
+      </div>
+
+      <div class="timeline-row timeline-row--lead">
+        <div>
+          <div class="role-name">HelloBible (Core Team of 5)</div>
+          <div class="role-dates">Feb 2025 to Jul 2026 · Paris</div>
+        </div>
+        <div class="role-summary">
+          <strong>AI Product Builder &amp; Founding Product Ops.</strong> OpenAI-powered consumer mobile app across 20+ services (voice AI, stateful memory chat, camera vision; &lt;2K to 10K+ peak DAU, 45K MAU, &gt;50% WAU/MAU, ~20% W5). Owned multimodal pre-release QA (~75 builds), paywall margin checks, localization &amp; VoC pipelines, Zendesk support ops, and weekly KPIs.
+        </div>
+      </div>
+
+      <div class="timeline-row">
+        <div>
+          <div class="role-name">Broke &amp; Abroad</div>
+          <div class="role-dates">Mar to Sep 2024 · Paris</div>
+        </div>
+        <div class="role-summary">
+          <strong>Founding Product Manager &amp; Chief of Staff.</strong> Consumer travel-tech startup reporting to CEO. Led daily sprints for 5 hybrid engineers, authored the full product test plan, scoped AI chatbot architecture, and tracked GA &amp; Stripe checkout funnels to resolve drop-offs.
+        </div>
+      </div>
+
+      <div class="timeline-row">
+        <div>
+          <div class="role-name">Gozem (Super-App)</div>
+          <div class="role-dates">May to Jul 2023 · Cotonou</div>
+        </div>
+        <div class="role-summary">
+          <strong>Data Scientist Intern (Central Data Team).</strong> Queried 901,413 user records in Google BigQuery (SQL) into a 28,741-buyer cohort; benchmarked 6 Python ML churn models (0.85 AUC / 0.87 F1 Random Forest) and ran Giskard model quality checks.
+        </div>
+      </div>
+
+      <div class="edu-strip">
+        <span><strong>Education:</strong> MSc in Financial Data Intelligence (2023) &amp; Grande &Eacute;cole Master in Management (2022) · Rennes School of Business</span>
+        <span style="color: var(--accent-bright); font-weight: 600;">CPGE ECE (2020)</span>
+      </div>
+    </div>
+
+    <div class="grid-4" style="margin-top: 12px;">
+      <div class="card" style="padding: 13px 16px;">
+        <div class="kpi-num" style="font-size: 26pt;">~75</div>
+        <div class="kpi-label">Weekly builds gated</div>
+        <div class="kpi-sub">Pre-release QA across 20+ OpenAI services</div>
+      </div>
+      <div class="card" style="padding: 13px 16px;">
+        <div class="kpi-num" style="font-size: 26pt;">-98%</div>
+        <div class="kpi-label">Localization turnaround</div>
+        <div class="kpi-sub">192 plans generated (~50 min to ~1 min/plan)</div>
+      </div>
+      <div class="card" style="padding: 13px 16px;">
+        <div class="kpi-num" style="font-size: 26pt;">2,020</div>
+        <div class="kpi-label">Verbatims classified</div>
+        <div class="kpi-sub">4 channels, 27 themes (~$2 API batch cost)</div>
+      </div>
+      <div class="card" style="padding: 13px 16px;">
+        <div class="kpi-num" style="font-size: 26pt;">901K</div>
+        <div class="kpi-label">BigQuery user records</div>
+        <div class="kpi-sub">6 Python ML churn models + 2026 audit</div>
+      </div>
+    </div>
+
+    <footer class="slide__footer">
+      <span>Full architecture diagrams &amp; case studies: <a href="https://arnaudduflot.com/">https://arnaudduflot.com/</a></span>
+      <span>02 / 10</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 3: CASE 1 HELLOBIBLE AI PRODUCT OPS -->
+  <section class="slide">
+    <div class="eyebrow">Case Study 01 · HelloBible (45K MAU AI-Native Mobile App)</div>
+    <h2>HelloBible AI Product Ops: Voice, Memory, Vision &amp; Paywall Margin</h2>
+    <p class="lead">
+      Owned the pre-release quality, prompt governance, and API margin gate across ~75 weekly builds and 20+ OpenAI services before founder sign-off.
+    </p>
+
+    <div class="flow-row" style="flex:1;">
+      <div class="card">
+        <div class="step-num">01 · Back-Office</div>
+        <h3>Pre-Prod &amp; Prompt Ops</h3>
+        <div class="step-rule"></div>
+        <div class="item-block">
+          <div class="item-title">Model &amp; voice toggles</div>
+          <div class="item-desc">Per-service staging switches for active LLM and voice flags.</div>
+        </div>
+        <div class="item-block">
+          <div class="item-title">Prompt rollbacks</div>
+          <div class="item-desc">Archive prior working snapshot before every edit for instant rollback.</div>
+        </div>
+        <div class="item-block">
+          <div class="item-title">Tone guardrails</div>
+          <div class="item-desc">Negative constraints, persona calibration, and tone reviews.</div>
+        </div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+
+      <div class="card card--green-border">
+        <div class="step-num">02 · Multimodal QA</div>
+        <h3>Voice, Memory &amp; Camera</h3>
+        <div class="step-rule"></div>
+        <div class="item-block">
+          <div class="item-title">Voice AI latency</div>
+          <div class="item-desc">Timed responses on device; caught dropped or silent voice replies.</div>
+        </div>
+        <div class="item-block">
+          <div class="item-title">Stateful memory recall</div>
+          <div class="item-desc">Scripted multi-session tests ("trip to Tokyo") across screen switches.</div>
+        </div>
+        <div class="item-block">
+          <div class="item-title">Camera vision chat</div>
+          <div class="item-desc">End-to-end checks scanning passages and real-world objects.</div>
+        </div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+
+      <div class="card card--green-border">
+        <div class="step-num">03 · AI Economics</div>
+        <h3>Model Eval &amp; Paywalls</h3>
+        <div class="step-rule"></div>
+        <div class="item-block">
+          <div class="item-title">RevenueCat quota QA</div>
+          <div class="item-desc">Prototyped paywalls; verified free-message triggers protecting OpenAI margin.</div>
+        </div>
+        <div class="item-block">
+          <div class="item-title">Kimi vs. OpenAI eval</div>
+          <div class="item-desc">Authored eval spec (cost, latency, French quality); stayed on OpenAI on French reliability.</div>
+        </div>
+        <div class="item-block">
+          <div class="item-title">Cloud &amp; API visibility</div>
+          <div class="item-desc">Tracked monthly OpenAI, AWS, and SaaS invoices for the founder.</div>
+        </div>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+
+      <div class="card card--accent">
+        <div class="step-num">04 · Release Gate</div>
+        <h3>Content QA &amp; Ship</h3>
+        <div class="step-rule"></div>
+        <div class="item-block">
+          <div class="item-title">1,200 quiz AI audit</div>
+          <div class="item-desc">LLM audit flagging factual errors and ambiguities; tested AI quiz generator.</div>
+        </div>
+        <div class="item-block">
+          <div class="item-title">Pragmatic unblocking</div>
+          <div class="item-desc">Shipped fallback plan when AI plans stalled; plain-language UX copy fixes.</div>
+        </div>
+        <div class="item-block">
+          <div class="item-title">30-path Sheet matrix</div>
+          <div class="item-desc">3 risk tiers across 20+ services; $0 extra QA SaaS spend.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-strip">
+      <span class="strip-tag">Retention Loop</span>
+      <span class="strip-text">Protected HelloBible's core retention loop (<strong>&gt;50% WAU/MAU</strong>, <strong>~20% Week-5 retention</strong> across 45K MAU) across <strong>~75 weekly iOS/Android releases</strong>.</span>
+    </div>
+
+    <footer class="slide__footer">
+      <span>Live write-up: <a href="https://arnaudduflot.com/projects/release-validation/">arnaudduflot.com/projects/release-validation/</a></span>
+      <span>03 / 10</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 4: CASE 2 LOCAL AI JOB SOURCING HARNESS -->
+  <section class="slide">
+    <div class="eyebrow">Case Study 02 · Production AI Eval &amp; Local LLM Harness (2026)</div>
+    <h2>Deterministic-Gated Local AI Harness ($0/Token, 30-Case Golden Set)</h2>
+    <p class="lead">
+      2 local n8n workflows (28-node sourcing + 20-node Gmail reply sync) running Gemma 4 12B on Apple M4 24 GB behind a strict JS verification gate, selective 30-day rejection cache, and fail-loud alerts.
+    </p>
+
+    <div class="grid-2" style="margin-top: 16px; flex: 1;">
+      <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div class="step-num">Reproducible Local Model Benchmark (30 Full ATS Postings)</div>
+          <table class="data-table" style="margin-top: 8px;">
+            <thead>
+              <tr>
+                <th>Local Model (Apple M4 24 GB)</th>
+                <th>RAM</th>
+                <th>JSON</th>
+                <th>Precision</th>
+                <th>Recall</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Inkling 2 Mini (3-bit)</td>
+                <td>17.3 GB</td>
+                <td>30/30</td>
+                <td>100% (0 FP)</td>
+                <td>21.4% (3/14)</td>
+              </tr>
+              <tr>
+                <td>Qwen3.5 4B (4-bit)</td>
+                <td>~5 GB</td>
+                <td>28/30</td>
+                <td>75% (1 FP)</td>
+                <td>21.4% (3/14)</td>
+              </tr>
+              <tr>
+                <td>Gemma 4 12B (v1 pre-fix)</td>
+                <td>8.4 GB</td>
+                <td>28/30 (2 TO)</td>
+                <td>100% (0 FP)</td>
+                <td>42.9% (6/14*)</td>
+              </tr>
+              <tr class="row-win">
+                <td>Gemma 4 12B (v2 fixed gate)</td>
+                <td>8.4 GB</td>
+                <td>30/30</td>
+                <td>100% (0 FP)</td>
+                <td>100% (12/12*)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 9.6pt; color: var(--text-muted); line-height: 1.38;">
+          *Ground truth corrected 14 &rarr; 12 after auditing 2 listings where v1 was right (closed role + unpaid mockup). <strong style="color: var(--text);">Out-of-sample rigor:</strong> First unseen run on <strong>85 live postings</strong> surfaced <strong>5 new FP classes</strong> feeding the next regression cycle.
+        </div>
+      </div>
+
+      <div class="card card--accent" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div class="step-num">Production Failure Modes Caught &amp; Solved</div>
+          <ul class="clean" style="margin-top: 10px;">
+            <li><strong>Anti-"false zero" alert:</strong> Caught a real Google AI Studio HTTP 403 billing outage (77/77 failures) and a local KV-cache HTTP 503 overload (84/85) instead of reporting "0 roles found".</li>
+            <li><strong>Sequential loop + early skip:</strong> Replaced HTTP batching with a 1-by-1 loop, skipped dead 404/closed pages before LLM inference, and trimmed context 32K to 16K.</li>
+            <li><strong>Selective 30-day rejection cache:</strong> Caches only hard rejections (never transient 503/timeouts). Run 2 runtime dropped <strong>-62% to 14.3 min</strong> with <strong>124 cached skips</strong>.</li>
+            <li><strong>Real conversion signal:</strong> Converted <strong>2 of the first 6 targeted applications</strong> into HR interviews (consumer social &amp; music-tech scale-ups; &lt;15h and Day+2 turnaround).</li>
+          </ul>
+        </div>
+        <div class="pill-row" style="margin-top: 12px;">
+          <span class="pill">n8n · 48 nodes</span>
+          <span class="pill">Gemma 4 12B ($0/tok)</span>
+          <span class="pill">JS Verbatim Gate</span>
+          <span class="pill">Raycast 1-Click</span>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide__footer">
+      <span>Live write-up &amp; workflow graphs: <a href="https://arnaudduflot.com/projects/job-sourcing-harness/">arnaudduflot.com/projects/job-sourcing-harness/</a></span>
+      <span>04 / 10</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 5: CASE 3 LOCALIZATION PIPELINE -->
+  <section class="slide">
+    <div class="eyebrow">Case Study 03 · HelloBible Internal Automation (~&euro;40/Month)</div>
+    <h2>192 Reading Plans Generated (50x Faster) &amp; Hardened with 5 QA Locks</h2>
+    <p class="lead">
+      Validated an n8n proof of concept, then built a standalone Node.js pipeline automating HelloBible's authorized YouVersion Partner Portal workflows, pausing bulk volume when reviewers caught source formatting drift.
+    </p>
+
+    <div class="flow-3">
+      <div class="card">
+        <div class="step-num">01 · Protect &amp; Translate</div>
+        <h3>DeepL Pro API</h3>
+        <div class="step-rule"></div>
+        <p style="font-size: 10.6pt; color: var(--text-muted); line-height: 1.42;">
+          Ingests <strong>103 French source plans</strong>, locks Scripture references behind deterministic placeholders, and translates devotional prose into English and Dutch via DeepL Pro.
+        </p>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="card card--green-border">
+        <div class="step-num">02 · Assemble &amp; Guard</div>
+        <h3>5 QA Invariants + Locks</h3>
+        <div class="step-rule"></div>
+        <p style="font-size: 10.6pt; color: var(--text-muted); line-height: 1.42;">
+          Swaps licensed verses via Bible.com API, enforces <strong>5 automated HTML/attribution invariants</strong>, and <strong>locks 14 published EN plans</strong> so scripts never overwrite live content.
+        </p>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="card card--accent">
+        <div class="step-num">03 · Review &amp; Remediate</div>
+        <h3>Partner Portal API</h3>
+        <div class="step-rule"></div>
+        <p style="font-size: 10.6pt; color: var(--text-muted); line-height: 1.42;">
+          Uploads multi-day payloads &amp; covers to HelloBible's authorized portal. Paused bulk submission after review, ran previewed patches on 80 EN plans (<strong>7/8 tracked live</strong>).
+        </p>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top: 18px;">
+      <div class="card">
+        <div class="kpi-num">~50x</div>
+        <div class="kpi-label">Faster generation (-98%)</div>
+        <div class="kpi-sub">40 to 50 min manual work cut to ~1 min/plan</div>
+      </div>
+      <div class="card">
+        <div class="kpi-num">192</div>
+        <div class="kpi-label">Localized plans generated</div>
+        <div class="kpi-sub">97 NL, 94 EN, 1 ES pilot (~128 to 160h saved)</div>
+      </div>
+      <div class="card">
+        <div class="kpi-num">5 Locks</div>
+        <div class="kpi-label">QA audit gate added</div>
+        <div class="kpi-sub">14 live EN plans locked after source-drift review</div>
+      </div>
+    </div>
+
+    <footer class="slide__footer">
+      <span>Live write-up: <a href="https://arnaudduflot.com/projects/youversion-pipeline/">arnaudduflot.com/projects/youversion-pipeline/</a></span>
+      <span>05 / 10</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 6: CASE 4 VOC & SUPPORT TRIAGE -->
+  <section class="slide">
+    <div class="eyebrow">Case Studies 04 &amp; 05 · HelloBible User Discovery &amp; Support Ops</div>
+    <h2>Turning 4 Disconnected User Channels into One Source of Truth</h2>
+
+    <div class="grid-2" style="margin-top: 14px; flex: 1;">
+      <div class="card card--green-border" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div class="step-num">Voice of Customer AI Pipeline (~$2 Batch Cost)</div>
+          <h3 style="font-size: 19pt; margin-top: 4px;">Python + Claude Haiku over 2,020 Verbatims</h3>
+          <div class="step-rule"></div>
+          <ul class="clean">
+            <li><strong>Problem:</strong> User feedback lived across 4 silos (Zendesk, 100+ beta WhatsApp, Google Play, App Store). Decisions followed the loudest recent ticket.</li>
+            <li><strong>3,841-signal Jan 2026 baseline audit:</strong> Exposed 4-source tablet/audio convergence, iOS VoiceOver issues, and <strong>125 post-payment sync failures</strong>, prioritizing auth &amp; payment reliability.</li>
+            <li><strong>Resumable 2026 monthly pipeline:</strong> Strict JSON schema, 100-row checkpoints, and <strong>27-theme taxonomy</strong> classifying 2,020 verbatims (1,703 LLM calls) for ~$2 total batch API cost.</li>
+          </ul>
+        </div>
+        <div class="pill-row" style="margin-top: 14px;">
+          <span class="pill pill--accent">3,841 audit + 2,020 batch</span>
+          <span class="pill">27 themes</span>
+          <span class="pill">125 sync bugs surfaced</span>
+          <span class="pill">~$2 API cost</span>
+        </div>
+      </div>
+
+      <div class="card card--accent" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div class="step-num">Billing-to-Support Priority Queue ($0/Month)</div>
+          <h3 style="font-size: 19pt; margin-top: 4px;">Zendesk + RevenueCat Auto-Tagging in n8n</h3>
+          <div class="step-rule"></div>
+          <ul class="clean">
+            <li><strong>Migration:</strong> Moved HelloBible support from Gmail to Zendesk and handled <strong>2,687+ tickets solo</strong> (80% resolved via structured macros).</li>
+            <li><strong>Blind spot:</strong> Native Zendesk RevenueCat panel only showed subscriber status after opening a ticket, burying paying users behind free inquiries.</li>
+            <li><strong>$0/mo fix:</strong> Self-hosted n8n + JS workflow scanning Zendesk every 12h against a monthly RevenueCat export, auto-tagging <strong>383 paying subscribers (~14%)</strong> into a live Premium Clients queue (323 active).</li>
+          </ul>
+        </div>
+        <div class="pill-row" style="margin-top: 14px;">
+          <span class="pill pill--accent">383 paying users tagged</span>
+          <span class="pill">2,687+ tickets</span>
+          <span class="pill">80% macro rate</span>
+          <span class="pill">$0/mo</span>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide__footer">
+      <span>Live write-ups: <a href="https://arnaudduflot.com/projects/voice-of-customer/">voice-of-customer</a> · <a href="https://arnaudduflot.com/projects/premium-user-tagging/">premium-user-tagging</a></span>
+      <span>06 / 10</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 7: CASE 5 GOZEM BIGQUERY SQL & 2026 AUDIT -->
+  <section class="slide">
+    <div class="eyebrow">Case Study 06 · Gozem Data Science (2023 R&amp;D) &amp; 2026 Production Audit</div>
+    <h2>901,413 BigQuery Records: Churn Benchmark &amp; Production Post-Mortem</h2>
+    <p class="lead">
+      Extracted production warehouse history in SQL across Gozem's ride-hailing, e-commerce, and wallet super-app, benchmarked 6 Python ML families, then re-audited the 2023 prototype in 2026 for production readiness.
+    </p>
+
+    <div class="grid-2" style="margin-top: 14px; flex: 1;">
+      <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div class="step-num">Untouched Lom&eacute; Holdout Benchmark (n = 5,749; 74.64% Base)</div>
+          <table class="data-table" style="margin-top: 8px;">
+            <thead>
+              <tr>
+                <th>Model Family (28,741 Buyers)</th>
+                <th>Accuracy</th>
+                <th>ROC-AUC</th>
+                <th>Churn F1</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Majority Baseline (Always Churn)</td>
+                <td>74.6%</td>
+                <td>0.50</td>
+                <td>0.85</td>
+              </tr>
+              <tr class="row-win">
+                <td>Random Forest (Best)</td>
+                <td>81.2%</td>
+                <td>0.85</td>
+                <td>0.87</td>
+              </tr>
+              <tr>
+                <td>Tuned Decision Tree (GridSearchCV)</td>
+                <td>79.8%</td>
+                <td>n/r</td>
+                <td>n/r</td>
+              </tr>
+              <tr>
+                <td>SVM (Polynomial deg-3)</td>
+                <td>75.8%</td>
+                <td>n/r</td>
+                <td>n/r</td>
+              </tr>
+              <tr>
+                <td>Logistic Regression</td>
+                <td>70.4%</td>
+                <td>0.78</td>
+                <td>0.77</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 10.2pt; color: var(--text-muted);">
+          <strong style="color: var(--text);">Cross-vertical signal:</strong> E-commerce recency/frequency drove <strong>49.4%</strong> of importance, ride-hailing <strong>35.4%</strong>, and wallet activity <strong>15.1%</strong>.
+        </div>
+      </div>
+
+      <div class="card card--accent" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div class="step-num">4 Production Fixes Audited in 2026 (Before Shipping Promos)</div>
+          <ul class="clean" style="margin-top: 10px;">
+            <li><strong>1. Point-in-time freeze:</strong> Snapshot features before a fixed cutoff date to predict the next 15 days; never zero-fill missing cancellation dates.</li>
+            <li><strong>2. Fix overfitting &amp; SMOTE leakage:</strong> Random Forest hit 99% train vs 81% test; cap tree depth and keep resampling strictly inside each CV fold.</li>
+            <li><strong>3. Calibrate real churn probabilities:</strong> Evaluate raw probabilities on the untouched base rate before tying scores to retention budgets.</li>
+            <li><strong>4. Causal uplift A/B test:</strong> Hold out a control group to prove incremental retained margin beats promo cost (avoiding subsidies for users who stay anyway).</li>
+          </ul>
+        </div>
+        <div class="pill-row" style="margin-top: 10px;">
+          <span class="pill">BigQuery SQL</span>
+          <span class="pill">Python · scikit-learn</span>
+          <span class="pill">Giskard QA</span>
+          <span class="pill">Uplift A/B Design</span>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide__footer">
+      <span>Live write-up &amp; forensic audit: <a href="https://arnaudduflot.com/projects/gozem-churn-prediction/">arnaudduflot.com/projects/gozem-churn-prediction/</a></span>
+      <span>07 / 10</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 8: CASE 6 SOLO BUILDS -->
+  <section class="slide">
+    <div class="eyebrow">Case Studies 07 &amp; 08 · Solo Full-Stack Build &amp; Confidence-Gated R&amp;D</div>
+    <h2>Shipping End-to-End Web Products &amp; Guardrailed AI Prototypes</h2>
+
+    <div class="grid-2" style="margin-top: 14px; flex: 1;">
+      <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div class="step-num">BienVu · Solo 0-to-1 Full-Stack Velocity (Pre-Pilot)</div>
+          <h3 style="font-size: 19pt; margin-top: 4px;">Next.js 16 + MongoDB + Vercel + n8n</h3>
+          <div class="step-rule"></div>
+          <ul class="clean">
+            <li><strong>Full-stack solo velocity:</strong> Designed and built 4 web views and 10 screens for local construction trades (agency site, custom-domain builder sites, mobile browser lead dashboard, admin console).</li>
+            <li><strong>Sub-second lead pipeline:</strong> Quote submission filtered for spam and delivered via email alert in <strong>938 ms</strong> end to end.</li>
+            <li><strong>Honest stage label:</strong> Live pre-pilot platform on Vercel &amp; MongoDB (0 paying clients yet; Google Ads draft packs prepared, not launched).</li>
+          </ul>
+        </div>
+        <div class="pill-row" style="margin-top: 12px;">
+          <span class="pill pill--accent">938 ms quote alert</span>
+          <span class="pill">4 views · 10 screens</span>
+          <span class="pill">Next.js 16 · MongoDB</span>
+        </div>
+      </div>
+
+      <div class="card card--green-border" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div class="step-num">Feedback Triage Engine · R&amp;D Prototype (Not Live)</div>
+          <h3 style="font-size: 19pt; margin-top: 4px;">4-Band Confidence Routing (&lt;250 ms Benchmark)</h3>
+          <div class="step-rule"></div>
+          <div style="margin-top: 6px;">
+            <div class="band-row band-row--alert">
+              <span><strong>Confidence &ge; 0.80 &amp; P0 critical</strong></span>
+              <span>Auto-escalate &rarr; Linear (&lt;250 ms)</span>
+            </div>
+            <div class="band-row">
+              <span><strong>Confidence &ge; 0.80 &amp; P1 / P2</strong></span>
+              <span>Standard triage queue</span>
+            </div>
+            <div class="band-row">
+              <span><strong>Confidence 0.60 to 0.79 (all)</strong></span>
+              <span>Standard triage queue (no auto-Linear)</span>
+            </div>
+            <div class="band-row">
+              <span><strong>Confidence &lt; 0.60</strong></span>
+              <span>Mandatory human review + eval dataset feed</span>
+            </div>
+          </div>
+        </div>
+        <div class="pill-row" style="margin-top: 12px;">
+          <span class="pill pill--accent">&lt;250 ms P0 benchmark</span>
+          <span class="pill">Explicit 4-band gating</span>
+          <span class="pill">Linear API</span>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide__footer">
+      <span>Live write-ups: <a href="https://arnaudduflot.com/projects/bienvu-saas/">bienvu-saas</a> · <a href="https://arnaudduflot.com/projects/product-feedback-triage/">product-feedback-triage</a></span>
+      <span>08 / 10</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 9: HOW I OPERATE & STACK -->
+  <section class="slide">
+    <div class="eyebrow">Operating Principles &amp; Core Stack</div>
+    <h2>How I ship reliable AI &amp; product systems in lean teams</h2>
+
+    <div class="grid-3" style="margin-top: 16px;">
+      <div class="card">
+        <div class="kpi-num" style="font-size: 26pt;">01</div>
+        <h3 style="margin-top: 8px;">Deterministic Code for Accuracy, AI for Messy Edges</h3>
+        <p style="font-size: 10.6pt; color: var(--text-muted); line-height: 1.45; margin-top: 10px;">
+          Payout math, exact ID checks, quote verification, and live-state locks always belong in SQL, Python, or JS. LLMs read unstructured inputs, cluster patterns, and draft options behind explicit gates.
+        </p>
+      </div>
+
+      <div class="card card--green-border">
+        <div class="kpi-num" style="font-size: 26pt;">02</div>
+        <h3 style="margin-top: 8px;">Evaluate on Real Data &amp; Golden Sets First</h3>
+        <p style="font-size: 10.6pt; color: var(--text-muted); line-height: 1.45; margin-top: 10px;">
+          Never trust a prompt on 3 toy examples or a silent zero-result run. Log every accept/reject decision, benchmark on real holdout data, audit unseen runs, and wire fail-loud alerts.
+        </p>
+      </div>
+
+      <div class="card card--accent">
+        <div class="kpi-num" style="font-size: 26pt;">03</div>
+        <h3 style="margin-top: 8px;">Full Loop Ownership: Insight to Shipped Tool</h3>
+        <p style="font-size: 10.6pt; color: var(--text-muted); line-height: 1.45; margin-top: 10px;">
+          Talk to users, inspect the raw warehouse rows, ship a lean Week-1 prototype to de-risk scope before committing engineering sprints, and hand clean specs or shadow-tested workflows to engineering.
+        </p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 18px; padding: 16px 22px;">
+      <div class="grid-3" style="gap: 22px;">
+        <div>
+          <div class="step-num">Product &amp; Analytics</div>
+          <p style="font-size: 10.2pt; color: var(--text-muted); line-height: 1.45;">
+            Discovery, PRDs, Multimodal QA, Pre-prod Back-Office, Mixpanel, GA4, RevenueCat, Stripe, Jira, Linear, Monday, Figma
+          </p>
+        </div>
+        <div>
+          <div class="step-num">AI, Code &amp; Automation</div>
+          <p style="font-size: 10.2pt; color: var(--text-muted); line-height: 1.45;">
+            OpenAI API, Claude API, Gemini API, Local LLMs (Gemma 4), LLM Evals, n8n, Node.js, Python, JavaScript, Next.js, MongoDB, REST APIs, Claude Code, Cursor
+          </p>
+        </div>
+        <div>
+          <div class="step-num">Data &amp; Quantitative ML</div>
+          <p style="font-size: 10.2pt; color: var(--text-muted); line-height: 1.45;">
+            SQL, Google BigQuery, scikit-learn, Giskard, Churn Modeling, Uplift A/B Design, MSc Financial Data Intelligence
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide__footer">
+      <span>Machine-readable summary for AI recruiters &amp; engineers: <a href="https://arnaudduflot.com/llms.txt">arnaudduflot.com/llms.txt</a></span>
+      <span>09 / 10</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 10: CONTACT -->
+  <section class="slide">
+    <div class="eyebrow">Next Step</div>
+    <div class="cta-panel">
+      <div>
+        <h1>Let's talk about your next<br/>AI Product &amp; Ops hire.</h1>
+        <p class="cta-sub">
+          AI Product Manager · AI Product Builder · Product Operations.<br/>
+          Paris-based (CET/CEST · daily US East overlap), fluent English &amp; French, available immediately for full-time roles (Paris, Remote EU/US, or Switzerland) and international contractor engagements.
+        </p>
+      </div>
+
+      <div class="cta-links">
+        <a href="https://arnaudduflot.com/" class="cta-link-box" style="text-decoration:none; display:block;">
+          <div class="cta-link-label">Portfolio &amp; Case Studies</div>
+          <div class="cta-link-val">arnaudduflot.com</div>
+        </a>
+        <a href="https://arnaudduflot.com/assets/cv-arnaud-duflot.pdf" class="cta-link-box" style="text-decoration:none; display:block;">
+          <div class="cta-link-label">Resume (2-Page PDF)</div>
+          <div class="cta-link-val">Download CV PDF</div>
+        </a>
+        <a href="mailto:duflot.arnaud@proton.me" class="cta-link-box" style="text-decoration:none; display:block;">
+          <div class="cta-link-label">Direct Email</div>
+          <div class="cta-link-val">duflot.arnaud@proton.me</div>
+        </a>
+        <a href="https://www.linkedin.com/in/arnaudduflot/" class="cta-link-box" style="text-decoration:none; display:block;">
+          <div class="cta-link-label">LinkedIn</div>
+          <div class="cta-link-val">in/arnaudduflot</div>
+        </a>
+      </div>
+    </div>
+
+    <footer class="slide__footer">
+      <span>Arnaud Duflot · Executive Portfolio Deck · Q1 2027</span>
+      <span>10 / 10</span>
+    </footer>
+  </section>
+
+</body>
+</html>
