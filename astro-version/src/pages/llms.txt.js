@@ -15,7 +15,7 @@ export async function GET({ site }) {
 
   const text = `# Arnaud Duflot
 
-> AI Product Builder, Product Operations specialist, and Founding PM based in Paris, France. Core team member (5-person team) during HelloBible's 0-to-1 Product-Market Fit phase (<2K to 10K+ peak DAU, 45K MAU, ~37% W1 and ~20% W5 retention, >50% WAU/MAU). Turns user discovery, QA, and operational bottlenecks into shipped internal systems. Available for full-time roles (Paris or remote) and international contractor engagements for EU and US startups and scale-ups.
+> AI Product Builder, Product Operations specialist, and Founding PM based in Paris, France. Core team member (5-person team) at HelloBible, an AI-native consumer mobile app (OpenAI API, stateful memory chat, voice AI, 20+ services), scaled from <2K to 10K+ peak DAU and 45K MAU (~37% W1 and ~20% W5 retention, >50% WAU/MAU). Turns user discovery, warehouse data, and operational bottlenecks into shipped consumer products and AI workflows. Available for full-time roles (Paris or remote) and international contractor engagements for EU and US startups and scale-ups.
 
 Base URL: ${baseUrl}/
 
@@ -24,7 +24,7 @@ Base URL: ${baseUrl}/
 - Availability: Full-time (Paris or remote) and International Contractor (EU and US)
 - Location & Timezone: Paris, France (CET/CEST, daily overlap with US East Coast)
 - Languages: English (working language), French (native)
-- Core Stack: n8n, Node.js, Python, SQL, Google BigQuery, scikit-learn, Giskard, JavaScript/TypeScript, Next.js, React, MongoDB, Anthropic Claude API, Google Gemini API, DeepL API, Zendesk API, RevenueCat, Linear, Google Sheets
+- Core Stack: n8n, Node.js, Python, SQL, Google BigQuery, scikit-learn, Giskard, JavaScript/TypeScript, Next.js, React, MongoDB, OpenAI API, Anthropic Claude API, Google Gemini API, DeepL API, Zendesk API, RevenueCat, Linear, Google Sheets
 - Email: duflot.arnaud@proton.me
 - LinkedIn: https://www.linkedin.com/in/arnaudduflot/
 - X (Twitter): https://x.com/arnaud_duflot

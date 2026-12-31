@@ -1,41 +1,42 @@
 ---
-title: "Pre-Release QA Across ~75 Weekly HelloBible Releases"
-seoTitle: "Release QA & Product Quality (~75 Releases) · Arnaud Duflot"
-seoDescription: "Owned pre-release QA across ~75 weekly HelloBible releases and 20+ app services using AI-standardized dev specs, a 30-path test matrix, and 3 risk tiers."
-tag: "Product Quality · Release Ops"
-pitch: "I ran the pre-launch QA gate across ~75 weekly releases and 20+ independent app services at HelloBible, combining AI-standardized English tickets, a 30-path test sheet, and risk-tiered validation."
-context: "HelloBible's home screen connected 20+ independent services shipped on a weekly cadence by an offshore team of ~5 developers. A change in one feature could silently break another, and vague tickets cost days of back-and-forth."
-result: "Roughly 75 weekly releases validated between February 2025 and July 2026 before founder publish sign-off. Uniform English specs cut clarification loops, the shared Google Sheet matrix caught regressions before production, and three risk tiers kept QA proportional to change size."
+title: "AI-Native Pre-Release QA Across ~75 HelloBible Releases"
+seoTitle: "AI-Native Release QA (~75 Weekly Releases) · Arnaud Duflot"
+seoDescription: "Owned pre-release QA across ~75 weekly HelloBible releases and 20+ OpenAI-powered app services: pre-prod model/voice flags, voice AI latency, stateful memory checks, and a 30-path test matrix."
+tag: "AI Product Quality · Release Ops"
+pitch: "I ran the pre-launch QA gate across ~75 weekly releases of HelloBible's AI-native app (OpenAI API, memory chat, voice AI, 20+ services), testing voice latency, multi-session memory retention, pre-prod back-office flags, and a 30-path regression matrix."
+context: "HelloBible is an AI-native consumer mobile app powered by the OpenAI API across 20+ services (stateless and stateful memory chat, bidirectional voice AI, quizzes, onboarding, and daily reading), shipped weekly by ~5 offshore developers. A model config or code change in one service could silently break voice latency, memory retention, or core flows."
+result: "Roughly 75 weekly releases validated between February 2025 and July 2026 before founder sign-off. Pre-prod back-office checks caught voice silence, latency spikes, and UI regressions before production, while AI-assisted audits flagged bugs across 1,200 quiz questions."
 hero: "/assets/release-validation-architecture.svg"
-stack: ["Monday", "Google Sheets", "ChatGPT/Claude", "TestFlight", "Android testing"]
+stack: ["OpenAI API", "Pre-prod Back-Office", "Monday", "Google Sheets", "ChatGPT/Claude", "TestFlight", "Android"]
 metrics:
   - label: "Releases validated"
     value: "~75"
     sublabel: "Feb 2025 to Jul 2026 (~1/week)"
-  - label: "App surface covered"
+  - label: "AI app surface"
     value: "20+ services"
-    sublabel: "~30 critical paths in test matrix"
-  - label: "Extra QA tooling"
-    value: "$0"
-    sublabel: "Built inside Monday + Google Sheets"
-publishedAt: 2026-05-15
+    sublabel: "OpenAI chat, memory, voice AI + 30-path matrix"
+  - label: "Quiz content audited"
+    value: "1,200"
+    sublabel: "AI-assisted bug audit + $0 extra QA SaaS"
+publishedAt: 2026-12-31
 order: 6
 ---
 
 ## The problem
 
-HelloBible's home screen exposed 20+ independent services shipped weekly by an offshore engineering team of roughly 5 developers. Three failure modes stacked up: a fix in one service could silently break another; loosely written tickets came back three days later with questions or the wrong build; and running a full manual regression on every tiny patch would have stalled releases.
+HelloBible's home screen exposed 20+ OpenAI-powered and core services (including stateless chat, long-term memory chat, bidirectional voice AI, quizzes, and reading flows) shipped weekly by roughly 5 offshore developers. Four failure modes stacked up: a fix or back-office model change in one service could silently degrade voice latency, break memory recall, or break another screen; loosely written tickets came back three days later with questions or the wrong build; content datasets like 1,200 quiz questions hid subtle bugs; and running a full manual regression on every small patch would have stalled releases.
 
-Before the founder gave final sign-off to publish, I owned the pre-release quality check on iOS and Android.
+Before the founder gave final sign-off to publish, I owned the pre-release quality gate on iOS and Android.
 
 ---
 
-## Four choices that worked
+## Five choices that worked
 
+- **Test AI behavior directly via the pre-prod back-office.** Before founder approval, I configured staging back-office flags (active LLM model per service and voice AI toggles), timed voice AI response latency in seconds, checked for silent or mismatched voice replies, and ran scripted multi-session memory tests (entering a specific fact like an upcoming trip, leaving the chat, navigating other screens, and returning to verify recall).
+- **Use AI to audit static AI/content datasets.** Alongside manual checks, I used LLMs to flag errors across 1,200 quiz questions and tested an AI-based quiz question generator before approving it for production use.
 - **Write uniform English tickets from voice notes.** Dictating key facts into a prompted chat produced the same ticket structure every time before posting to Monday, cutting multi-day clarification loops with offshore developers.
-- **Map every critical path in one plain spreadsheet.** I tracked roughly 30 user paths across the 20+ home-screen services in a shared Google Sheet. One concrete catch: the *"Read the full chapter"* button on Verse of the Day broke after a release and was caught before production only because that path sat on the checklist.
-- **Match testing depth to release risk.** Small patches did not trigger a full 20+ service pass; major feature releases did.
-- **Skip dedicated QA SaaS.** Building directly inside Monday and Google Sheets kept extra QA tool spend at $0 and avoided adding another platform to maintain.
+- **Map every critical path in one plain spreadsheet.** I tracked roughly 30 user paths across the 20+ services in a shared Google Sheet. One concrete catch: the *"Read the full chapter"* button on Verse of the Day broke after a release and was caught before production only because that path sat on the checklist.
+- **Match testing depth to release risk at $0 extra SaaS spend.** Small patches did not trigger a full 20+ service pass; major feature or model releases did. Running directly inside the pre-prod back-office, Monday, and Google Sheets avoided adding another paid QA tool.
 
 ---
 
@@ -50,6 +51,7 @@ This weekly release gate ran throughout 2025 while working with the offshore tea
 
 - **Ticket spec workflow:** Dictate raw bug or feature facts -> prompted ChatGPT/Claude template outputs four fixed sections (`Context`, `Goal`, `Affected devices`, `Affected versions`) -> fill exact reproduction notes -> publish in Monday. Zero API plumbing or sync scripts to maintain.
 - **Cross-service test matrix:** Single shared Google Sheet structured by `service`, `critical user path`, `expected behavior`, and `known edge cases`, covering ~30 paths across 20+ home-screen services. Updated iteratively as new features and regressions appeared, with zero seat or permission friction compared to TestRail or Xray.
+- **AI pre-prod validation:** Staging back-office toggles controlling per-service LLM selection and voice AI availability -> timed voice response latency checks, silent-response catches, and scripted multi-session memory recall verification before release approval.
 - **Three-tier validation gate:**
   1. **Staging (dev handoff):** fast smoke checks on TestFlight and Android test builds.
   2. **Release candidate (pre-production):** targeted regression on modified services, expanding to the full 30-path matrix for major releases.
