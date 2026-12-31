@@ -55,7 +55,7 @@ ${cleanBody}`;
 
   const text = `# Arnaud Duflot: Complete Portfolio & Case Studies
 
-> AI Product Builder, Product Operations specialist, and Founding PM based in Paris, France. Core team member (5-person team) at HelloBible, an AI-native consumer mobile app (OpenAI API, stateful memory chat, voice AI, 20+ services), scaled from <2K to 10K+ peak DAU and 45K MAU (~37% W1 and ~20% W5 retention, >50% WAU/MAU). Turns user discovery, warehouse data, and operational bottlenecks into shipped consumer products and AI workflows.
+> AI Product Builder, Product Operations specialist, and Founding PM based in Paris, France. Core team member (5-person team) at HelloBible, an AI-native consumer mobile app (OpenAI API, stateful memory chat, bidirectional voice AI, camera vision, 20+ services), scaled from <2K to 10K+ peak DAU and 45K MAU (~37% W1 and ~20% W5 retention, >50% WAU/MAU). Turns user discovery, warehouse data, and operational bottlenecks into shipped consumer products, multimodal AI QA, paywall margin ops, and automated pipelines.
 
 ## Profile & Availability
 - Base URL: ${baseUrl}/

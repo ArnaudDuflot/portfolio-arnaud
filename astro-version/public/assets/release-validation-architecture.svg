@@ -7,42 +7,71 @@
 
   <rect width="1280" height="800" fill="#EFE8DA"/>
 
-  <text x="56" y="96" font-family="Georgia, serif" font-size="22" font-weight="500" fill="#173222" letter-spacing="-0.3">Product Quality: ~75 releases across 20+ services</text>
+  <text x="52" y="82" font-family="Georgia, serif" font-size="24" font-weight="500" fill="#173222" letter-spacing="-0.3">HelloBible AI Product Ops: ~75 Weekly Releases Across 20+ OpenAI Services</text>
+  <text x="52" y="112" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#37483E">Pre-release quality, prompt governance, and API margin protection from &lt;2K to 10K+ peak DAU (45K MAU)</text>
 
-  <!-- 3 big columns -->
-  <rect x="56" y="152" width="360" height="380" rx="16" fill="#F7F3EA" stroke="#CFC4B0" stroke-width="1.5"/>
-  <text x="88" y="200" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#246342">01 · Specs</text>
-  <text x="88" y="256" font-family="Georgia, serif" font-size="28" font-weight="500" fill="#173222" letter-spacing="-0.4">AI-Standardized</text>
-  <text x="88" y="292" font-family="Georgia, serif" font-size="28" font-weight="500" fill="#173222" letter-spacing="-0.4">Dev Tickets</text>
-  <text x="88" y="364" font-family="Inter, system-ui, sans-serif" font-size="16.5" fill="#37483E">Voice notes turned into uniform</text>
-  <text x="88" y="394" font-family="Inter, system-ui, sans-serif" font-size="16.5" fill="#37483E">English specs in Monday.</text>
-  <text x="88" y="454" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="500" fill="#46554B">Context · Goal · Devices · Version</text>
+  <!-- 4 clean columns (width 270 each, gap 32 -> 52 + 270 + 32 + 270 + 32 + 270 + 32 + 270 = 1228, right margin 52) -->
 
-  <line x1="416" y1="342" x2="452" y2="342" stroke="#246342" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <!-- Column 1 -->
+  <rect x="52" y="152" width="270" height="416" rx="16" fill="#F7F3EA" stroke="#CFC4B0" stroke-width="1.5"/>
+  <text x="76" y="196" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#246342">01 · BACK-OFFICE</text>
+  <text x="76" y="244" font-family="Georgia, serif" font-size="24" font-weight="500" fill="#173222" letter-spacing="-0.3">Pre-Prod &amp;</text>
+  <text x="76" y="276" font-family="Georgia, serif" font-size="24" font-weight="500" fill="#173222" letter-spacing="-0.3">Prompt Ops</text>
+  <line x1="76" y1="302" x2="298" y2="302" stroke="#DDD2BE" stroke-width="1"/>
+  <text x="76" y="338" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#173222">Model &amp; voice toggles</text>
+  <text x="76" y="362" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#37483E">Per-service staging flags</text>
+  <text x="76" y="408" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#173222">Prompt rollbacks</text>
+  <text x="76" y="432" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#37483E">Backup snapshot before edit</text>
+  <text x="76" y="478" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#173222">Tone guardrails</text>
+  <text x="76" y="502" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#37483E">Negative rules + tone review</text>
 
-  <rect x="460" y="152" width="360" height="380" rx="16" fill="#F7F3EA" stroke="#246342" stroke-width="1.75"/>
-  <text x="492" y="200" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#246342">02 · Coverage</text>
-  <text x="492" y="256" font-family="Georgia, serif" font-size="28" font-weight="500" fill="#173222" letter-spacing="-0.4">Cross-Service</text>
-  <text x="492" y="292" font-family="Georgia, serif" font-size="28" font-weight="500" fill="#173222" letter-spacing="-0.4">Test Matrix</text>
-  <text x="492" y="364" font-family="Inter, system-ui, sans-serif" font-size="16.5" fill="#37483E">~30 critical paths mapped</text>
-  <text x="492" y="394" font-family="Inter, system-ui, sans-serif" font-size="16.5" fill="#37483E">across 20+ home-screen services.</text>
-  <text x="492" y="454" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="500" fill="#1B4D32">Google Sheet · $0 extra QA tooling</text>
+  <line x1="322" y1="360" x2="348" y2="360" stroke="#246342" stroke-width="2" marker-end="url(#arrowGreen)"/>
 
-  <line x1="820" y1="342" x2="856" y2="342" stroke="#246342" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <!-- Column 2 -->
+  <rect x="354" y="152" width="270" height="416" rx="16" fill="#F7F3EA" stroke="#246342" stroke-width="1.75"/>
+  <text x="378" y="196" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#246342">02 · MULTIMODAL QA</text>
+  <text x="378" y="244" font-family="Georgia, serif" font-size="24" font-weight="500" fill="#173222" letter-spacing="-0.3">Voice, Memory</text>
+  <text x="378" y="276" font-family="Georgia, serif" font-size="24" font-weight="500" fill="#173222" letter-spacing="-0.3">&amp; Camera AI</text>
+  <line x1="378" y1="302" x2="600" y2="302" stroke="#DDD2BE" stroke-width="1"/>
+  <text x="378" y="338" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#173222">Voice AI latency</text>
+  <text x="378" y="362" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#37483E">Timed replies + silence check</text>
+  <text x="378" y="408" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#173222">Stateful memory</text>
+  <text x="378" y="432" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#37483E">Multi-session recall tests</text>
+  <text x="378" y="478" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#173222">Camera vision chat</text>
+  <text x="378" y="502" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#37483E">Scan passage or object flow</text>
 
-  <rect x="864" y="152" width="360" height="380" rx="16" fill="#E8EFE9" stroke="#1B4D32" stroke-width="2"/>
-  <text x="896" y="200" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#1B4D32">03 · Risk Tiers</text>
-  <text x="896" y="256" font-family="Georgia, serif" font-size="28" font-weight="500" fill="#173222" letter-spacing="-0.4">Three-Layer</text>
-  <text x="896" y="292" font-family="Georgia, serif" font-size="28" font-weight="500" fill="#173222" letter-spacing="-0.4">Validation</text>
-  <text x="896" y="360" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600" fill="#173222">1. Staging</text>
-  <text x="1020" y="360" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#2A4434">Dev handoff smoke</text>
-  <text x="896" y="404" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600" fill="#173222">2. RC Build</text>
-  <text x="1020" y="404" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#2A4434">Targeted regression</text>
-  <text x="896" y="448" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="600" fill="#173222">3. Prod</text>
-  <text x="1020" y="448" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#2A4434">Live spot checks</text>
+  <line x1="624" y1="360" x2="650" y2="360" stroke="#246342" stroke-width="2" marker-end="url(#arrowGreen)"/>
 
-  <!-- Bottom bar -->
-  <rect x="56" y="588" width="1168" height="116" rx="16" fill="#F7F3EA" stroke="#D6CBB7" stroke-width="1.5"/>
-  <text x="92" y="636" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#246342">Operational principle</text>
-  <text x="92" y="672" font-family="Inter, system-ui, sans-serif" font-size="18" fill="#173222">Proportional QA effort: small patches skip full regression; major releases run the full 30-path matrix.</text>
+  <!-- Column 3 -->
+  <rect x="656" y="152" width="270" height="416" rx="16" fill="#F7F3EA" stroke="#246342" stroke-width="1.75"/>
+  <text x="680" y="196" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#246342">03 · AI ECONOMICS</text>
+  <text x="680" y="244" font-family="Georgia, serif" font-size="24" font-weight="500" fill="#173222" letter-spacing="-0.3">Model Eval &amp;</text>
+  <text x="680" y="276" font-family="Georgia, serif" font-size="24" font-weight="500" fill="#173222" letter-spacing="-0.3">Paywall Margin</text>
+  <line x1="680" y1="302" x2="902" y2="302" stroke="#DDD2BE" stroke-width="1"/>
+  <text x="680" y="338" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#173222">RevenueCat paywalls</text>
+  <text x="680" y="362" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#37483E">Free-quota trigger verification</text>
+  <text x="680" y="408" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#173222">Kimi vs. OpenAI spec</text>
+  <text x="680" y="432" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#37483E">Cost, latency &amp; French quality</text>
+  <text x="680" y="478" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#173222">API cost tracking</text>
+  <text x="680" y="502" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#37483E">OpenAI, AWS &amp; SaaS visibility</text>
+
+  <line x1="926" y1="360" x2="952" y2="360" stroke="#246342" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+  <!-- Column 4 -->
+  <rect x="958" y="152" width="270" height="416" rx="16" fill="#E8EFE9" stroke="#1B4D32" stroke-width="2"/>
+  <text x="982" y="196" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#1B4D32">04 · RELEASE GATE</text>
+  <text x="982" y="244" font-family="Georgia, serif" font-size="24" font-weight="500" fill="#173222" letter-spacing="-0.3">Content QA &amp;</text>
+  <text x="982" y="276" font-family="Georgia, serif" font-size="24" font-weight="500" fill="#173222" letter-spacing="-0.3">Founder Sign-Off</text>
+  <line x1="982" y1="302" x2="1204" y2="302" stroke="#C5D5C8" stroke-width="1"/>
+  <text x="982" y="338" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#173222">1,200 quiz AI audit</text>
+  <text x="982" y="362" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#2A4434">Errors + ambiguity cleanup</text>
+  <text x="982" y="408" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#173222">30-path Sheet matrix</text>
+  <text x="982" y="432" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#2A4434">3 risk tiers across 20+ services</text>
+  <text x="982" y="478" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#173222">iOS &amp; Android ship</text>
+  <text x="982" y="502" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#2A4434">~75 weekly builds · $0 QA SaaS</text>
+
+  <!-- Bottom summary strip -->
+  <rect x="52" y="616" width="1176" height="118" rx="16" fill="#F7F3EA" stroke="#D6CBB7" stroke-width="1.5"/>
+  <text x="84" y="660" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#246342">OPERATING LOOP</text>
+  <text x="84" y="696" font-family="Inter, system-ui, sans-serif" font-size="17" fill="#173222">Daily notification ritual (Verse of the Day) + AI chat drove &gt;50% WAU/MAU and ~20% W5 retention across 45K MAU.</text>
 </svg>

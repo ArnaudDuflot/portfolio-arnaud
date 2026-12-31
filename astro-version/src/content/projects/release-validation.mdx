@@ -1,60 +1,76 @@
 ---
-title: "AI-Native Pre-Release QA Across ~75 HelloBible Releases"
-seoTitle: "AI-Native Release QA (~75 Weekly Releases) · Arnaud Duflot"
-seoDescription: "Owned pre-release QA across ~75 weekly HelloBible releases and 20+ OpenAI-powered app services: pre-prod model/voice flags, voice AI latency, stateful memory checks, and a 30-path test matrix."
-tag: "AI Product Quality · Release Ops"
-pitch: "I ran the pre-launch QA gate across ~75 weekly releases of HelloBible's AI-native app (OpenAI API, memory chat, voice AI, 20+ services), testing voice latency, multi-session memory retention, pre-prod back-office flags, and a 30-path regression matrix."
-context: "HelloBible is an AI-native consumer mobile app powered by the OpenAI API across 20+ services (stateless and stateful memory chat, bidirectional voice AI, quizzes, onboarding, and daily reading), shipped weekly by ~5 offshore developers. A model config or code change in one service could silently break voice latency, memory retention, or core flows."
-result: "Roughly 75 weekly releases validated between February 2025 and July 2026 before founder sign-off. Pre-prod back-office checks caught voice silence, latency spikes, and UI regressions before production, while AI-assisted audits flagged bugs across 1,200 quiz questions."
+title: "HelloBible AI Product Ops: ~75 Releases of Voice, Memory & Vision"
+seoTitle: "HelloBible AI Product Ops: Voice, Memory, Vision & Paywall QA · Arnaud Duflot"
+seoDescription: "Owned pre-release AI product ops across ~75 HelloBible builds (20+ OpenAI services): voice latency, memory recall, camera vision, prompt rollbacks, Kimi vs. OpenAI evals, and RevenueCat paywall QA."
+tag: "AI Product Ops · Multimodal QA"
+pitch: "Owned pre-release AI ops across ~75 HelloBible builds (20+ OpenAI services): voice latency, memory recall, camera vision, prompt rollbacks, Kimi vs. OpenAI evals, and RevenueCat paywall QA."
+context: "HelloBible is an AI-native consumer mobile app powered by the OpenAI API across 20+ services (stateless and stateful memory chat, bidirectional voice AI, multimodal camera vision, quizzes, onboarding, and daily reading), shipped weekly by ~5 offshore developers. A model config, prompt edit, or code change in one service could silently degrade voice latency, break memory recall, leak free API usage, or break a core flow."
+result: "Roughly 75 weekly releases validated between February 2025 and July 2026 before founder sign-off while the app grew from <2K to 10K+ peak DAU (45K MAU, >50% WAU/MAU, ~20% W5). Pre-prod back-office checks caught voice silence, latency spikes, paywall trigger bugs, and UI regressions before production, while AI audits flagged errors across 1,200 quiz questions."
 hero: "/assets/release-validation-architecture.svg"
-stack: ["OpenAI API", "Pre-prod Back-Office", "Monday", "Google Sheets", "ChatGPT/Claude", "TestFlight", "Android"]
+stack: ["OpenAI API", "Voice & Vision AI", "RevenueCat Paywalls", "Pre-prod Back-Office", "Prompt Versioning", "TestFlight / Android"]
 metrics:
-  - label: "Releases validated"
-    value: "~75"
-    sublabel: "Feb 2025 to Jul 2026 (~1/week)"
-  - label: "AI app surface"
-    value: "20+ services"
-    sublabel: "OpenAI chat, memory, voice AI + 30-path matrix"
-  - label: "Quiz content audited"
-    value: "1,200"
-    sublabel: "AI-assisted bug audit + $0 extra QA SaaS"
+  - label: "AI releases shipped"
+    value: "~75 builds"
+    sublabel: "20+ OpenAI services (voice, memory, vision)"
+  - label: "AI ops & margin"
+    value: "4 AI gates"
+    sublabel: "Prompt rollbacks, Kimi eval, quota paywalls"
+  - label: "Quiz bank & spend"
+    value: "1,200 · $0"
+    sublabel: "AI-audited quizzes; zero extra QA SaaS"
 publishedAt: 2026-12-31
-order: 6
+order: 3
 ---
 
-## The problem
+## The AI-native product surface
 
-HelloBible's home screen exposed 20+ OpenAI-powered and core services (including stateless chat, long-term memory chat, bidirectional voice AI, quizzes, and reading flows) shipped weekly by roughly 5 offshore developers. Four failure modes stacked up: a fix or back-office model change in one service could silently degrade voice latency, break memory recall, or break another screen; loosely written tickets came back three days later with questions or the wrong build; content datasets like 1,200 quiz questions hid subtle bugs; and running a full manual regression on every small patch would have stalled releases.
+HelloBible's home screen connected 20+ OpenAI-powered and core mobile services shipped on a weekly cadence by roughly 5 offshore developers: stateless general chat, long-term memory chat, bidirectional voice AI (talk and listen across male and female voices), multimodal camera vision in chat (scanning a Bible passage or real-world object for an instant explanation), kids flows, quizzes, onboarding, and daily reading.
 
-Before the founder gave final sign-off to publish, I owned the pre-release quality gate on iOS and Android.
+Retention (>50% weekly stickiness and ~20% Week-5 retention across 45,000 MAU) was anchored by a daily notification ritual (Verse of the Day) pulling users back into general chat and reading. Before the founder gave final publish approval on iOS and Android, I owned the pre-release AI product operations and QA gate.
 
 ---
 
-## Five choices that worked
+## Multimodal pre-prod QA & prompt governance
 
-- **Test AI behavior directly via the pre-prod back-office.** Before founder approval, I configured staging back-office flags (active LLM model per service and voice AI toggles), timed voice AI response latency in seconds, checked for silent or mismatched voice replies, and ran scripted multi-session memory tests (entering a specific fact like an upcoming trip, leaving the chat, navigating other screens, and returning to verify recall).
-- **Use AI to audit static AI/content datasets.** Alongside manual checks, I used LLMs to flag errors across 1,200 quiz questions and tested an AI-based quiz question generator before approving it for production use.
-- **Write uniform English tickets from voice notes.** Dictating key facts into a prompted chat produced the same ticket structure every time before posting to Monday, cutting multi-day clarification loops with offshore developers.
-- **Map every critical path in one plain spreadsheet.** I tracked roughly 30 user paths across the 20+ services in a shared Google Sheet. One concrete catch: the *"Read the full chapter"* button on Verse of the Day broke after a release and was caught before production only because that path sat on the checklist.
-- **Match testing depth to release risk at $0 extra SaaS spend.** Small patches did not trigger a full 20+ service pass; major feature or model releases did. Running directly inside the pre-prod back-office, Monday, and Google Sheets avoided adding another paid QA tool.
+- **Pre-prod back-office model and voice flags.** Before founder sign-off, I operated HelloBible's staging back-office directly, switching active LLM models and toggling voice AI availability per service to validate real production configurations.
+- **Voice AI latency and silence catches.** I timed voice response latency in seconds on real devices and flagged silent, dropped, or mismatched voice replies before they reached paying subscribers.
+- **Scripted multi-session memory recall.** On stateful memory chat, I ran structured persistence tests (injecting a concrete user fact such as an upcoming trip to Tokyo, leaving the chat, navigating other app screens, and returning to verify accurate recall).
+- **Camera-to-AI vision checks.** I tested the in-chat camera integration end to end, photographing passages and objects to confirm image capture and contextual answers worked cleanly across builds.
+- **System prompt rollback discipline and tone reviews.** Working with the founder in the back-office, I practiced strict prompt versioning (archiving the previous working prompt before every edit for instant rollback, enforcing negative constraints and persona rules) and challenged overly stiff tone in core services.
+
+---
+
+## AI unit economics, provider eval & paywall margin
+
+- **Full cloud and API cost visibility.** I collected and tracked monthly OpenAI API, AWS, and SaaS invoices for the founder. Seeing real inference cost curves directly shaped how I built internal ops tooling at $0 to $2/month and how I evaluated model changes.
+- **Kimi vs. OpenAI provider evaluation.** When Kimi launched, I flagged the release and drafted an evaluation spec across cost, latency, French output quality, and reliability to challenge single-provider OpenAI dependence. After testing, the team chose to stay on OpenAI.
+- **RevenueCat paywall and free-quota margin QA.** After prototyping initial RevenueCat paywall screens (later finalized by our designer), I owned pre-release QA verifying that free-message limits and RevenueCat paywalls fired for the exact right user segments, screens, and moments so free traffic could not bleed OpenAI margin. I also challenged recurring "Restore Purchase" friction on device switches that stranded non-technical paying users.
+
+---
+
+## AI content QA & pragmatic product unblocking
+
+- **AI bug audit across 1,200 quiz questions.** I ran LLM-assisted audits over HelloBible's 1,200-question quiz bank to flag factual errors and ambiguous phrasing, corrected broken entries, and tested an external AI quiz generator before founder green-light.
+- **Pragmatic unblocking over waiting for perfect AI.** When AI-generated reading plans stalled after several days, I proposed a reliable fallback plan, scraped and structured it cleanly into a Google Sheet for our designer so the team shipped immediately. I also pushed plain-language UI copy fixes (such as replacing *"Étymologie"* with *"Sens des mots"*).
+- **Zero extra QA SaaS spend.** Running tickets in Monday and regression coverage in Google Sheets kept extra QA tooling spend at $0.
 
 ---
 
 ## Where this stands
 
-This weekly release gate ran throughout 2025 while working with the offshore team. In 2026, HelloBible transitioned from 5 offshore developers to 2 senior in-house engineers. Cleaner initial builds lowered day-to-day QA overhead, while the test sheet and risk tiers stayed available whenever a major release needed full regression coverage.
+This weekly AI release gate ran throughout 2025 alongside the offshore engineering team. In 2026, HelloBible transitioned from 5 offshore developers to 2 senior in-house engineers. Cleaner initial builds lowered routine regression overhead while the pre-prod back-office checks, 30-path matrix, and risk tiers stayed active for major feature and model releases.
 
 ---
 
 <details>
 <summary><strong>The technical architecture</strong></summary>
 
-- **Ticket spec workflow:** Dictate raw bug or feature facts -> prompted ChatGPT/Claude template outputs four fixed sections (`Context`, `Goal`, `Affected devices`, `Affected versions`) -> fill exact reproduction notes -> publish in Monday. Zero API plumbing or sync scripts to maintain.
-- **Cross-service test matrix:** Single shared Google Sheet structured by `service`, `critical user path`, `expected behavior`, and `known edge cases`, covering ~30 paths across 20+ home-screen services. Updated iteratively as new features and regressions appeared, with zero seat or permission friction compared to TestRail or Xray.
-- **AI pre-prod validation:** Staging back-office toggles controlling per-service LLM selection and voice AI availability -> timed voice response latency checks, silent-response catches, and scripted multi-session memory recall verification before release approval.
+- **Pre-prod back-office validation:** Staging flags controlling per-service LLM selection, voice AI activation, and versioned system prompts (prior snapshot saved before every edit for rollback) -> timed voice latency checks, silent-reply catches, camera-vision checks, multi-session memory recall tests, and RevenueCat free-quota paywall trigger verification.
+- **Ticket spec workflow:** Dictate raw bug or feature facts -> prompted ChatGPT/Claude template outputs four fixed sections (`Context`, `Goal`, `Affected devices`, `Affected versions`) -> add reproduction steps -> publish in Monday. Zero API plumbing or sync scripts to maintain.
+- **Cross-service test matrix:** Single shared Google Sheet structured by `service`, `critical user path`, `expected behavior`, and `known edge cases`, covering ~30 paths across 20+ services. Concrete pre-prod catches included a broken *"Read the full chapter"* button on Verse of the Day and broken password reset flows.
 - **Three-tier validation gate:**
   1. **Staging (dev handoff):** fast smoke checks on TestFlight and Android test builds.
-  2. **Release candidate (pre-production):** targeted regression on modified services, expanding to the full 30-path matrix for major releases.
+  2. **Release candidate (pre-production):** targeted regression on modified AI and core services, expanding to the full 30-path matrix for major feature, paywall, or model releases.
   3. **Production (post-ship):** live monitoring and spot checks immediately after founder publish approval.
 
 </details>
