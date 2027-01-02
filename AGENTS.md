@@ -35,3 +35,7 @@ Active site source lives in `astro-version/` (Astro static build deployed via Cl
 - **Local-First & Post-Deploy Verification:** Run `npm --prefix astro-version run build`, automated editorial/asset checks, and visual inspection (`rsvg-convert` for SVGs, local preview for pages) before declaring any change done. After any approved push to Cloudflare Pages, run a live `curl` check against `https://arnaudduflot.com/` and any modified `/scripts/*` or static endpoints to confirm the new body and `Cache-Control` headers are actually served in production (not masked by a stale CDN `HIT`).
 - **CDN Cache Hygiene (`public/_headers`):** Reserve `immutable` / long `max-age` strictly for content-hashed `/_astro/*` assets. Keep unhashed `/scripts/*` on `public, max-age=0, must-revalidate` (and bump `?v=` on breaking script changes).
 - **Cloudflare Pages Quota:** Never `git push` automatically after individual edits. Keep changes local and batch into a single grouped `git push` only when explicitly requested.
+
+## Ongoing Case Study Lab Log (Hard Rule)
+
+- **Radar X Strategic Case Study (`private-notes/radar-x-lab-log.md`, gitignored):** Every time a Radar X run digest, error-analysis finding, JS gate or workflow version change, local-model benchmark, operational incident, or real X/network conversion is discussed, immediately append or update the exact date, metrics, and decisions in `private-notes/radar-x-lab-log.md` in the same turn so zero detail is ever lost across sessions.

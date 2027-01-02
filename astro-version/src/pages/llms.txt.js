@@ -29,6 +29,7 @@ Base URL: ${baseUrl}/
 - LinkedIn: https://www.linkedin.com/in/arnaudduflot/
 - X (Twitter): https://x.com/arnaud_duflot
 - CV (PDF): ${baseUrl}/assets/cv-arnaud-duflot.pdf
+- Portfolio Deck (10-slide PDF): ${baseUrl}/assets/deck-arnaud-duflot.pdf
 
 ## Case Studies
 ${caseStudyLines}
